@@ -1,4 +1,4 @@
-/* Display-only translations; source-review baseline OMP 19.2.1 (b55cd1bb664d8ab46ddc77f2a34eb47555dbf1ac). */
+/* Display-only translations; source-review baseline OMP 19.3.0 (828ffec8b1250c7da95df78d6ce27857ae9a8df7). */
 export const slashCommandTranslations = [
   {
     "name": "security",
@@ -68,8 +68,13 @@ export const slashCommandTranslations = [
   },
   {
     "name": "fast",
-    "en": "Toggle fast service (OpenAI service_tier=priority or ultrafast, Anthropic speed=fast, Google priority)",
-    "zh": "切换快速服务（OpenAI service_tier=priority 或 ultrafast、Anthropic speed=fast、Google priority）"
+    "en": "Toggle fast service (priority tier)",
+    "zh": "切换快速服务（priority 层级）"
+  },
+  {
+    "name": "ultrafast",
+    "en": "Toggle Ultrafast service on supported OpenAI-family models",
+    "zh": "在支持的 OpenAI 系列模型上切换 Ultrafast 服务"
   },
   {
     "name": "slow",
@@ -88,8 +93,8 @@ export const slashCommandTranslations = [
   },
   {
     "name": "computer",
-    "en": "Toggle the native computer-use eval prelude for this session",
-    "zh": "切换当前会话的原生 computer-use eval 预置环境"
+    "en": "Toggle computer use for this session",
+    "zh": "切换当前会话的电脑控制"
   },
   {
     "name": "ratchet",
@@ -428,13 +433,13 @@ export const slashCommandTranslations = [
   },
   {
     "name": "reload-plugins",
-    "en": "Reload all plugins (skills, commands, hooks, tools, agents, MCP)",
-    "zh": "重新加载所有插件（技能、命令、Hook、工具、智能体、MCP）"
+    "en": "Reload plugin skills, commands, agents, and MCP (restart for extension hooks/tools)",
+    "zh": "重新加载插件的技能、命令、Agent 和 MCP（扩展 Hook 与工具需重启）"
   },
   {
     "name": "skills",
-    "en": "Search, install, and update skills from the skills.omp.sh registry",
-    "zh": "从 skills.omp.sh 技能注册中心搜索、安装和更新技能"
+    "en": "Search, install, and update registry skills; review learned skills",
+    "zh": "搜索、安装和更新注册中心的技能，查看已学习的技能"
   },
   {
     "name": "force",

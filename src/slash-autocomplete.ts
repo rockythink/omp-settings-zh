@@ -1,7 +1,10 @@
 import type { ExtensionContext } from "@oh-my-pi/pi-coding-agent";
+import type { AutocompleteProvider as ComposerProvider } from "@oh-my-pi/pi-coding-agent/ui/composer/autocomplete";
 import { slashCommandTranslations } from "./translations/slash-commands";
 
-type Provider = Parameters<Parameters<ExtensionContext["ui"]["addAutocompleteProvider"]>[0]>[0];
+// The composer reads these optional methods from the same provider the extension factory wraps.
+type Provider = Parameters<Parameters<ExtensionContext["ui"]["addAutocompleteProvider"]>[0]>[0] &
+  Pick<ComposerProvider, "warmMentions" | "trySyncMentionCompletion" | "getMentionSuggestions" | "applyMentionCompletion">;
 type Suggestions = NonNullable<Awaited<ReturnType<Provider["getSuggestions"]>>>;
 type Item = Suggestions["items"][number];
 type Translation = { name: string; aliases?: readonly string[]; en: string; zh: string };
@@ -14,8 +17,8 @@ for (const entry of slashCommandTranslations) {
 const liveLabels: Record<string, readonly [string, string]> = {
   plan: ["Plan", "计划"], "plan-review": ["Plan review", "计划审核"], vibe: ["Vibe", "Vibe"],
   goal: ["Goal", "目标"], loop: ["Loop", "循环"], model: ["Model", "模型"], switch: ["Model", "模型"],
-  fast: ["Fast", "快速服务"], slow: ["Slow mode", "慢速模式"], skillful: ["Skill listing", "技能列表"],
-  "extended-context": ["Extended context", "扩展上下文"], computer: ["Computer", "电脑控制"],
+  slow: ["Slow mode", "慢速模式"], skillful: ["Skill listing", "技能列表"],
+  "extended-context": ["Extended context", "扩展上下文"],
   modelpreset: ["Presets", "预设"], effort: ["Thinking", "思考"], advisor: ["Advisor", "顾问"],
   collab: ["Collab", "协作"], leave: ["Leave collab", "离开协作"], browser: ["Browser", "浏览器"],
   login: ["Login", "登录"], force: ["Force", "强制工具"], fresh: ["Fresh", "流状态重置"],
@@ -23,7 +26,7 @@ const liveLabels: Record<string, readonly [string, string]> = {
   jobs: ["Jobs", "后台任务"], tools: ["Tools", "工具"], context: ["Context", "上下文"],
 };
 const states: Record<string, string> = {
-  on: "开启", off: "关闭", ultra: "超快", paused: "已暂停", "disabled in settings": "已在设置中禁用",
+  on: "开启", off: "关闭", paused: "已暂停", "disabled in settings": "已在设置中禁用",
   "blocked by goal mode": "目标模式启用中，无法开启", "blocked by plan mode": "计划模式启用中，无法开启",
   available: "可用", "plan mode inactive": "计划模式未启用", "none selected": "未选择",
   "none saved": "尚未保存", "model default": "模型默认", "configured, no model": "已配置，未选择模型",
@@ -138,6 +141,10 @@ export function localizeSlashAutocomplete(current: Provider, isChinese: () => bo
     applyCompletion: (lines, row, col, item, prefix) => current.applyCompletion(lines, row, col, originals.get(item) ?? item, prefix),
     ...(current.trySyncSlashCompletion && { trySyncSlashCompletion: text => localize(current.trySyncSlashCompletion!(text)) }),
     ...(current.trySyncModelMentionCompletion && { trySyncModelMentionCompletion: current.trySyncModelMentionCompletion.bind(current) }),
+    ...(current.warmMentions && { warmMentions: current.warmMentions.bind(current) }),
+    ...(current.trySyncMentionCompletion && { trySyncMentionCompletion: current.trySyncMentionCompletion.bind(current) }),
+    ...(current.getMentionSuggestions && { getMentionSuggestions: current.getMentionSuggestions.bind(current) }),
+    ...(current.applyMentionCompletion && { applyMentionCompletion: current.applyMentionCompletion.bind(current) }),
     ...(current.getInlineHint && { getInlineHint: current.getInlineHint.bind(current) }),
     ...(current.trySyncInlineReplace && { trySyncInlineReplace: current.trySyncInlineReplace.bind(current) }),
     ...(current.getForceFileSuggestions && { getForceFileSuggestions: current.getForceFileSuggestions.bind(current) }),

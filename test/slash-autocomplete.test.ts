@@ -3,7 +3,11 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CombinedAutocompleteProvider, type AutocompleteProvider } from "@oh-my-pi/pi-coding-agent/autocomplete/autocomplete";
+import { UnifiedMentionEngine } from "@oh-my-pi/pi-coding-agent/autocomplete/mentions/engine";
+import { MATCH_TIER, type MentionItem, type MentionSourceResult } from "@oh-my-pi/pi-coding-agent/autocomplete/mentions/types";
+import { PromptActionAutocompleteProvider } from "@oh-my-pi/pi-coding-agent/autocomplete/prompt-actions";
 import { buildModel } from "@oh-my-pi/pi-catalog/build";
+import { Effort } from "@oh-my-pi/pi-catalog/effort";
 import { BUILTIN_SLASH_COMMAND_DEFS, buildTuiBuiltinSlashCommands } from "@oh-my-pi/pi-coding-agent/slash-commands/builtin-registry";
 import type { TuiSlashCommandRuntime } from "@oh-my-pi/pi-coding-agent/slash-commands/types";
 import { resolveLocalRoot } from "@oh-my-pi/pi-coding-agent/internal-urls/local-protocol";
@@ -12,7 +16,6 @@ import { cfgPlanEnabled } from "@oh-my-pi/pi-coding-agent/plan-mode/settings";
 import { cfgGoalEnabled } from "@oh-my-pi/pi-coding-agent/goals/settings";
 import { cfgSkillful } from "@oh-my-pi/pi-coding-agent/session/settings";
 import { cfgExtendedContext } from "@oh-my-pi/pi-coding-agent/session/context-settings";
-import { cfgComputerEnabled } from "@oh-my-pi/pi-coding-agent/tools/settings";
 import { cfgBrowserEnabled, cfgBrowserHeadless } from "@oh-my-pi/pi-coding-agent/tools/browser/settings";
 import { cfgCycleOrder, cfgModelPresets, cfgModelRoles } from "@oh-my-pi/pi-coding-agent/config/model-settings";
 import { formatKeyHint } from "@oh-my-pi/pi-coding-agent/ui/keys/hints";
@@ -385,7 +388,7 @@ test("official live callbacks cover every state family without changing matching
   const settings = Settings.isolated();
   let goal: { goal: { status: string; objective: string } } | undefined;
   let model: { provider: string; id: string } | undefined;
-  let fast = false, ultra = false, slow = false;
+  let slow = false;
   let effort: string | undefined;
   const advisors: { active: boolean; configured: boolean; advisors: string[]; model: { provider: string; id: string } | undefined } = { active: false, configured: false, advisors: [], model };
   let tools: string[] = [], allTools: string[] = [];
@@ -405,7 +408,7 @@ test("official live callbacks cover every state family without changing matching
     get viewSession() { return this.session; },
     session: {
       settings, get model() { return model; }, isStreaming: false,
-      getGoalModeState: () => goal, isFastModeEnabled: () => fast, isUltrafastModeEnabled: () => ultra,
+      getGoalModeState: () => goal,
       isSlowModeEnabled: () => slow, configuredThinkingLevel: () => effort, getAdvisorStats: () => advisors,
       getActiveToolNames: () => tools, getAllToolNames: () => allTools,
       getContextUsage: () => usage, getAsyncJobSnapshot: () => jobs,
@@ -490,11 +493,8 @@ test("official live callbacks cover every state family without changing matching
     model = undefined; await check(name, "none selected", "未选择");
     model = { provider: "openai", id: "literal-id:high" }; await check(name, "openai/literal-id:high", "openai/literal-id:high");
   }
-  await check("fast", "off", "关闭"); fast = true;
-  await check("fast", "on", "开启"); ultra = true;
-  await check("fast", "ultra", "超快");
   await check("slow", "off", "关闭"); slow = true; await check("slow", "on", "开启");
-  for (const [handle, name] of [[cfgSkillful, "skillful"], [cfgExtendedContext, "extended-context"], [cfgComputerEnabled, "computer"]] as const) {
+  for (const [handle, name] of [[cfgSkillful, "skillful"], [cfgExtendedContext, "extended-context"]] as const) {
     handle.override(settings, false); await check(name, "off", "关闭");
     handle.override(settings, true); await check(name, "on", "开启");
   }
@@ -581,6 +581,45 @@ test("partial results, cancellation, original item identity and optional provide
   expect(await provider.getSuggestions(lines, 0, 5, controller.signal)).toBeNull();
   const bare = localizeSlashAutocomplete({ getSuggestions: current.getSuggestions, applyCompletion: current.applyCompletion }, () => true);
   for (const capability of ["trySyncSlashCompletion", "getInlineHint", "trySyncInlineReplace", "getForceFileSuggestions", "shouldTriggerFileCompletion"] as const) expect(capability in bare).toBe(false);
+});
+
+test("official unified model mentions keep their palette, streamed candidates and selected effort in both languages", async () => {
+  const item: MentionItem = {
+    category: "models", tier: MATCH_TIER.Exact, value: "^example/model", insertText: "^example/model",
+    label: "example/model", description: "Open settings menu", pickerItem: { id: "example/model", label: "example/model" },
+    modelEffort: { selector: "example/model", displayName: "Open settings menu", supported: [Effort.Low, Effort.High], selected: "auto", provider: "example" },
+  };
+  const result: MentionSourceResult = { category: "models", items: [item], bestTier: MATCH_TIER.Exact, total: 1, available: true };
+  let warmed = false;
+  const engine = new UnifiedMentionEngine({
+    getBasePath: () => process.cwd(),
+    sources: [{
+      id: "models", label: "Models", warm: () => { warmed = true; },
+      querySync: () => result,
+      queryAsync: async () => result,
+    }],
+  });
+  const native = new PromptActionAutocompleteProvider([], process.cwd(), [], undefined, undefined, undefined, undefined, { unifiedMentions: engine });
+  const text = "Ask ^model";
+  for (const chinese of [true, false]) {
+    const provider = localizeSlashAutocomplete(native, () => chinese);
+    provider.warmMentions!();
+    const sync = provider.trySyncMentionCompletion!([text], 0, text.length, "models")!;
+    expect(sync.items[0]!.description).toBe("Open settings menu");
+    expect(sync.mention).toEqual(native.trySyncMentionCompletion([text], 0, text.length, "models")!.mention);
+    const partials: string[] = [];
+    const complete = await provider.getMentionSuggestions!([text], 0, text.length, undefined, update => {
+      partials.push(update.items[0]!.insertText);
+    }, "models");
+    expect(partials).toEqual(["^example/model"]);
+    expect(complete!.items[0]!.modelEffort).toEqual(item.modelEffort);
+    expect(provider.applyMentionCompletion!([text], 0, text.length, complete!.items[0]!, complete!.prefix, Effort.High).lines)
+      .toEqual(["Ask ^example/model:high "]);
+    const controller = new AbortController();
+    controller.abort();
+    expect(await provider.getMentionSuggestions!([text], 0, text.length, controller.signal)).toBeNull();
+  }
+  expect(warmed).toBe(true);
 });
 
 

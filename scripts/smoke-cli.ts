@@ -370,6 +370,19 @@ require('node:module').syncBuiltinESMExports?.();
   const raw = JSON.parse(await command(official, ["stats", "--json"]));
   const translated = JSON.parse(await command(wrapper, ["stats", "--json"]));
   if (!Bun.deepEquals(raw, translated)) throw new Error("Launcher changed Stats JSON");
+  // Seed one public-name collision and one recorded credit amount in our isolated session directory.
+  const fixtureDir = join(env.PI_CODING_AGENT_DIR!, "sessions", "--stats-smoke--");
+  await mkdir(fixtureDir, { recursive: true });
+  const timestamp = Date.now();
+  const iso = new Date(timestamp).toISOString();
+  await writeFile(join(fixtureDir, `${iso.replace(/:/g, "-")}_${crypto.randomUUID()}.jsonl`), [
+    { type: "session", version: 3, id: crypto.randomUUID(), timestamp: iso, cwd },
+    { type: "message", id: "smoke-aiu", parentId: null, timestamp: iso, message: {
+      role: "assistant", provider: "github-copilot", model: "AI credits", api: "openai-completions",
+      content: [{ type: "text", text: "AI credits" }], timestamp, stopReason: "stop",
+      usage: { input: 9, output: 1, cacheRead: 0, cacheWrite: 0, totalTokens: 10, aiu: { nano: 1_250_000_000 } },
+    } },
+  ].map(entry => JSON.stringify(entry)).join("\n") + "\n");
   for (const failure of [true, false]) {
     checkpoint();
     const reserve = Bun.serve({ hostname: "127.0.0.1", port: 0, fetch: () => new Response() });
@@ -414,14 +427,39 @@ require('node:module').syncBuiltinESMExports?.();
       }, "official automatic opener exited successfully");
       if (failure) { intentional = true; throw new Error("intentional cleanup assertion"); }
       if (await page.$eval("html", node => node.lang) !== "zh-CN") throw new Error("Cold Stats not Chinese");
+      const creditLabel = (label: string) => page!.waitForFunction(expected => Array.from(document.querySelectorAll(".stat"))
+        .some(stat => stat.querySelector(".stat-label")?.textContent === expected && stat.querySelector(".stat-value")?.textContent === "1.25"), {}, label);
+      await creditLabel("AI 积分");
       await page.click("#omp-stats-language button:nth-child(2)");
       await page.waitForFunction(() => document.documentElement.lang === "en");
       await page.reload({ waitUntil: "domcontentloaded" });
       await page.waitForFunction(() => document.documentElement.lang === "en" && !!document.querySelector("#omp-stats-language"));
+      await creditLabel("AI credits");
       await page.click("#omp-stats-language button:nth-child(1)");
       await page.waitForFunction(() => document.documentElement.lang === "zh-CN");
+      await creditLabel("AI 积分");
+      const providerTitle = "服务端上报的 GitHub Copilot AI 积分，所有请求均未上报时显示破折号";
+      await page.goto(expectedUrl + "/#/providers", { waitUntil: "domcontentloaded" });
+      await page.waitForFunction(title => Array.from(document.querySelectorAll("th[title]"))
+        .some(th => th.getAttribute("title") === title && th.textContent?.trim() === "AI 积分"), {}, providerTitle);
+      for (const [route, detail] of [["models", ".models-detail"], ["requests", ".drawer"]] as const) {
+        await page.goto(expectedUrl + "/#/" + route, { waitUntil: "domcontentloaded" });
+        const request = await page.waitForFunction(() => Array.from(document.querySelectorAll(".shell-content > :not([hidden]) tbody .cell-primary"))
+          .find(cell => cell.textContent === "AI credits")?.closest("tr[data-clickable='true']"));
+        try {
+          const row = request.asElement();
+          if (!row) throw new Error("Literal model ID is missing from the " + route + " table");
+          await row.press("Enter");
+        } finally { await request.dispose(); }
+        await page.waitForFunction(scope => Array.from(document.querySelectorAll(scope + " .kv-item"))
+          .some(item => item.querySelector(".kv-key")?.textContent === "AI 积分" && item.querySelector(".kv-value")?.textContent === "1.25"), {}, detail)
+          .catch(error => { throw new Error("Missing localized AI credits in " + route + " details", { cause: error }); });
+      }
+      console.log("Compiled Stats: AI credits shown as 1.25 in Overview, model details and request drawer, provider title translated, literal model ID preserved");
       const originalApi = await fetch(expectedUrl + "/api/stats/recent");
       if (!originalApi.ok || !originalApi.headers.get("content-type")?.includes("json")) throw new Error("Official API unavailable");
+      const recent = await originalApi.json() as { model: string; usage: { aiu?: { nano: number } } }[];
+      if (recent.find(row => row.model === "AI credits")?.usage.aiu?.nano !== 1_250_000_000) throw new Error("Official AI credit amount or model ID changed in the API");
       console.log("Compiled Stats: automatic opener URL, Chinese/English, refresh, same-origin API and original host/port", expectedUrl);
     } catch (error) { if (!intentional || !(error instanceof Error) || error.message !== "intentional cleanup assertion") throw error; }
     finally { await closeStage(); await Promise.all([stdout, stderr]); }

@@ -1,7 +1,7 @@
 # omp-settings-zh 技术设计
 
-- 实现候选：19.2.1，未发布；main与源码编号不是发布证据
-- 目标基线：官方OMP19.2.1、外部Bun最低1.4.4；Tern可选未验证
+- 实现候选为 19.3.0，发布状态以 GitHub tag 和 Release 为准。
+- 目标为官方 OMP 19.3.0，外部 Bun 最低 1.4.4。Tern 可选路径未验证。
 - 核心约束：不分叉、不重写设置面板、不修改设置语义
 
 ## 1. 运行边界
@@ -92,6 +92,8 @@
 
 19.2.1为648定义/487UI，9个动态getter不变：新增 `bash.reapBackground`（boolean、默认true，RPC模式由官方强制关闭），仅补名称与说明，不复制进程追踪或回收实现。其余486项原文不变。设置窗口新增 `omp.prefs.search` 输入子节点及原生edit事件处理；注册表、settings-ui、settings-defs与选项隔离合同不变，硬编码 `Search settings` 保留英文。
 
+19.3.0 为 659 个定义、499 项 UI、10 个动态说明 getter。`tui.screen` 新增 `{shift}` 模板，`tui.mouse` 补充行内滚动限制。宿主重组注册表的 effect 绑定并新增 `prepaint` 字段，设置面板消费的共享 `ui` 和显示副本合同保持。原生搜索编辑迁用 `segmentGraphemes`。官方负责工具活动显示、全屏选择、渲染及设置保存。
+
 ## 5. Extension 生命周期与语言命令
 
 `src/index.ts` 在 `session_start` 的主会话中默认应用中文。宿主模块加载错误在动态调用边界内捕获，转换成兼容性提示，不让入口导入错误阻止会话启动。
@@ -136,6 +138,8 @@
 19.2.0命令目录中只有`builtin-session.ts`的`/branch`说明（“…in a new session, keeping this one unchanged”）属补全原文变化，已改译；其余为导入路径迁移（`AutocompleteItem`、`jobDisplayLabel`、`SlashCommandIconName`等由pi-tui迁入coding-agent）与`/collab`浏览器链接等执行侧变化。`builtin-registry.ts`只改导入与`runtime.ctx.composer`。补全provider与项结构迁到coding-agent`autocomplete/autocomplete.ts`，`AutocompleteProvider`的`getSuggestions(signal,onPartial)`、`applyCompletion`、`trySyncSlashCompletion`等可选能力及`AutocompleteItem`字段不变；`addAutocompleteProvider(factory)`仍由`interactive-mode`按注册顺序包装，新composer（`ui/composer/autocomplete.ts`）通过同名方法消费，同步结果亦可直接返回。折叠`skill:`行仍为“N skill(s)”。`effort`/`switch`/`loop`的键位getter源码不变，但默认主题由ASCII拼写改为符号（`⇧⇥`/`⌥P`/`⎋`）；显示层`staticText`按键位占位捕获，静态门禁固定ASCII预设后`effort`逐字匹配。
 
 19.2.1的注册表、动态回调、`builtin-completions.ts`、`autocomplete/autocomplete.ts`及扩展provider接口逐字节不变；命令侧主要把 `errorMessage` 移至pi-utils，`/wt`创建时新增session归属，均不涉及补全说明或原生插入。interactive-mode的显示设置同步与图像能力变化不改变 `addAutocompleteProvider` 包装链。有效服务层级仍由官方 `effectiveServiceTier(model)` 读取。
+
+19.3.0 为 90 个定义、99 个标识、9 个别名和 25 个动态说明。`/fast` 与 `/computer` 的状态由官方移至 `/session info`，顶层补全采用静态说明。`/switch` 仍按原 provider 的有效服务层级排序，官方服务层级扩展到 Devin。公开工厂类型和裸 `/`、折叠 `/skill:` 的同步接口保持。实际传入工厂的 `PromptActionAutocompleteProvider` 增加四个 Composer 可选能力，包装器在存在时保留 `warmMentions`、`trySyncMentionCompletion`、`getMentionSuggestions`、`applyMentionCompletion` 的宿主绑定及原结果。统一提及流的候选、部分结果、取消、范围锁定与 effort 插入沿用原生实现。
 
 ## Stats Web 显示适配
 
@@ -186,6 +190,7 @@
 - 19.1.1：121源码中客户端仅`spotlight/Hero.tsx`（“Fetched back beyond baseline”的title）、`Savings.tsx`（“Back anyway”的title与USD/Token两种页脚、按工具行的基线悬停行）、`Steps.tsx`（页脚保留比例公式）文案变化；服务端`db`/`shared-types`/`spotlight-aggregator`/`spotlight-measures`按“plain是否限制了该结果”分侧计算回取基线（`minHoldouts`=30，不足时整个工具用合并比率），计算归官方。插件替换3个静态键、2个既有模板，Token页脚因含`formatInteger(adjusted.minHoldouts)`由静态键改为严格模板：946键/156通用模板＋9属性模板。文本节点仍先查字典再查模板，`.spot-tool-net-row`多行title逐行匹配，元素白名单与browser/mutations/preload不改；`stats-cli`与`utils/open.ts`不变。
 - 19.2.0：121源码中只有服务端`parser.ts`一处注释变化（pi-tui→coding agent），客户端逐字节不变；`stats-cli.ts`仅把`formatKeyHint`/`truncateToWidth`/`initTheme`导入迁到coding-agent，启动、端口与开页流程不变，`utils/open.ts`不变，`getPluginsNodeModules`不变。946键/156通用模板＋9属性模板及browser/mutations/preload不改。
 - 19.2.1：121源码中仅 `client/routes/FrustrationRoute.tsx` 与 `frustration.ts` 共用pi-utils的 `errorMessage`，实现仍为Error.message或String(value)，输出行为不变。文案、DOM、query/query-store/live、stats-cli与openPath不变；946键/156通用模板＋9属性模板及browser/mutations/preload不改。utils新增词法路径包含辅助函数并修复 `..name` 子目录判断，`getPluginsNodeModules`稳定包路径不变。
+- 19.3.0 为 121 个 Stats 源文件，95 个客户端源文件。新增 Copilot AI 积分，官方存储 nano-AIU，客户端在概览、模型详情、提供商表和请求抽屉格式化。`.stat-label`、`.kv-key`、`th` 与 `th[title]` 已覆盖固定文案，补两条静态译文后为 948 键、156 个通用模板与 9 个作用域属性模板。数值与空值标记沿用官方，模型、正文及 API 等数据区域继续按原边界排除。`query.ts`、`query-store.ts`、`stats-cli.ts` 和 `openPath` 不变。服务端实时摄取新增持续写入时 5 秒最大等待，完整同步按结束时间安排下次扫描。当前官方编译制品的首次摄取仍需单独验证。
 
 ## 6. 检查与真实验证
 
@@ -212,7 +217,7 @@
 
 ## 7. 发布边界
 
-当前源码/开发依赖/目标宿主候选为19.2.0，范围`>=19.0.0 <20`，外部Bun最低1.4.4（官方19.2.0内嵌1.4.5）。18.19.0的完整验收为历史证据；18.20.0、18.20.2、18.20.3、18.22.0、18.22.2、19.0.0、19.0.1、19.1.0、19.1.1候选未发布并由19.2.0取代。19.2.0通过源码合同与compiled smoke（官方GitHub资产、无头受管Chrome＋测试专属opener；19.2.0的`--no-tools`不再加载扩展，探针改`--tools read`）。本机官方已于11-26经`omp update`升到同一SHA的19.2.0；屏幕仍锁定，真实三面交互、默认opener、冷摄取、完整Web/API/SSE、Profile/生命周期及最终冷安装未重验，不发布。Tern可选未验证，Windows不纳入；历史unknown独立保留。
+当前候选为 19.3.0，开发依赖与目标官方宿主对齐。待验项目包括真实三面交互、Stats 冷摄取及完整 Web/API/SSE、默认开页、命名 Profile 与生命周期、精确 SHA 冷安装。正式范围为 macOS/Linux 普通终端及系统浏览器。Tern 可选路径未验证，Windows 草稿独立维护，历史资源归属未知的记录保留。
 
 18.14.0历史轮的具名成功开页后tab.run解析失败但未留target ID，close仅release；后续共享CDP空列表不能补造独立销毁闭环，故与该轮9个已知target建/关分列。18.15.0新轮不能认领或抹除这项历史未知；本轮所有新页先登记实际target及独占Profile，按实际销毁/进程退出证据清理。已验项不能抵消未验项，也不把实现SHA的CI或冷安装代替最终证据文档SHA验收。
 

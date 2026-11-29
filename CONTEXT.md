@@ -1,5 +1,21 @@
 # Project Context
 
+## 19.3.0 定向维护（2026-11-29，未发布）
+
+起点本地 main 与远端 main 同为 `4e364dfbefc8ccf56a88ff4413cb8d87b8b31ead`，[CI 45846755292](https://github.com/rockythink/omp-settings-zh/actions/runs/45846755292) 两平台成功。最后正式 [v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0) 之后已有 15 个候选提交。Windows PR #1 为 closed/draft/unmerged，工作区 42 项未跟踪内容保持用户所有。
+
+本机起点与 `omp update` 后均为官方 19.3.0，SHA-256 `4272ebfb50198999c5dce3789f431d680d7be53ca782abe3d08da8e186366d83` 同时匹配 darwin-arm64 Release digest 和 SHA256SUMS。受管启动器哈希保持。普通登录 zsh 解析到受管启动器。插件起点为 `github:rockythink/omp-settings-zh` 的 19.2.1（`4e364df`），doctor 5/0/0。
+
+官方 coding-agent/utils/Stats/TUI 稳定版均为 19.3.0，tag 固定到 `828ffec8b1250c7da95df78d6ce27857ae9a8df7`，源码比对见 THIRD_PARTY_NOTICES。冷摄取 #17754 已关闭，#17758 合并提交 `febb26794905ce8990e5cba714f4392695b7172d` 为目标标签祖先，behind 0。官方本机资产内嵌 Stats `index.js` 的 SHA-256 为 `b24ded56af0d3efa793dc6575c7aba38e836d2eeb3684b9ec47c46926f372615`，与对应 npm 构建逐字节相同，包含旧请求结算时重新检查最新 live 版本的分支。目标编译版首次摄取的自然交错仍待独立验证。
+
+Settings 为 659 个定义、499 项 UI、10 个动态 getter。增 18、删 6、复核 21 项，剩余 460 项不重译。设置宿主、面板消费路径及 `/effort` 参数原文隔离通过源码契约，实际官方编译版 RPC 探针读到中文设置和共享选项显示。Commands 为 90 个定义、99 个标识、9 个别名、25 个动态回调。新增 `/ultrafast`，四条说明更新，移除已消失的 Fast/Computer 动态处理。原生统一提及的四个可选能力按宿主方法透传，以官方 provider/engine 验证同步、增量、取消、effort 接受及原始数据。真实 TUI 搜索、原生编辑、Tab/Enter 与语言往返仍待验。
+
+Stats 两条新增文案共 948 键，156 通用模板与 9 作用域属性模板。真实编译版冒烟在同一受管主标签验证概览、模型详情、提供商表头、请求抽屉的定向变化，显示 `1.25`，API 数值 `1250000000` 与同名模型 ID 保持。内嵌 Bun 1.4.5 保留 `--smol` 与用户 preload，原 URL 和各自唯一监听器，语言往返、刷新、JSON、原 API、dry-run 与卸载通过。16 目录 GET、2 Stats 身份 GET、1 无凭据 HEAD 在 dispatch 前拦截，推理请求尝试为 0。`bun install --frozen-lockfile` 和 `bun run check` 通过，73 测试、2748 断言、2176 项显示变更、3 次恢复、源码网络 0。Settings 499/499、Schema 漂移 0，Commands 90/90、静态命令/原文/别名漂移 0。
+
+资源 run `omp-maint-20261129.sxtk23`。两次驱动超时分别为点击隐藏页面中的请求选择器和仍从隐藏容器选取目标，修正后以可见路由内表格行按 Enter 通过。三轮专属浏览器共 15 页建/15 页关，成功与人为失败回收通过，全部账本 PID 退出，6 个 Stats 端口与 3 个 opener bridge 端口关闭，私有 preload、浏览器 Profile 与运行目录均已回收。专属测试 opener 原样转交官方 URL。原生用户页面没有访问或操作，历史归属未知的记录保留。
+
+桌面仍锁定，显示器计数 0。恢复条件为可观察、可安全回收的普通桌面，随后针对最终宿主与提交完成三面交互、真实系统默认开页、当前冷摄取、完整 API/SSE 与费用边界、命名 Profile/生命周期和精确 SHA 冷安装。Tern 可选路径未验证，Windows 草稿独立维护。候选未发布。
+
 ## 19.2.1 定向维护（2026-11-26，未发布）
 
 起点本地main、远端main均 `4e784b53d0cab4b457474af46a0ab03bd8b28583`；[CI 45652431568](https://github.com/rockythink/omp-settings-zh/actions/runs/45652431568) macOS/Linux成功。最后正式Release仍[v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0)，存在待发布候选。Windows PR #1现场CLOSED、isDraft:true、mergedAt:null；41个 `.bun-build` 与本地 `AGENTS.md` 未跟踪，不动、不提交。

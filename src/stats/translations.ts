@@ -130,6 +130,8 @@ export const statsZh: Record<string, string> = {
 	"Premium requests": "高级请求",
 	Premium: "高级请求",
 	"Premium requests (subscription multiplier units)": "高级请求（订阅倍率单位）",
+	"AI credits": "AI 积分",
+	"Server-reported GitHub Copilot AI credits; a dash when no request reported any": "服务端上报的 GitHub Copilot AI 积分，所有请求均未上报时显示破折号",
 	"Error rate": "错误率",
 	Total: "总计",
 	Cost: "费用",

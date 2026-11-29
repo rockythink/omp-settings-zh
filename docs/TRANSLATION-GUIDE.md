@@ -4,10 +4,11 @@
 
 当前范围为设置项名称、说明、警告和静态选项。页签、分组与硬编码操作提示保持官方原文，不计入翻译覆盖率。
 
-19.2.1当前复核：648定义/487UI，新增 `bash.reapBackground` 独立译为“回收后台进程”；说明区分Agent停止时的提醒与会话结束时终止 `&` 后台进程，保留未登记服务与RPC关闭条件，`nohup`保留原标识。其余486项/9动态getter不重译。Commands89定义/98标识/9别名/27动态回调与19.2.0相同；Stats只共用错误格式化函数，界面文案和DOM无变化，沿用946键/156通用模板＋9属性模板，错误数据仍不译。固定来源 `b55cd1bb664d8ab46ddc77f2a34eb47555dbf1ac`；下列19.2.0变更记录保留作来源审计。
+19.3.0 的固定来源为官方提交 `828ffec8b1250c7da95df78d6ce27857ae9a8df7`。Settings 复核 659 个定义、499 项 UI，新增 18 项，删除 6 项，按 21 项变化更新原文哈希与对应译文。`tui.screen` 与 `tui.mouse` 在说明中捕获宿主实际 Shift 键位，`live.voice` 新增 17 个音色名称并保留其原名。Commands 补 `/ultrafast` 并更新 `/fast`、`/computer`、`/reload-plugins`、`/skills`。Stats 将固定的 AI credits 标签译为“AI 积分”，保留同名模型、工具、项目、请求正文和数值数据。
 
 ## 内置斜杠补全译文边界
 
+- 当前 19.3.0 为 90 个定义、99 个名称及别名、9 个别名和 25 个动态回调。`/fast` 和 `/computer` 使用新的静态说明，实时开关状态由官方移至 `/session info`。以下 19.2.0 记录用于追溯仍适用的动态键位与说明来源。
 - 当前来源OMP19.2.0官方BUILTIN_SLASH_COMMAND_DEFS；89条说明、98名称/别名、9别名及27动态回调。19.2.0仅`/branch`（别名`/rewind`）说明变为“在新会话中回退到先前的消息，当前会话保持不变”并改译；官方TUI重写后`effort`/`switch`/`loop`的键位按当前主题符号预设渲染（默认unicode为`⇧⇥`/`⌥P`/`⎋`，ASCII预设仍为`Shift+Tab`/`Option+P`/`Esc`），getter源码不变。补全provider与项结构从`pi-tui/autocomplete.ts`迁入coding-agent`autocomplete/autocomplete.ts`，接口不变。19.1.1、19.1.0与19.0.1无补全说明变化（19.1.1仅`/wt`工作树Hook警告与`/computer`状态行`takeover=`字段，19.1.0为`/tools`列出工具命令、`/jobs`标签、`/compact`中断判定与MCP辅助，均属执行侧）；19.0.0仅`/handoff`说明变为“后台交接压缩（等同`/compact handoff`）”并改译，别名与动态回调源码不变（18.20.3曾删除`/seance`并同步移除译文）；`/commit`会生成提交提示词，验收只看补全说明、不执行。viewSession、switch有效层级、真实键位、descriptionMatch与原生Enter保护保持；源码行为通过不代证compiled TUI验收。
 - 只翻译顶层补全的说明与实时状态、`skill:` 数量；参数提示、命令名、别名、模型／提供商 ID、路径与目标正文保持原样。
 - `switch` / `loop` / `effort` 的动态快捷键按宿主实际显示捕获，中文保留原键位。除键位占位外必须匹配官方原文，第三方覆盖、技能说明和未知文案不改。
@@ -16,6 +17,7 @@
 
 ## Stats Web 译文边界
 
+- 19.3.0 新增两条静态译文，在概览、模型详情、提供商表和请求详情显示“AI 积分”，提供商列的提示说明取自 GitHub Copilot 服务端上报，所有请求均未上报时显示破折号。新增文案沿用原显示区域白名单，当前共 948 个键、156 个通用模板、9 个作用域属性模板。
 - 19.0.1审阅：时间范围新增“2d”“3d”（译“2天”“3天”，窗口说明“最近2天”“最近3天”），按钮提示序号按官方8项顺序生成（“最近7天（5）”等），侧栏“1–8 时间范围”中键位保持原样。
 - 19.0.0审阅：概览“By source”行中Main agent/Subagents/Advisor为固定UI标签并翻译；旁路用途类别（Title、Judge、Thinking等，首字母大写的存储purpose）是数据，即使与词典键同名也保持原文；“Decision models”卡标题/说明翻译、类别保持原文；“By agent”键随官方移除删除。
 - 当前审阅基线为官方`@oh-my-pi/omp-stats@19.2.0`：相对19.1.1只有服务端`parser.ts`一处注释与包版本变化，客户端逐字节不变，译文/browser/mutations/preload不改。19.1.1客户端仅Spotlight的Hero/Savings/Steps说明文案变化（回取基线按“plain是否限制了该结果”分侧计价，补“精简处理未删减结果”的回取；plain capped译“plain 限制过/限制了该结果”，results shaping left whole译“精简处理未删减结果”，pooled rate译“合并比率”），替换3个静态键与2个既有模板，Token页脚含官方`minHoldouts`整数改为严格模板，旧键删除；字典946键（含8个官方范围展开项）、156通用严格模板及9个Spotlight作用域属性模板。18.22.2曾改Gain页：来源列“Snapcompact imaged tool results”/“Snapcompact compaction (context freed)”只在该列`.cell-primary`单文本节点经`statsGainSources`译为“Snapcompact 图像化工具结果”/“Snapcompact 压缩（释放的上下文）”，项目范围版说明（含项目名）安全回退英文。18.20.2客户端Costs/Gain/Providers与range/series改按本地日历日分桶，3条“Per UTC day…”说明改为“Per day…”并同步更新为“按日汇总…”。失败原因列6个已知代码标签只作用于该列节点，HTTP状态码、未知代码、百分比与数据捕获值保持原文。日期刻度由浏览器Intl本地化，插件不改。mutations/preload不改；未知文案、混合数据提示与canvas安全回退英文。19.2.0真实网页因环境前提未完整重验，不能继承旧版通过记录。

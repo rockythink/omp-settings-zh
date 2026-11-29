@@ -2,7 +2,7 @@ import type { LocalePack } from "./types";
 
 export const zhCN = {
   "locale": "zh-CN",
-  "sourceOmpVersion": "19.2.1",
+  "sourceOmpVersion": "19.3.0",
   "settings": {
     "bash.reapBackground": {
       "sourceHash": "fd7fabf054053d01b46bfe145db96634ad87093ab9b1ce2ae1265ba60345abea",
@@ -10,15 +10,9 @@ export const zhCN = {
       "description": "Agent 停止时，提醒其 bash 调用留下的运行中进程（`cmd &`、`nohup`）；会话结束时终止未登记为服务的 `&` 后台进程；RPC 模式下关闭"
     },
     "auth.unpausedProviders": {
-      "sourceHash": "3e2a78bb276f04a95d8df8a221210a61e301310124dfc83955ebd06b5c437de8",
+      "sourceHash": "d8ad9c9ad9fda9974082b72c098c1c11af756b849f12b6db08f26d0815874605",
       "label": "解除暂停的提供商",
-      "description": "重新启用已被官方暂停的提供商：登录、令牌刷新和已保存的凭据将恢复可用。每项暂停都会说明你需自行承担的账户风险。项目设置不能配置此项",
-      "options": {
-        "google-antigravity": {
-          "label": "Google Antigravity（Gemini、Claude、GPT-OSS）",
-          "description": "Google Antigravity 已暂停：Google 条款不允许第三方登录，且 Google 已封禁使用过该方式的账户（见 #18341）。请改用 GEMINI_API_KEY（AI Studio）或 google-vertex。"
-        }
-      }
+      "description": "重新启用已被官方暂停的提供商：登录、令牌刷新和已保存的凭据将恢复可用。每项暂停都会说明你需自行承担的账户风险。项目设置不能配置此项"
     },
     "todo.midRunNudges": {
       "sourceHash": "a8d5ea1e2d36fdb3d8ca88b54f79c64e3a42270d08d417abcb1a046e05af5bca",
@@ -411,6 +405,11 @@ export const zhCN = {
       "label": "启用 Git 集成",
       "description": "在 TUI 中显示 Git 分支、状态和 PR 信息，并监视仓库元数据"
     },
+    "git.childRepoDiscovery": {
+      "sourceHash": "05e5e326ad6c2db0cada72632191a728b4a442c0cd616c7c07cc4103c7c4a347",
+      "label": "发现子目录仓库",
+      "description": "在仓库之外运行时扫描直接子目录。若只发现一个检出目录，将其用于状态栏、Git/PR 查询及提示词上下文"
+    },
     "providers.maxInFlightRequests": {
       "sourceHash": "47cc3667d60052e8a40bef6747773c42dda7a1a855279b31cc8c96800e16b6f2",
       "label": "最大并发请求数",
@@ -506,9 +505,9 @@ export const zhCN = {
       }
     },
     "statusLine.separator": {
-      "sourceHash": "f4b1a28fc0d46248032f7131bfbf7e874f1375c338ce63a54553ad6c0c278bb2",
+      "sourceHash": "ba8013fdd1b9a0a15326a6a1ca4fd4cd8c07196e20a109a7795174884f9b86a6",
       "label": "状态栏分隔符",
-      "description": "区段之间分隔符的样式",
+      "description": "区段之间分隔符的样式（内置方框与色带布局，或上边框与顶部色带）",
       "options": {
         "powerline": {
           "label": "Powerline",
@@ -1133,10 +1132,15 @@ export const zhCN = {
       "label": "平滑流式显示",
       "description": "在数据块到达时，平滑显示助手文本和流式工具输入（Tern 自行逐步显示助手文本）"
     },
-    "display.hideToolActivity": {
-      "sourceHash": "02283e2dd6b172dfe14a309ab19809155f6a8bd2a37b237692cbb68bd5ff0226",
-      "label": "隐藏工具活动",
-      "description": "在对话记录中隐藏模型发起的工具调用及其结果"
+    "display.toolActivity": {
+      "sourceHash": "e123ae03c106b30133c3849c3b00e3b433d93b7d385cbd9e25fbd27b27290451",
+      "label": "工具活动",
+      "description": "模型发起的工具调用在对话记录中的显示方式（简洁模式下每次调用占一行，切换工具输出可打开完整卡片）",
+      "options": {
+        "detailed": { "label": "详细", "description": "完整工具卡片，包含参数和输出预览" },
+        "concise": { "label": "简洁", "description": "每次调用一行，显示时间、状态、工具及意图，省略参数与输出" },
+        "hidden": { "label": "隐藏", "description": "在对话记录中隐藏工具调用及其结果" }
+      }
     },
     "display.showTokenUsage": {
       "sourceHash": "d872624deff2642774e1da779adaf9a000f9363663830f52a239f74c2925c858",
@@ -1182,9 +1186,9 @@ export const zhCN = {
       "description": "显示终端光标以支持 IME"
     },
     "tui.imeSafeCursor": {
-      "sourceHash": "d3e85d1d405645db7c5b1f7f6512ac911b0d06d42898dfb3c4103802d8b97767",
+      "sourceHash": "02b697d04dc866e24c594814d7d204a74c4b409ec9179dbebcf97ea077dec1f9",
       "label": "兼容 IME 的输入区布局",
-      "description": "将输入区的底部边框移至单独一行，防止 macOS IME 预编辑文本将其挤开"
+      "description": "将输入区的底部边框移至单独一行，防止 macOS IME 预编辑文本将其挤开。需要开启“显示硬件光标”"
     },
     "defaultThinkingLevel": {
       "sourceHash": "9111eae304b11e100774dadf9c50ee39d2815e005c4507f102a9d1c3ba4ceeb9",
@@ -1258,14 +1262,14 @@ export const zhCN = {
       "description": "当 Gemini 推理流连续输出大量规划标题却未调用工具时，中断该流并注入提醒，要求发起工具调用（需要循环防护）"
     },
     "model.toolCallLoopGuard.enabled": {
-      "sourceHash": "7b7ae941d9a5b037917fa2d89f97cac094b4881695e659acd0cdeef612ea768e",
+      "sourceHash": "adccb1ad999cea8d03702593aaf8470575e3eb2dba7bb4b288868ffabc74bff6",
       "label": "工具调用循环防护",
-      "description": "检测跨轮次连续出现的相同工具调用，并注入纠偏指引"
+      "description": "检测跨轮次重复出现的工具调用模式，并注入纠偏指引"
     },
     "model.toolCallLoopGuard.threshold": {
-      "sourceHash": "96bc9f2f0c9772a54dd648844a36648455aed76512b5e2ad4cf00cbae63079a2",
+      "sourceHash": "ac3d7b6d614a77922cb7b8c2cf7d1bc989f822ead89afb0d8df2df1eecc274cb",
       "label": "工具调用循环阈值",
-      "description": "注入纠偏指引前所需的连续相同工具调用次数"
+      "description": "同一工具调用模式连续重复达到此次数后注入纠偏指引"
     },
     "model.toolCallLoopGuard.exemptTools": {
       "sourceHash": "247474ee040bf7c3b2e89e0f83642ff8353739ca3fce8735cf049088812c6071",
@@ -1592,6 +1596,15 @@ export const zhCN = {
         }
       }
     },
+    "tier.devin": {
+      "sourceHash": "6ae41f2b62d704bd0c98e0101e3111b3290eae94f3388ea6f53be7a59935d00c",
+      "label": "服务层级 — Devin",
+      "description": "Devin 请求的处理层级。模型支持快速通道时，`priority` 会发送对应的模型 ID（`-fast`、`-priority` 或 `-lightning`），与在 Devin 模型上使用 `/fast` 相同",
+      "options": {
+        "none": { "label": "无", "description": "使用标准通道" },
+        "priority": { "label": "Priority", "description": "模型提供快速通道（`-fast`、`-priority`、`-lightning`）时使用" }
+      }
+    },
     "tier.subagent": {
       "sourceHash": "79e696bc56bca837867ea7bb588cd2694b1b50c03b11564d8b87ff40061efad6",
       "label": "服务层级 — 子智能体",
@@ -1778,9 +1791,9 @@ export const zhCN = {
       }
     },
     "retry.fallbackChains": {
-      "sourceHash": "b5b1d50a5e01ed5490faa0549b40cfe828a5c636b80df5bac54b60f604a7330a",
+      "sourceHash": "a48eb3ad91361ca48fa5713e6d3d2a4e0b1db8da4cba04cab9a633ba4122a00a",
       "label": "重试回退链",
-      "description": "将模型角色、模型选择器（`provider/model-id`）或提供商通配符（`provider/*`）映射到有序回退选择器的 JSON 对象，例如 `{\"default\":[\"openai/gpt-4o-mini\"],\"google-antigravity/*\":[\"google/*\",\"google-vertex/*\"]}`。只要对应模型/提供商处于活动状态，模型相关键就会生效，不受角色影响；`provider/*` 条目会保留失败模型的 id，仅替换提供商。带 id 前缀的通配符（`openrouter/google/*`）会为失败模型的裸 id 重新添加前缀（`google-antigravity/gemini-x -> openrouter/google/gemini-x`）；作为键使用时，仅匹配该前缀下属于该提供商的 id。回退条目可带有显式思考强度后缀（`provider/model:low`、`:high`、`:max`、`:off`）；不带后缀的条目继承失败轮次的思考强度，`provider/*` 条目始终继承"
+      "description": "将模型角色、模型选择器（`provider/model-id`）或提供商通配符（`provider/*`）映射到有序回退选择器的 JSON 对象，例如 ` {\"default\":[\"openai/gpt-4o-mini\"],\"google/*\":[\"google-vertex/*\"]}`。只要对应模型/提供商处于活动状态，模型相关键就会生效，不受角色影响。`provider/*` 条目会保留失败模型的 id，仅替换提供商。带 id 前缀的通配符（`openrouter/google/*`）会为失败模型的裸 id 重新添加前缀（`google/gemini-x -> openrouter/google/gemini-x`），作为键使用时仅匹配该前缀下属于该提供商的 id。回退条目可带有显式思考强度后缀（`provider/model:low`、`:high`、`:max`、`:off`），不带后缀的条目继承失败轮次的思考强度，`provider/*` 条目始终继承"
     },
     "retry.fallbackRevertPolicy": {
       "sourceHash": "fd3ba2e96202fb1c31c06bc11270ed09ccca1608e53e09f49e7da24ff5072739",
@@ -1980,6 +1993,11 @@ export const zhCN = {
       "label": "静默启动",
       "description": "跳过欢迎屏幕和启动状态消息"
     },
+    "startup.modelScopeNotice": {
+      "sourceHash": "a377bf475d3affe9acf4ff28c0146aa28bfa0facd3a6ddba1d5604dfbf30f8a0",
+      "label": "模型范围提示",
+      "description": "若 `--models` 或 `enabledModels` 限定了模型范围，启动时列出 Ctrl+P 可轮换的模型。静默启动仍会隐藏此提示"
+    },
     "startup.showSplash": {
       "sourceHash": "b6e7ad7ff9d2c6b6f721fd25f712ffe59728a7f54da5e9e8274da27134c93bec",
       "label": "显示启动动画",
@@ -2067,9 +2085,9 @@ export const zhCN = {
       "description": "允许单独出现的 workflowz 附加其隐藏的 eval 工作流说明"
     },
     "completion.notify": {
-      "sourceHash": "d7bbafdf7657307edb3701a7f72fd244443e376675a0901de9450911acbd276d",
+      "sourceHash": "ddc2fdcad9b217fa5212ec9de179214118c54cb2109a53bbfcb9ee5cfb5a3650",
       "label": "完成通知",
-      "description": "当智能体结束一个回合时通知"
+      "description": "Agent 完成一轮或计划已就绪可供审批时发出通知"
     },
     "error.notify": {
       "sourceHash": "cb1fb099696ec586436217b93e7a988d4dcb5edacdc384bfa2b146381ea4c6c6",
@@ -2246,7 +2264,7 @@ export const zhCN = {
       }
     },
     "compaction.thresholdPercent": {
-      "sourceHash": "1710ae7fffc8612d102fd262105bb5668b55d9ba95bd30e4afec57a24964d54d",
+      "sourceHash": "ac34bbd1540a8d2e55026fc02ace0d3eb157b9fd6e00d81f93ff83e9b9a901fc",
       "label": "压缩阈值",
       "description": "上下文维护的百分比阈值；设为默认可使用旧版基于预留量的行为",
       "options": {
@@ -2300,7 +2318,7 @@ export const zhCN = {
         },
         "default": {
           "label": "默认",
-          "description": "旧版基于预留量的阈值"
+          "description": "上下文窗口减去预留量，最多 690K token"
         }
       }
     },
@@ -2347,6 +2365,17 @@ export const zhCN = {
       "sourceHash": "9f1c8938aa9a600a5f6f77ff018bae333e5dea1c2b3d5ac82f4973fa479e6525",
       "label": "保存 Handoff 文档",
       "description": "为自动 Handoff 流程将生成的 Handoff 文档保存为 markdown 文件"
+    },
+    "compaction.handoffTimeoutSeconds": {
+      "sourceHash": "09b3146e86898290319c490bdbd8fe50f54eba1fdd35551914f3876b1076e348",
+      "label": "Handoff 超时",
+      "description": "生成 Handoff 文档可用的秒数。超时后生成失败，自动压缩会尝试下一种方法。0 表示不限时",
+      "options": {
+        "0": { "label": "关闭", "description": "不限时" },
+        "300": { "label": "5 分钟" },
+        "600": { "label": "10 分钟" },
+        "1800": { "label": "30 分钟" }
+      }
     },
     "compaction.remoteStreamingV2Enabled": {
       "sourceHash": "fe385a6e54c98867b1e5c86ae621317034f0dbd670002b0fc8abddb8d37f19de",
@@ -2516,9 +2545,9 @@ export const zhCN = {
       }
     },
     "snapcompact.shape": {
-      "sourceHash": "05247a86267c78b1d5f7aab1d5d9a6f8fc5e281bd4d426e5e00cf23e32732a63",
-      "label": "Snapcompact 形状",
-      "description": "Snapcompact 呈现文本时使用的帧形状（用于压缩存档和内联图像）；自动模式会选择针对当前模型调优的形状",
+      "sourceHash": "080c83c41200084bc5f7a34dfdb199598473f9748ed06db46995877482f7037b",
+      "label": "Snapcompact 帧布局",
+      "description": "压缩存档与内联图像使用的网格布局。自动模式选择针对当前模型调优的布局。生成图像需要安装一种能覆盖待渲染文本的字体",
       "options": {
         "auto": {
           "label": "自动",
@@ -2526,7 +2555,7 @@ export const zhCN = {
         },
         "8x8r-bw": {
           "label": "8x8 重复，黑色",
-          "description": "unscii 方形字格，黑色墨迹，每行打印两次，副本位于浅色高亮带上"
+          "description": "方形字格，黑色墨迹，每行在浅色高亮带上重复一次"
         },
         "8x8r-sent": {
           "label": "8x8 重复，句子色调",
@@ -2534,15 +2563,15 @@ export const zhCN = {
         },
         "8x8u-bw": {
           "label": "8x8，黑色",
-          "description": "普通 unscii 方形字格，每行仅打印一次，黑色墨迹"
+          "description": "方形字格，每行仅打印一次，黑色墨迹"
         },
         "8x8u-sent": {
           "label": "8x8，句子色调",
-          "description": "普通 unscii 方形字格，墨色按句变色"
+          "description": "方形字格，墨色按句变色"
         },
         "6x6u-bw": {
           "label": "6x6 高密度，黑色",
-          "description": "将 unscii 压缩至 6x6——可读的最密字格、帧数最少——使用黑色墨迹"
+          "description": "密集的 6x6 字格，每帧可容纳更多字符，使用黑色墨迹"
         },
         "6x6u-sent": {
           "label": "6x6 高密度，句子色调",
@@ -2550,7 +2579,7 @@ export const zhCN = {
         },
         "5x8-bw": {
           "label": "5x8 旧版，黑色",
-          "description": "原版 X.org 5x8 字形，位于 2576px 帧上，使用黑色墨迹"
+          "description": "2576px 帧上的原版 5x8 网格，使用黑色墨迹"
         },
         "5x8-sent": {
           "label": "5x8 旧版，句子色调",
@@ -2558,31 +2587,31 @@ export const zhCN = {
         },
         "6x12-dim": {
           "label": "6x12，弱化停用词",
-          "description": "X.org 6x12 字形，黑色墨迹，功能词以灰色弱化显示"
+          "description": "6x12 字格，黑色墨迹，功能词以灰色弱化显示"
         },
         "8x13-bw": {
           "label": "8x13，黑色",
-          "description": "X.org 8x13 字形，黑色墨迹"
+          "description": "8x13 字格，黑色墨迹"
         },
         "8on16-bw": {
-          "label": "8x13，16px 行距，黑色",
-          "description": "8x16 字格中的 8x13 字形（增加行距），黑色墨迹"
+          "label": "8x16，黑色",
+          "description": "8x16 字格，增大行距，使用黑色墨迹"
         },
         "8on22-bw": {
-          "label": "8x13，22px 行距，黑色",
-          "description": "8x22 字格中的 8x13 字形——增加行距以避免各行拥挤；OpenAI/Google 的默认值"
+          "label": "8x22，增大行距，黑色",
+          "description": "8x22 字格，增大行距以免各行拥挤，OpenAI/Google 的默认值"
         },
         "11on16-bw": {
-          "label": "8x13，11px 字符步进，黑色",
-          "description": "11x16 字格中的 8x13 字形——增加字母间距以避免字符粘连；Anthropic 的默认值"
+          "label": "11x16，增大字间距，黑色",
+          "description": "11x16 字格，增加字符间距，Anthropic 的默认值"
         },
-        "silver16-bw": {
-          "label": "Silver 16，CJK",
-          "description": "在 16px 网格中使用内嵌的 Silver TrueType 字体，适用于 CJK 及其他非拉丁文字"
+        "cjk16-bw": {
+          "label": "CJK 16x22，黑色",
+          "description": "16px 宽的字格，增大行距，每个宽字符占一格"
         },
         "doc-8on16-bw": {
           "label": "Doc 8on16，黑色",
-          "description": "两栏自动换行的报纸式版面，使用 8x13 字形、16px 行距和黑色墨迹"
+          "description": "两栏自动按词换行的布局，使用 8x16 字格和黑色墨迹"
         },
         "doc-8on16-sent": {
           "label": "Doc 8on16，句子色调",
@@ -2755,17 +2784,17 @@ export const zhCN = {
       "description": "随嵌入 API 请求发送 input_type（召回时为 query，存储记忆时为 passage）；NVIDIA NIM 非对称嵌入模型要求此参数"
     },
     "mnemopi.llmMode": {
-      "sourceHash": "41d2c6637e4fd5922fcfc42df2d7431d73ac742305373424946bb2ce31290268",
+      "sourceHash": "a7881b58ad11ab1c69d44f1a977ded32413d3d4e85cc1e4313987664d2380e52",
       "label": "Mnemopi LLM 模式",
-      "description": "不使用 LLM、使用在线 tiny 模型（/models 中的 TINY 角色，否则为 @smol），或使用远程 OpenAI 兼容端点",
+      "description": "可停用 LLM、使用在线模型（依次尝试 /models 中的 MEMORY 角色、TINY、@smol），或使用远程 OpenAI 兼容端点",
       "options": {
         "none": {
           "label": "无",
           "description": "禁用由 LLM 支持的 Mnemopi 提取"
         },
         "smol": {
-          "label": "在线（tiny）",
-          "description": "使用在线 tiny 模型（/models 中的 TINY 角色，否则为 @smol）"
+          "label": "在线（记忆角色）",
+          "description": "使用在线模型，依次尝试 /models 中的 MEMORY 角色、TINY、@smol"
         },
         "remote": {
           "label": "远程",
@@ -3136,14 +3165,14 @@ export const zhCN = {
       "description": "阻止已有专用工具可用的 Shell 命令"
     },
     "bash.direnv": {
-      "sourceHash": "9656ed2f308c4358e9d1f8e40cefac08b345513f3ff88947a17343b58def2872",
+      "sourceHash": "d64f55238973bbb24a69edf3870af530bae5ddcb4e36e01aed377eda4d2a5a7f",
       "label": "direnv 自动加载",
-      "description": "自动将仓库的 direnv/devenv `.envrc` 加载到 Bash 会话中，无需手动运行 `direnv exec` 即可使用 devenv 工具和环境变量。遵循 direnv 的允许列表：未执行过 `direnv allow` 的 `.envrc` 绝不会运行"
+      "description": "通过内置 direnv 加载项目环境变量，遵循 direnv 的允许与拒绝规则"
     },
     "bash.direnvLoadTimeoutMs": {
-      "sourceHash": "f60138de40811fdfaa27de944e738ca7f22f05f98161752f7e66fec8cccfd89b",
+      "sourceHash": "a534a74bbe0ca1b7f1fcfd51a7964eee1e300ea5883e74435e05ad6b657e6287",
       "label": "direnv 加载超时（ms）",
-      "description": "首次运行 `direnv export` 的最长等待时间（冷启动的 devenv Shell 可能较慢）；超时后，会话将在没有 direnv 环境的情况下运行"
+      "description": "内置求值器执行 `.envrc` 的最长等待时间（冷启动的 devenv Shell 可能较慢）。超时后会话继续运行，跳过它导出的环境变量"
     },
     "shellMinimizer.enabled": {
       "sourceHash": "7d1d42845464a834e003deaebb23307815ade47face9053f86ed01ebcafcfb30",
@@ -3416,6 +3445,11 @@ export const zhCN = {
       "label": "GitHub CLI",
       "description": "启用 github 工具（按操作分派 repository、issue、pull request、diff、search、checkout、push 和 Actions watch 工作流）"
     },
+    "gitlab.enabled": {
+      "sourceHash": "bc50b302347ca9443a2045e5e20cd25d3c85a4bf61ce8227ffe1d2a709b460b1",
+      "label": "GitLab CLI",
+      "description": "启用 `gitlab` 工具，按操作处理项目、文件、议题、合并请求、讨论、搜索、检出、推送及 CI 流水线"
+    },
     "github.cache.enabled": {
       "sourceHash": "ab160d10168af22979ebdaa5bd68d85383e821d5d1314845111850bc5fd165ce",
       "label": "GitHub 视图缓存",
@@ -3527,9 +3561,23 @@ export const zhCN = {
       "description": "启用异步 Bash 命令和后台任务执行"
     },
     "async.printWake": {
-      "sourceHash": "541d71d07725bbf089174c13b08dd612a97a314fb5db8283bd124c25a1e92130",
+      "sourceHash": "037ae6d818fd753565da67161557ff02b39d86a62bd90425291a05a0ae4eded6",
       "label": "任务结果唤醒打印模式",
-      "description": "在打印模式（-p、--mode json）下，最后一条提示词处理完毕后，只要本次运行的后台任务仍在活动就继续运行，并在同一会话中为每个任务结果启动新轮次；没有待处理的任务或结果时退出。关闭时，打印模式在处理完提示词后退出，并取消运行中的任务"
+      "description": "在打印模式（`-p`、`--mode json`）下，处理完最后一条提示词后继续等待本次运行的后台任务，在同一会话中为每个任务结果启动新轮次，直至没有待处理的任务或结果。关闭时，处理完提示词即退出并取消运行中的任务，耗时的 bash/eval 调用也不会自动转到后台"
+    },
+    "wait.idleTimeout": {
+      "sourceHash": "11ff18e68918be6b3e31db4609af1d3eb7ebaa703eab0b0c0448cea0694452f7",
+      "label": "wait 空闲超时",
+      "description": "Agent 自己的后台任务与服务没有新进展时，`wait` 阻塞多久才返回仍在运行的快照。阶梯模式首次等待 5 秒，连续等待时用 4 分钟。指定时长后每次都等待该时长。设为“无”时，后台任务或服务结束、收到消息或引导、或被中断才结束等待。等待回复仍使用阶梯模式",
+      "options": {
+        "ladder": { "label": "阶梯等待", "description": "默认首次等待 5 秒，连续等待时用 4 分钟" },
+        "1m": { "label": "1 分钟" },
+        "5m": { "label": "5 分钟" },
+        "15m": { "label": "15 分钟" },
+        "30m": { "label": "30 分钟" },
+        "1h": { "label": "1 小时" },
+        "none": { "label": "无", "description": "阻塞到任务或服务结束，或收到消息" }
+      }
     },
     "async.widgets": {
       "sourceHash": "44d9a52cfcf2aa8f3c48b981bc15c934a831bf472976f1e8525e9ac6a1edf20a",
@@ -3799,17 +3847,17 @@ export const zhCN = {
       "description": "对子代理的编辑运行 LSP 格式化和诊断。默认关闭以降低子代理开销；无论是否开启，子代理都可使用 lsp 工具。"
     },
     "task.crossInstance": {
-      "sourceHash": "fd6dd434026b6df4e330c4fc16a17c038c8c768299f74548a433d14cd2a984b5",
+      "sourceHash": "bd639d164f1393f1a29ac9bcaef37b453c21fbe08e13dc555b9d756c229d564f",
       "label": "跨实例 Agent 消息",
-      "description": "允许此文件夹中的其他 omp 实例读取 Agent 输出，并发送可唤醒 Agent 的消息"
+      "description": "允许本机上的其他 omp 实例读取 Agent 输出，并发送可唤醒 Agent 的消息"
     },
     "task.maxRecursionDepth": {
-      "sourceHash": "d0d14939c269a02a443d715b757fe1d63925815b7d48add13466ee3b81a63f15",
+      "sourceHash": "3607a96f079b4fbea9f358888f5eefe43c18faf68b766df3a9035e8174e6e3fe",
       "label": "最大任务递归深度",
-      "description": "子代理可继续生成其自身子代理的层数",
+      "description": "从当前会话起允许生成的子代理层数。0 完全禁用子代理，1 只允许当前会话生成子代理",
       "options": {
         "0": {
-          "label": "无"
+          "label": "禁用"
         },
         "1": {
           "label": "一层"
@@ -3953,20 +4001,10 @@ export const zhCN = {
       "label": "Skill 命令",
       "description": "将 skill 注册为 /skill:name 命令"
     },
-    "commands.enableClaudeUser": {
-      "sourceHash": "42ad62f2672993a04a1d315376a40c8dfb586ab14d1f1a3b4c379860c1b41da8",
-      "label": "Claude 用户命令",
-      "description": "从 ~/.claude/commands/ 加载命令"
-    },
     "commands.enableClaudeProject": {
       "sourceHash": "2028517c23cd4af83388b1d356dc518c338d6eb9c9ed0408ebfada79222dd6ee",
       "label": "Claude 项目命令",
       "description": "从 .claude/commands/ 加载命令"
-    },
-    "commands.enableOpencodeUser": {
-      "sourceHash": "1c67a4c03dbfc5cb2a5a39c384d7310a94d94b9a6724b57f0a338f69f1bc4c7a",
-      "label": "OpenCode 用户命令",
-      "description": "从 ~/.config/opencode/commands/ 加载命令"
     },
     "commands.enableOpencodeProject": {
       "sourceHash": "8d969f229c2f64d8cbde0728ac4ce02493e8c772c97b0352ad2e774cfd89e8bd",
@@ -4005,25 +4043,6 @@ export const zhCN = {
         }
       }
     },
-    "providers.antigravityEndpoint": {
-      "sourceHash": "1e318646b30303f15f8c7f45adfa8f5b50d2e143440a4b6889bd81832ef3a8b6",
-      "label": "Antigravity 端点模式",
-      "description": "google-antigravity 提供商（聊天、搜索、图像、发现）的端点路由策略",
-      "options": {
-        "auto": {
-          "label": "自动",
-          "description": "先尝试生产端点，遇到 5xx/429 时故障转移到 sandbox"
-        },
-        "production": {
-          "label": "仅 Production",
-          "description": "强制仅使用生产端点"
-        },
-        "sandbox": {
-          "label": "仅 Sandbox",
-          "description": "强制仅使用 sandbox 端点"
-        }
-      }
-    },
     "providers.fireworksTier": {
       "sourceHash": "05064ba6ba68d1f55088dfc2b96325bad814135d9809d958f53f0b400bf2af7c",
       "label": "Fireworks 层级",
@@ -4040,37 +4059,54 @@ export const zhCN = {
       }
     },
     "live.voice": {
-      "sourceHash": "acc5780d172ab8e9a2c79e0021a5c17970d6f85b4b318dc6ac316ac286262f8e",
+      "sourceHash": "c32fac05d55da0425867b51c6254395a18bf27de09c27c5e5dcd42b781c623a5",
       "label": "实时语音音色",
       "description": "实时语音会话使用的音色；自定义实时端点可能接受其他音色名称（在配置文件中设置）",
       "options": {
         "arbor": {
           "label": "Arbor"
         },
+        "aube": { "label": "Aube" },
         "breeze": {
           "label": "Breeze"
         },
+        "bubbie": { "label": "Bubbie" },
         "cove": {
           "label": "Cove"
         },
         "ember": {
           "label": "Ember"
         },
+        "haetsal": { "label": "Haetsal" },
+        "hanul": { "label": "Hanul" },
+        "himari": { "label": "Himari" },
         "juniper": {
           "label": "Juniper"
         },
+        "leher": { "label": "Leher" },
         "maple": {
           "label": "Maple"
         },
+        "marin": { "label": "Marin" },
+        "miko": { "label": "Miko" },
+        "neer": { "label": "Neer" },
+        "porto": { "label": "Porto" },
+        "rindo": { "label": "Rindo" },
+        "rio": { "label": "Rio" },
+        "rivage": { "label": "Rivage" },
+        "selva": { "label": "Selva" },
         "sol": {
           "label": "Sol"
         },
+        "sonna": { "label": "Sonna" },
         "spruce": {
           "label": "Spruce"
         },
+        "tinta": { "label": "Tinta" },
         "vale": {
           "label": "Vale"
-        }
+        },
+        "viola": { "label": "Viola" }
       }
     },
     "live.endpoint": {
@@ -4130,6 +4166,11 @@ export const zhCN = {
       "sourceHash": "4f418a159bcd77ea507ed998fe9ee45c13d59905a5794c40a4e60538e5a582d0",
       "label": "语音朗读",
       "description": "在助手输出流式生成时通过扬声器朗读"
+    },
+    "speech.cloud": {
+      "sourceHash": "3e78c9168e077168f21ccc2b57c0a4642f6db49973f68171acd6733cb7c4f230",
+      "label": "云端语音朗读",
+      "description": "使用 `modelRoles.speech` 及其回退项配置的云端语音模型（openai-speech/xai-tts）朗读，将每个朗读片段发送到对应端点。关闭时由本地 Phonon 朗读"
     },
     "speech.mode": {
       "sourceHash": "4a5fc9373a3d7ff5c92e55d31746c31589dc46ac88d23839163eb52f34158bae",
@@ -4496,25 +4537,17 @@ export const zhCN = {
       }
     },
     "providers.fetch": {
-      "sourceHash": "b3f53bda97066dd97cc06e42194e06da96f6060bc5b50e0bff173a0b575066a0",
+      "sourceHash": "ba93d86e172e3d9f8bd8114e32b243331e766841e247fc59bec342aae0ac016b",
       "label": "网页读取提供商",
       "description": "`fetch`/`read` URL 工具的网页读取后端优先级",
       "options": {
         "auto": {
           "label": "自动",
-          "description": "优先级：native > trafilatura > lynx > parallel > firecrawl > jina"
+          "description": "优先级：local > parallel > firecrawl > jina"
         },
-        "native": {
-          "label": "原生",
-          "description": "进程内 HTML→Markdown 转换器（始终可用）"
-        },
-        "trafilatura": {
-          "label": "Trafilatura",
-          "description": "通过 uv/pip 自动安装"
-        },
-        "lynx": {
-          "label": "Lynx",
-          "description": "需要 `lynx` 系统软件包"
+        "local": {
+          "label": "本地",
+          "description": "进程内网页读取引擎（始终可用）"
         },
         "parallel": {
           "label": "Parallel",
@@ -4588,6 +4621,11 @@ export const zhCN = {
       "label": "Codex 重置额度挽回时限",
       "description": "启用自动兑换后，当已保存的 Codex 重置额度将在所设小时数内过期，且任一聊天窗口有值得恢复的用量时，消耗该额度。0 禁用提前挽回；5 分钟内到期的额度仍会尝试使用，不受用量限制"
     },
+    "codexResets.expirySalvage": {
+      "sourceHash": "1aae74f9a7db163379468d229ef4d4e50d274c3e64f0d3ed933c731836aee591",
+      "label": "挽回即将过期的 Codex 重置额度",
+      "description": "即使聊天用量窗口都未耗尽，也消耗即将过期的已保存 Codex 重置额度（完整重置会放弃每周窗口的剩余额度并重新开始计时）。关闭后，自动兑换只恢复额度已耗尽、无法使用的账户，到期额度会失效，最后 5 分钟也不会尝试挽回"
+    },
     "provider.appendOnlyContext": {
       "sourceHash": "c98ee8534acca533b8567ff2722eb49f8305266bf8dbdfdb5bcfcac9ac1da978",
       "label": "仅追加上下文",
@@ -4657,14 +4695,55 @@ export const zhCN = {
       "label": "智能体回应表情",
       "description": "邀请智能体在你的消息气泡上添加表情徽标，以回应这条消息"
     },
-    "tui.titleSpinner": {
-      "sourceHash": "5d6af659ad89599e4bb2d1b8d4b0d44307156238d8772c75e505861bfefeaf69",
-      "label": "终端标题旋转指示器",
-      "description": "终端标题中工作状态旋转指示器所用的字形集：盲文轮转、月相盈亏、单点循环或兼容 ASCII 的线条",
+    "tui.screen": {
+      "sourceHash": "db3a7b51718a2f0e209158dad049795c359cb3df40a0158c80f96ac6b935e15c",
+      "label": "终端显示模式",
+      "description": "普通终端中绘制会话的位置（Tern 自行绘制）：行内模式把对话记录留在终端回滚缓冲区，全屏模式使用备用屏幕，输入框固定在底部，在 omp 内用 PgUp/PgDn、Ctrl+Home/Ctrl+End 或鼠标滚轮浏览对话。退出时将对话写回终端，关闭“全屏退出时写回对话”可跳过。拖动选择文本，双击选词，三击选行。{shift}+拖动（iTerm2 中用 Option+拖动）绕过 omp 的选择处理",
+      "descriptionSource": "Where the session draws in a plain terminal (Tern draws its own): inline keeps the transcript in terminal scrollback; fullscreen uses the alternate screen with the composer pinned to the bottom and the transcript scrolled in omp (PgUp/PgDn, Ctrl+Home/Ctrl+End, mouse wheel), written to the terminal on exit unless Fullscreen Exit Transcript is off. Drag to select text; double-click selects a word, triple-click a line. {shift}+drag (Option+drag in iTerm2) bypasses omp selection",
       "options": {
+        "inline": { "label": "行内", "description": "在 Shell 提示符下方绘制，已完成的输出进入终端回滚缓冲区" },
+        "fullscreen": { "label": "全屏", "description": "使用备用屏幕，输入框固定在底部，在 omp 内滚动对话记录" }
+      }
+    },
+    "tui.copyOnSelect": {
+      "sourceHash": "e2cd3537a5a62aa544668e602999c0703fa007ca0e6c63a34365a6a3988f8d09",
+      "label": "全屏选中即复制",
+      "description": "在全屏模式下选中文本后，松开鼠标即复制（默认开启）"
+    },
+    "tui.wheelLines": {
+      "sourceHash": "d3e0e1bf1e88ade4045456435827c99038a318ae0109b6bc120fd8cbc58ca1d9",
+      "label": "全屏滚轮行数",
+      "description": "全屏模式下每次滚轮事件滚动的行数。0 表示随手势速度调整"
+    },
+    "tui.fullscreenMouse": {
+      "sourceHash": "8962a2ce191a2fba7dcad32ae5b0d99c1555cbcec2e5fbbff8a44fb9d51aa1ff",
+      "label": "全屏鼠标操作",
+      "description": "用鼠标选择对话文本、操作滚动条和滚轮。关闭后由终端处理文本选择，改用键盘滚动"
+    },
+    "tui.exitTranscript": {
+      "sourceHash": "bc40c0a57d064e059a5c431262429731541505f29011174d5eec1e014f44653f",
+      "label": "全屏退出时写回对话",
+      "description": "退出时把对话记录写入普通屏幕。关闭后直接恢复原屏幕，省略追加内容"
+    },
+    "tui.scrollbar": {
+      "sourceHash": "f694fc490ec1e500f7c88cca93df8ce919e18da417826c83cc56b5767bfa729f",
+      "label": "全屏滚动条",
+      "description": "全屏模式下，内容超出可视区域时显示滚动条（默认开启）"
+    },
+    "tui.showLinkUrl": {
+      "sourceHash": "5972bbde589ac604c0f4e0d4af4959bdf569bf69b1218281af3953262dc5fe46",
+      "label": "显示链接 URL",
+      "description": "在有链接文字的 Markdown 链接后用括号显示目标 URL。关闭后，仅在终端支持点击链接文字时隐藏 URL"
+    },
+    "tui.titleSpinner": {
+      "sourceHash": "f55f47a85e46f39b5907600126c0751711352391eb386d9e032373c5cb08e735",
+      "label": "终端标题旋转指示器",
+      "description": "终端标题中工作状态指示器的字形：居中盲文轮转、经典盲文轮转、月相盈亏、单点循环或兼容 ASCII 的线条",
+      "options": {
+        "centered": { "label": "居中", "description": "三点字形 ⠙⠸⢰⣠ 绕整个字格循环，与标题对齐居中（默认）" },
         "braille": {
           "label": "盲文",
-          "description": "经典的 ⠋⠙⠹ 轮转（默认）"
+          "description": "经典的 ⠋⠙⠹ 轮转，在标题旁偏上显示"
         },
         "pulse": {
           "label": "脉动",
@@ -4681,10 +4760,10 @@ export const zhCN = {
       }
     },
     "tui.mouse": {
-      "sourceHash": "f3c8ed1665ef359e15d1c0fd06e48243ce52cd647c5aa8e5b88bf0f94e6e8ea9",
+      "sourceHash": "a68899903591913b965c855d9cf236a36810dfd952378254e965e2f1468575f8",
       "label": "鼠标点击聚焦",
-      "description": "在主会话中捕获鼠标点击，使实时子 Agent 卡片和 HUD 行可通过点击聚焦，并在悬停时高亮目标；扩展所属链接上的点击会传给对应扩展（也可用链接提示键而不使用鼠标来选择链接）。开启后，原生文本选择改为 {shift}+拖动；鼠标捕获会让滚轮无法滚动（终端改为把滚轮事件上报给 omp），请改用终端的键盘回滚按键，或关闭此项",
-      "descriptionSource": "Capture mouse clicks in the main session so live subagent cards and HUD rows focus on click, with a hover highlight on the target, and clicks on extension-owned links reach their extension (the link-hint key picks them without the mouse). Native text selection becomes {shift}+drag while on, and mouse capture stops wheel scrolling — the terminal reports wheel ticks to omp instead — so scroll with the terminal's keyboard scrollback keys, or turn this off"
+      "description": "在主会话中捕获鼠标点击，使实时子 Agent 卡片和 HUD 行可通过点击聚焦，并在悬停时高亮目标。扩展所属链接上的点击会传给对应扩展，也可用链接提示键选择链接。开启后，原生文本选择改为 {shift}+拖动。行内模式下，终端会把滚轮事件上报给 omp，原生滚轮滚动停止，请用终端的键盘回滚按键，或关闭此项",
+      "descriptionSource": "Capture mouse clicks in the main session so live subagent cards and HUD rows focus on click, with a hover highlight on the target, and clicks on extension-owned links reach their extension (the link-hint key picks them without the mouse). Native text selection becomes {shift}+drag while on, and in inline mode mouse capture stops native wheel scrolling — the terminal reports wheel ticks to omp instead — so scroll with the terminal's keyboard scrollback keys, or turn this off"
     },
     "display.pinnedAgents": {
       "sourceHash": "01fb7f1651c02d82ca1765bf78b136248dd7cb94fe686af3beb2451d8bf3c16c",
@@ -5078,6 +5157,27 @@ export const zhCN = {
         }
       }
     },
+    "find.timeoutMs": {
+      "sourceHash": "49f57e06921bea462aa602ac39e4e3a180bb0b0592fd543e89ba5cf8170748af",
+      "label": "find 超时",
+      "description": "单次 `find` 工具调用的实际耗时上限（1000 至 600000 毫秒）。判定模型响应慢或串行处理时可调高。超时后返回已验证的命中项",
+      "options": {
+        "20000": { "label": "20 秒" },
+        "60000": { "label": "1 分钟" },
+        "120000": { "label": "2 分钟" },
+        "300000": { "label": "5 分钟" },
+        "600000": { "label": "10 分钟" }
+      }
+    },
+    "images.questionRouting": {
+      "sourceHash": "d2a6d7c92c0e3bc357b0bd48d7ba3e48edcc31d23bd597149f19a6520c880f68",
+      "label": "图像问答模型路由",
+      "description": "选择回答 `read` 的 `?q=` 图像问题的模型。自动模式依次尝试视觉角色、默认角色和当前模型，再尝试任一可用视觉模型，可能使用其他提供商。仅当前模型模式下，若当前模型无法读取图像，则请求失败",
+      "options": {
+        "auto": { "label": "自动", "description": "依次尝试视觉角色、默认角色、当前模型，再尝试任一可用视觉模型" },
+        "active": { "label": "仅当前模型", "description": "绝不向其他模型或提供商发送图像" }
+      }
+    },
     "images.questionTimeoutMs": {
       "sourceHash": "addb2c58be4eb11390500602f75075398a60ffae7ff3fe3c1ac5546ddb46b078",
       "label": "图像问答超时",
@@ -5097,30 +5197,6 @@ export const zhCN = {
         },
         "300000": {
           "label": "5 分钟"
-        }
-      }
-    },
-    "tools.speculativeExecution.enabled": {
-      "sourceHash": "1f12be3843248d818e2a96881948136db49be31aae37d0bcc45ebc68dc1eacfa",
-      "label": "实验性推测执行",
-      "description": "启用首批可安全丢弃结果的操作：通过直接 `read` 调用和嵌套 `eval` 执行已验证的本地读取。网络请求、提供商生成和实际文件系统写入不在此基础范围内"
-    },
-    "tools.speculativeExecution.maxInFlight": {
-      "sourceHash": "769d65e3ef81d91c0623a45f5fdc1d04d31c52d58649715cdf5f5a6b4ddd6728",
-      "label": "推测执行并发数",
-      "description": "正常分派前允许运行的已验证本地读取的最大数量",
-      "options": {
-        "1": {
-          "label": "1 个操作"
-        },
-        "2": {
-          "label": "2 个操作"
-        },
-        "3": {
-          "label": "3 个操作"
-        },
-        "4": {
-          "label": "4 个操作"
         }
       }
     },
@@ -5193,9 +5269,9 @@ export const zhCN = {
       }
     },
     "worktree.clone": {
-      "sourceHash": "d8a9c9137dafe7fff714dbf7a5e96ebbc085844fae59f395fab97797c66cbe54",
+      "sourceHash": "f98f43c7bc4298cbd18bfa0d5e07dd8ab38a04f6d0e273c02b51c8b4495c2519",
       "label": "将检出目录克隆到工作树",
-      "description": "通过 `github pr_checkout` 或 bash 中的 `git worktree add` 创建新工作树时，先对当前检出目录进行写时复制克隆，以保留被忽略的构建产物（`node_modules`、`target`）；文件系统不支持克隆时回退到普通检出"
+      "description": "通过 `github pr_checkout` 或 bash 中的 `git worktree add` 创建新工作树时，先对当前检出目录进行写时复制克隆。被忽略的构建产物（`node_modules`、`target`）及秘密文件（如 `.env` 和签名密钥）也会带入新工作树。文件系统不支持克隆时回退到普通检出"
     },
     "worktree.cleanSource": {
       "sourceHash": "4d35f684560894da43ae06091cb785ce2eabf253f82d0ebd7457653fdbb05f69",
@@ -5399,9 +5475,9 @@ export const zhCN = {
       "description": "通过 OSC 7501 报告 Agent 正在工作、等待用户、已完成或失败的状态，供终端页签指示器和 Agent 收件箱使用"
     },
     "bash.gitGuard": {
-      "sourceHash": "e8b82c6c1ccfbe93376bb7fdd3c1f90f8037d0d04d2a98a68c3c79ce29280257",
+      "sourceHash": "cffd9bcdc8db1143ecef7786d1e280dcaad15864b36978b62554cf2cbc81d68a",
       "label": "Git 防护",
-      "description": "在仓库的主检出目录中拒绝会丢弃或移动共享工作的 Git 命令：stash、reset --hard 或重置到另一提交，以及非合并或 rebase 冲突期间的 checkout/switch/restore。在关联工作树中允许执行，但会先保存这些命令将丢弃的未提交更改"
+      "description": "在仓库的主检出目录中，拒绝会丢弃或移动共享工作的 Git 命令：stash、reset --hard 或重置到另一提交、rebase/merge/pull/cherry-pick/revert（继续或中止当前操作除外）、commit --amend、非 dry-run 的 clean，以及非 merge/rebase 冲突期间的 checkout/switch/restore。在非裸的关联工作树中允许这些命令，执行 reset/checkout/switch/restore 前会先保存将被丢弃的未提交更改"
     },
     "worktree.onStart": {
       "sourceHash": "eb75fe3d4c29d8239f30e8668bdb130bb3d03544ba2b63b8db5580dfbdcec3e6",

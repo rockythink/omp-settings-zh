@@ -2,6 +2,15 @@
 
 从 18.4.6 起，宿主适配以目标 OMP 稳定版编号为基线；独立插件增量使用新的补丁号并注明实际宿主，不复用已发布编号，不修改历史标签。
 
+## [19.3.0] - 2026-11-29（未发布候选）
+
+- 对齐官方 OMP、coding-agent、utils、Stats 和 TUI 19.3.0，固定官方提交 `828ffec8b1250c7da95df78d6ce27857ae9a8df7`。本机二进制与官方 darwin-arm64 校验和一致，`omp update` 确认已是最新版。
+- Settings 由 487 增至 499 项 UI。新增 18 项，删除 6 项，复核 21 项原文或选项变化。新增全屏终端动态键位说明、工具活动三档显示、Devin 服务层级、云端朗读与 Codex 重置额度选项。其余 460 项原文与译文保持。
+- Commands 为 90 个命令、99 个名称及别名。新增 `/ultrafast`，更新 `/fast`、`/computer`、`/reload-plugins`、`/skills`，移除官方已撤销的两项动态说明。透传官方统一提及菜单的预热、同步候选、异步增量和接受动作。
+- Stats 补译 AI 积分标签及提供商表头提示。复用现有 UI 选择器，积分数值、空值、同名数据及权限仍按官方行为处理。官方冷摄取修复属于目标标签，完整冷启动验收仍待执行。
+- 冻结安装和 `bun run check` 通过（73 个测试，Settings 499/499、Commands 90/90，漂移为零）。真实官方编译版以隔离本地 link 和测试专用 opener 复验积分四处展示、数值及原 API、单监听器、BUN_OPTIONS 合并和卸载，正常与人为失败资源回收通过。稳定性回归独立于系统默认 opener 和冷摄取门禁。
+- 锁屏期间只执行用于当前适配的定向回归。真实完整交互、系统默认开页及精确 SHA 冷安装待验，19.3.0 取代 19.2.1 候选。Tern 可选路径未验证，Windows 草稿独立维护。
+
 ## [19.2.1] - 2026-11-26（未发布候选）
 
 - 对齐官方OMP/coding-agent/utils/Stats/TUI19.2.1，固定tag commit `b55cd1bb664d8ab46ddc77f2a34eb47555dbf1ac`。本机官方二进制SHA-256 `43943119837612b2da72250ab7efe22ff8ca239eabebd4f702f34e3a144fdd3d`匹配官方darwin-arm64 Release digest；经受管启动器 `omp update` 确认Already up to date，未改变安装来源。

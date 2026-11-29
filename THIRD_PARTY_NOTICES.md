@@ -2,13 +2,13 @@
 
 ## 当前状态
 
-`src/translations/zh-CN.ts`依据OMP19.2.1官方英文完整注册图独立复核：648定义/487UI；新增 `bash.reapBackground`（回收后台进程），其余486项/9动态getter不重译。19.2.0曾新增三项Vim设置、escalate选项并复核六项原文及九项键位哈希。仅翻译显示，不改变默认值、原value、保存、进程回收、凭据或项目授权，不复用第三方中文译文。
+`src/translations/zh-CN.ts` 依据官方 OMP 19.3.0 的 659 个设置定义和 499 项 UI 元数据独立翻译。新增 18 项，删除 6 项，复核 21 项原文与选项变化。原设置值、凭据标记、项目授权和保存由官方宿主负责。
 
-`src/translations/slash-commands.ts`保存官方OMP19.2.1的89说明/98标识/9别名/27动态回调；19.2.1注册表与补全接口逐字节不变，命令侧主要共用 `errorMessage`；19.2.0曾改译 `/branch` 说明并随官方迁移测试导入。不改变候选数据、匹配排序、参数或原生插入执行。
+`src/translations/slash-commands.ts` 依据官方 OMP 19.3.0 的 90 条说明、99 个标识和 9 个别名维护。当前有 25 个动态回调。补全的排序、候选数据、参数和接受结果由原生 provider 决定。
 
-`src/stats/translations.ts`审阅基线为官方 `@oh-my-pi/omp-stats@19.2.1`；121源码中仅Frustration客户端/服务端共用 `errorMessage`，文案与DOM不变。946键（含按8个官方范围展开的范围说明）、156通用严格模板＋9作用域属性模板，另有6个仅用于失败原因列的原因标签与2个仅用于Gain来源列的来源标签；browser/mutations/preload不改。npm仅作审阅来源，实际运行时是官方compiled，在原监听器同源注入，不重新分发Stats实现或二进制；19.2.1真实Web完整门禁未完成。
+`src/stats/translations.ts` 审阅基线为官方 `@oh-my-pi/omp-stats@19.3.0`。当前有 948 个固定键、156 个通用严格模板及 9 个作用域属性模板。新增 AI 积分及其表头说明译文。npm 源码用于审阅，用户实际运行官方编译 Stats。
 
-固定官方Git树commit `b55cd1bb664d8ab46ddc77f2a34eb47555dbf1ac`（v19.2.1，完整树13006项未截断）与npm源码按Git blob比较：coding-agent 2794/2795份一致，唯一例外是发布时生成、不在Git树中的 `tools/browser/relay/extension.generated.json`（Browser Relay扩展打包产物，与三面无关）；utils152、Stats121、TUI163份全同。冷摄取[Issue #17754](https://github.com/can1357/oh-my-pi/issues/17754)/[PR #17758](https://github.com/can1357/oh-my-pi/pull/17758)已由上游合并且为当前tag祖先（ahead6487、behind0）；当前compiled冷摄取仍须真实Web验收。不以局部源码、自编译或第三方构建代替官方制品。
+固定官方 Git 树提交 `828ffec8b1250c7da95df78d6ce27857ae9a8df7`（v19.3.0，完整树 13044 项）与 npm 源码按 Git blob 核验。coding-agent 2773/2774 份一致，差异为发布时生成的 `tools/browser/relay/extension.generated.json`。utils 153、Stats 121、TUI 171 份全部一致。冷摄取修复 [#17758](https://github.com/can1357/oh-my-pi/pull/17758) 为目标标签祖先，当前编译制品仍需完成独立冷启动验证。
 
 ## Oh My Pi
 
@@ -17,7 +17,7 @@
 - Project: Oh My Pi
 - Repository: https://github.com/can1357/oh-my-pi
 - License: MIT
-- Baseline reviewed: v19.2.1 (b55cd1bb664d8ab46ddc77f2a34eb47555dbf1ac)
+- Baseline reviewed: v19.3.0 (828ffec8b1250c7da95df78d6ce27857ae9a8df7)
 - Copyright notices in the reviewed upstream license:
   - Copyright (c) 2025 Mario Zechner
   - Copyright (c) 2025-2026 Can Bölük
