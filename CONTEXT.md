@@ -1,5 +1,21 @@
 # Project Context
 
+## 19.4.0 定向维护（2026-11-30，未发布）
+
+起点本地 `main` 与远端 `main` 同为 `b465f0adf41eb692dd6a8440b3f0d8a84e93f085`，[CI 46277509751](https://github.com/rockythink/omp-settings-zh/actions/runs/46277509751) 的 macOS/Linux 均成功。最后正式 [v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0) 之后起点已有 16 个候选提交。Windows [PR #1](https://github.com/rockythink/omp-settings-zh/pull/1) 仍关闭、草稿、未合并。
+
+本机官方 OMP 起点为 19.3.0，官方后台更新先于显式 `omp update` 将原二进制升级到 19.4.0，随后显式命令报告已是最新版。SHA-256 `67b2cce774bd353c4d402a6ea1710ca3050603feeec60c2ac54ad453514bea62` 同时匹配官方 darwin-arm64 Release digest 和 SHA256SUMS。普通登录 zsh 解析到原受管启动器，升级前后启动器哈希一致。本机插件起点为 `github:rockythink/omp-settings-zh` 的 19.3.0（`b465f0a`），doctor 5/0/0。
+
+官方 coding-agent、utils、Stats、TUI 均为 19.4.0，固定来源 `b28a3d938dfc2dc51a94c4e068e7f5041f77379a`。冷摄取 #17754 已关闭，#17758 合并提交 `febb26794905ce8990e5cba714f4392695b7172d` 为该标签祖先。从官方二进制内嵌归档解出的 Stats `index.js` SHA-256 为 `0c81ef512128665a5aff939e08e791cc0532c560ec040eaad24c260a249e4525`，与已核验来源的 npm 制品逐字节一致。官方查询重查最新 live 版本的修复保留。目标制品的自然冷摄取仍需独立对照。
+
+Settings 为 662 个定义、502 项 UI、10 个动态 getter。新增提供商图标、代码块边框、Act，复核五条说明，无删除。Commands 为 91 个定义、100 个标识、9 个别名和 26 个动态回调。`/schedule` 的空队列和计数状态由官方回调提供，范围只及顶层显示。有效服务层级、原生 effort 键位和统一提及的可选能力仍来自宿主。Stats 共享主题、Requests/Errors 表及 Tools 列沿用 948 个固定键、156 个通用模板和 9 个作用域属性模板。
+
+实际官方编译版定向冒烟覆盖共享 Settings 元数据、同源 JS 和单监听器、主题属性英文恢复、Requests/Errors/Tools 表头及同名数据、积分和原 API、刷新、干净本地 link、dry-run 与卸载。Bun 1.4.5 保留 `--smol` 和用户 preload，所有推理尝试为零。专属 headless Chrome 以同一主标签遍历各路由，测试专用 opener 原样转交 URL。
+
+资源 run `omp-native-posix-n4Hu0P` 正常和人为断言失败回收均通过。页面 5 建/5 关，账本 29 个 PID 均退出，Stats 端口 59312/59319 与 opener 转发端口 59305 无监听。私有 preload、Profile 和运行树已回收。用户浏览器页面未操作，历史归属未知记录保留。
+
+桌面锁定，显示器计数 0。恢复条件为可观察、可安全回收的普通桌面，随后在固定目标宿主和最终提交上完成 TUI 搜索、原生编辑、Tab/Enter 和语言往返，Stats 全页、首次摄取、API/SSE/费用边界、真实默认 opener、命名 Profile/生命周期与精确 SHA 冷安装。Tern 可选路径未验证，Windows 草稿独立维护。
+
 ## 19.3.0 定向维护（2026-11-29，未发布）
 
 起点本地 main 与远端 main 同为 `4e364dfbefc8ccf56a88ff4413cb8d87b8b31ead`，[CI 45846755292](https://github.com/rockythink/omp-settings-zh/actions/runs/45846755292) 两平台成功。最后正式 [v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0) 之后已有 15 个候选提交。Windows PR #1 为 closed/draft/unmerged，工作区 42 项未跟踪内容保持用户所有。

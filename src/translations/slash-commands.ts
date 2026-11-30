@@ -1,4 +1,4 @@
-/* Display-only translations; source-review baseline OMP 19.3.0 (828ffec8b1250c7da95df78d6ce27857ae9a8df7). */
+/* Display-only translations; source-review baseline OMP 19.4.0 (b28a3d938dfc2dc51a94c4e068e7f5041f77379a). */
 export const slashCommandTranslations = [
   {
     "name": "security",
@@ -170,6 +170,11 @@ export const slashCommandTranslations = [
     "name": "open",
     "en": "Open the last link from the conversation in your browser (or pick one with /copy)",
     "zh": "在浏览器中打开对话中的最后一个链接（或用 /copy 选择）"
+  },
+  {
+    "name": "schedule",
+    "en": "Send a prompt later: after a duration, at a time, or when the rate limit resets",
+    "zh": "稍后发送提示词：等待一段时间、到指定时刻或速率限制重置时发送"
   },
   {
     "name": "todo",

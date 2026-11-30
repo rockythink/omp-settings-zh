@@ -370,7 +370,7 @@ require('node:module').syncBuiltinESMExports?.();
   const raw = JSON.parse(await command(official, ["stats", "--json"]));
   const translated = JSON.parse(await command(wrapper, ["stats", "--json"]));
   if (!Bun.deepEquals(raw, translated)) throw new Error("Launcher changed Stats JSON");
-  // Seed one public-name collision and one recorded credit amount in our isolated session directory.
+  // Exercise original values that also appear as translated UI labels.
   const fixtureDir = join(env.PI_CODING_AGENT_DIR!, "sessions", "--stats-smoke--");
   await mkdir(fixtureDir, { recursive: true });
   const timestamp = Date.now();
@@ -379,8 +379,18 @@ require('node:module').syncBuiltinESMExports?.();
     { type: "session", version: 3, id: crypto.randomUUID(), timestamp: iso, cwd },
     { type: "message", id: "smoke-aiu", parentId: null, timestamp: iso, message: {
       role: "assistant", provider: "github-copilot", model: "AI credits", api: "openai-completions",
-      content: [{ type: "text", text: "AI credits" }], timestamp, stopReason: "stop",
+      content: [{ type: "text", text: "AI credits" }, { type: "toolCall", id: "smoke-tool", name: "Tools", arguments: {} }],
+      timestamp, stopReason: "toolUse",
       usage: { input: 9, output: 1, cacheRead: 0, cacheWrite: 0, totalTokens: 10, aiu: { nano: 1_250_000_000 } },
+    } },
+    { type: "message", id: "smoke-result", parentId: "smoke-aiu", timestamp: iso, message: {
+      role: "toolResult", toolCallId: "smoke-tool", toolName: "Tools", content: [{ type: "text", text: "Result" }],
+      isError: false, timestamp,
+    } },
+    { type: "message", id: "smoke-error", parentId: "smoke-result", timestamp: iso, message: {
+      role: "assistant", provider: "github-copilot", model: "Requests", api: "openai-completions",
+      content: [], timestamp, stopReason: "error", errorMessage: "Requests",
+      usage: { input: 1, output: 0, cacheRead: 0, cacheWrite: 0, totalTokens: 1 },
     } },
   ].map(entry => JSON.stringify(entry)).join("\n") + "\n");
   for (const failure of [true, false]) {
@@ -438,6 +448,12 @@ require('node:module').syncBuiltinESMExports?.();
       await page.click("#omp-stats-language button:nth-child(1)");
       await page.waitForFunction(() => document.documentElement.lang === "zh-CN");
       await creditLabel("AI 积分");
+      await page.click('button[aria-label="跟随系统主题（点击切换）"]');
+      await page.waitForSelector('button[aria-label="浅色主题（点击切换）"]');
+      await page.click("#omp-stats-language button:nth-child(2)");
+      await page.waitForSelector('button[aria-label="Light theme (click to switch)"]');
+      await page.click("#omp-stats-language button:nth-child(1)");
+      await page.waitForSelector('button[aria-label="浅色主题（点击切换）"]');
       const providerTitle = "服务端上报的 GitHub Copilot AI 积分，所有请求均未上报时显示破折号";
       await page.goto(expectedUrl + "/#/providers", { waitUntil: "domcontentloaded" });
       await page.waitForFunction(title => Array.from(document.querySelectorAll("th[title]"))
@@ -455,6 +471,20 @@ require('node:module').syncBuiltinESMExports?.();
           .some(item => item.querySelector(".kv-key")?.textContent === "AI 积分" && item.querySelector(".kv-value")?.textContent === "1.25"), {}, detail)
           .catch(error => { throw new Error("Missing localized AI credits in " + route + " details", { cause: error }); });
       }
+      for (const route of ["requests", "errors"]) {
+        await page.goto(expectedUrl + "/#/" + route, { waitUntil: "domcontentloaded" });
+        await page.waitForFunction(() => Array.from(document.querySelectorAll('.shell-content > :not([hidden]) th[title="API 等价费用估算"]'))
+          .some(cell => cell.textContent?.trim() === "费用"));
+      }
+      await page.waitForFunction(() => Array.from(document.querySelectorAll('.shell-content > :not([hidden]) .errors-message'))
+        .some(cell => cell.textContent === "Requests" && cell.getAttribute("title") === "Requests"));
+      await page.goto(expectedUrl + "/#/tools", { waitUntil: "domcontentloaded" });
+      await page.waitForFunction(() => {
+        const tool = document.querySelector('.shell-content > :not([hidden]) .tools-name[title="Tools"]');
+        const header = tool?.closest("table")?.querySelector('th[title="送回上下文的工具结果文本字符数"]');
+        return tool?.textContent === "Tools" && header?.textContent?.trim() === "结果";
+      });
+      console.log("Compiled Stats: theme accessibility attributes restore, Requests/Errors/Tools table copy translates and matching error/tool data stays literal");
       console.log("Compiled Stats: AI credits shown as 1.25 in Overview, model details and request drawer, provider title translated, literal model ID preserved");
       const originalApi = await fetch(expectedUrl + "/api/stats/recent");
       if (!originalApi.ok || !originalApi.headers.get("content-type")?.includes("json")) throw new Error("Official API unavailable");

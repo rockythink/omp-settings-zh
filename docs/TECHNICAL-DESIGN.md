@@ -1,7 +1,7 @@
 # omp-settings-zh 技术设计
 
-- 实现候选为 19.3.0，发布状态以 GitHub tag 和 Release 为准。
-- 目标为官方 OMP 19.3.0，外部 Bun 最低 1.4.4。Tern 可选路径未验证。
+- 实现候选为 19.4.0，发布状态以 GitHub tag 和 Release 为准。
+- 目标为官方 OMP 19.4.0，外部 Bun 最低 1.4.4。Tern 可选路径未验证。
 - 核心约束：不分叉、不重写设置面板、不修改设置语义
 
 ## 1. 运行边界
@@ -94,6 +94,8 @@
 
 19.3.0 为 659 个定义、499 项 UI、10 个动态说明 getter。`tui.screen` 新增 `{shift}` 模板，`tui.mouse` 补充行内滚动限制。宿主重组注册表的 effect 绑定并新增 `prepaint` 字段，设置面板消费的共享 `ui` 和显示副本合同保持。原生搜索编辑迁用 `segmentGraphemes`。官方负责工具活动显示、全屏选择、渲染及设置保存。
 
+19.4.0 为 662 个定义、502 项 UI、10 个动态说明 getter。`composer.providerIcon` 与 `tui.codeFrame` 默认关闭，`act.enabled` 默认 `auto`。更新 `bash.reapBackground`、`browser.freezeOnTurnEnd` 和 `github.cache.*` 三项缓存说明。注册表、设置宿主与定义消费入口保持，原生搜索编辑与提供商限额控件的运行行为由官方负责。
+
 ## 5. Extension 生命周期与语言命令
 
 `src/index.ts` 在 `session_start` 的主会话中默认应用中文。宿主模块加载错误在动态调用边界内捕获，转换成兼容性提示，不让入口导入错误阻止会话启动。
@@ -140,6 +142,8 @@
 19.2.1的注册表、动态回调、`builtin-completions.ts`、`autocomplete/autocomplete.ts`及扩展provider接口逐字节不变；命令侧主要把 `errorMessage` 移至pi-utils，`/wt`创建时新增session归属，均不涉及补全说明或原生插入。interactive-mode的显示设置同步与图像能力变化不改变 `addAutocompleteProvider` 包装链。有效服务层级仍由官方 `effectiveServiceTier(model)` 读取。
 
 19.3.0 为 90 个定义、99 个标识、9 个别名和 25 个动态说明。`/fast` 与 `/computer` 的状态由官方移至 `/session info`，顶层补全采用静态说明。`/switch` 仍按原 provider 的有效服务层级排序，官方服务层级扩展到 Devin。公开工厂类型和裸 `/`、折叠 `/skill:` 的同步接口保持。实际传入工厂的 `PromptActionAutocompleteProvider` 增加四个 Composer 可选能力，包装器在存在时保留 `warmMentions`、`trySyncMentionCompletion`、`getMentionSuggestions`、`applyMentionCompletion` 的宿主绑定及原结果。统一提及流的候选、部分结果、取消、范围锁定与 effort 插入沿用原生实现。
+
+19.4.0 为 91 个定义、100 个标识、9 个别名和 26 个动态说明。新增 `/schedule`，由宿主读取待发送提示词数量。有待发送提示词时译出 `Scheduled: N`，队列为空时显示静态说明，正文和参数保持原文。官方共用 `/model` 和 `/switch` 的状态回调，继续从 `viewSession` 读取模型，`/switch` 候选依旧按有效服务层级处理。子命令与提及源调整由原生补全处理，插件继续透传同步、异步、部分结果、取消和可选能力。
 
 ## Stats Web 显示适配
 
@@ -191,6 +195,8 @@
 - 19.2.0：121源码中只有服务端`parser.ts`一处注释变化（pi-tui→coding agent），客户端逐字节不变；`stats-cli.ts`仅把`formatKeyHint`/`truncateToWidth`/`initTheme`导入迁到coding-agent，启动、端口与开页流程不变，`utils/open.ts`不变，`getPluginsNodeModules`不变。946键/156通用模板＋9属性模板及browser/mutations/preload不改。
 - 19.2.1：121源码中仅 `client/routes/FrustrationRoute.tsx` 与 `frustration.ts` 共用pi-utils的 `errorMessage`，实现仍为Error.message或String(value)，输出行为不变。文案、DOM、query/query-store/live、stats-cli与openPath不变；946键/156通用模板＋9属性模板及browser/mutations/preload不改。utils新增词法路径包含辅助函数并修复 `..name` 子目录判断，`getPluginsNodeModules`稳定包路径不变。
 - 19.3.0 为 121 个 Stats 源文件，95 个客户端源文件。新增 Copilot AI 积分，官方存储 nano-AIU，客户端在概览、模型详情、提供商表和请求抽屉格式化。`.stat-label`、`.kv-key`、`th` 与 `th[title]` 已覆盖固定文案，补两条静态译文后为 948 键、156 个通用模板与 9 个作用域属性模板。数值与空值标记沿用官方，模型、正文及 API 等数据区域继续按原边界排除。`query.ts`、`query-store.ts`、`stats-cli.ts` 和 `openPath` 不变。服务端实时摄取新增持续写入时 5 秒最大等待，完整同步按结束时间安排下次扫描。当前官方编译制品的首次摄取仍需单独验证。
+
+- 19.4.0 为 123 个 Stats 源文件，97 个客户端源文件。主题共用组件沿用 `.btn` 与 `omp-stats-theme`，Requests/Errors 共用请求表和费用列，Tools 共用工具名、结果列及错误显示。现有白名单覆盖表头及按钮属性，`.tools-name`、错误正文等数据区继续排除。译文维持 948 键、156 通用模板与 9 个作用域属性模板。`query.ts`、`query-store.ts`、实时摄取、`stats-cli.ts` 和 `openPath` 保持。
 
 ## 6. 检查与真实验证
 

@@ -408,6 +408,7 @@ test("official live callbacks cover every state family without changing matching
     get viewSession() { return this.session; },
     session: {
       settings, get model() { return model; }, isStreaming: false,
+      scheduledPrompts: { prompts: [] as { text: string }[] },
       getGoalModeState: () => goal,
       isSlowModeEnabled: () => slow, configuredThinkingLevel: () => effort, getAdvisorStats: () => advisors,
       getActiveToolNames: () => tools, getAllToolNames: () => allTools,
@@ -529,6 +530,20 @@ test("official live callbacks cover every state family without changing matching
   usage = { percent: 42.4, tokens: 424, contextWindow: 1000 };
   await check("compact", "context 42% used", "上下文已使用 42%");
   await check("context", "42% (424/1,000)", "42% (424/1,000)");
+  const unscheduled = provider.trySyncSlashCompletion!("/schedule")!.items.find(item => item.value === "schedule")!;
+  expect(unscheduled.description).toBe("稍后发送提示词：等待一段时间、到指定时刻或速率限制重置时发送");
+  expect(unscheduled.state).toBeUndefined();
+  ctx.session.scheduledPrompts.prompts.push({ text: "Requests" });
+  await check("schedule", "1", "1 条提示词");
+  expect(provider.trySyncSlashCompletion!("/schedule")!.items.find(item => item.value === "schedule")?.description).toBe("已安排：1 条提示词");
+  ctx.session.scheduledPrompts.prompts.push({ text: "literal second prompt" });
+  await check("schedule", "2", "2 条提示词");
+  const scheduleArgs = "/schedule c";
+  const originalScheduleArgs = await native.getSuggestions([scheduleArgs], 0, scheduleArgs.length);
+  expect(originalScheduleArgs?.items[0]).toMatchObject({
+    value: "cancel ", label: "cancel", description: "Cancel a scheduled prompt", hint: "ancel <id>|all",
+  });
+  expect(await provider.getSuggestions([scheduleArgs], 0, scheduleArgs.length)).toEqual(originalScheduleArgs);
   await check("todo", "none", "无"); ctx.todoPhases = [{ tasks: [{ status: "pending" }, { status: "in_progress" }, { status: "completed" }] }];
   await check("todo", "2 open (1 in progress, 1 done)", "2 项未完成（1 项进行中，1 项已完成）");
   await check("jobs", "none", "无"); jobs = { running: [], recent: [] }; await check("jobs", "none", "无");

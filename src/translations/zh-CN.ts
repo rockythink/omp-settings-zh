@@ -2,12 +2,12 @@ import type { LocalePack } from "./types";
 
 export const zhCN = {
   "locale": "zh-CN",
-  "sourceOmpVersion": "19.3.0",
+  "sourceOmpVersion": "19.4.0",
   "settings": {
     "bash.reapBackground": {
-      "sourceHash": "fd7fabf054053d01b46bfe145db96634ad87093ab9b1ce2ae1265ba60345abea",
+      "sourceHash": "e03d2dbcfe16a019c67e1ea2ddce52b16b183d7ce54a3371203598fa04defb8b",
       "label": "回收后台进程",
-      "description": "Agent 停止时，提醒其 bash 调用留下的运行中进程（`cmd &`、`nohup`）；会话结束时终止未登记为服务的 `&` 后台进程；RPC 模式下关闭"
+      "description": "Agent 停止时提醒其 bash 调用留下的运行中进程（`cmd &`、`nohup`），会话结束时终止未登记为服务的 `&` 后台进程。非交互运行（print、RPC、ACP）时关闭"
     },
     "auth.unpausedProviders": {
       "sourceHash": "d8ad9c9ad9fda9974082b72c098c1c11af756b849f12b6db08f26d0815874605",
@@ -1087,6 +1087,11 @@ export const zhCN = {
       "label": "渲染 Mermaid 图表",
       "description": "将 Mermaid 围栏代码块渲染为 ASCII 图表"
     },
+    "tui.codeFrame": {
+      "sourceHash": "aafbc1550feb84e22373747c2f8a4c28713e3c0615f4d8ef4b3a214548f9e169",
+      "label": "代码块边框",
+      "description": "用两条细虚线围住代码块（包括缩进代码块），上边线标注语言，下边线无标注，取代原样显示的三反引号行。选中代码行仍复制原代码，选中整个代码块会复制边线。仅普通终端生效，原生视图忽略此项"
+    },
     "tui.codexResetFireworks": {
       "sourceHash": "c022dc6ba59bc228dc8ebd4e2f74cfba9c30c473809f2cf97a3c667cfbb45038",
       "label": "Codex 重置烟花",
@@ -1943,6 +1948,11 @@ export const zhCN = {
           "descriptionSource": "Show predicted word completions as inline hints: {accept} accepts with a space, {right} without"
         }
       }
+    },
+    "composer.providerIcon": {
+      "sourceHash": "c691117088f52f6291839154ee9014799360080375d88fe217621cea6dd39a91",
+      "label": "提供商图标",
+      "description": "在原生输入栏的模型名前显示提供商图标。优先使用在 `/model` 中设置的图标（`models.yml` 的 `providerIcons`），未设置时使用 Tern 为该提供商提供的标志"
     },
     "composer.predictions": {
       "sourceHash": "4ffbf337022af48a99c32ccf9e79118817263d0d976ffc29a1ce62eef69a01bf",
@@ -3451,24 +3461,34 @@ export const zhCN = {
       "description": "启用 `gitlab` 工具，按操作处理项目、文件、议题、合并请求、讨论、搜索、检出、推送及 CI 流水线"
     },
     "github.cache.enabled": {
-      "sourceHash": "ab160d10168af22979ebdaa5bd68d85383e821d5d1314845111850bc5fd165ce",
+      "sourceHash": "cbb9d244887da4c01cac66baf019b7ba84453dacb42f56e580418c5146b1c5c7",
       "label": "GitHub 视图缓存",
-      "description": "将渲染后的 issue/PR 视图输出缓存到 ~/.omp/cache/github-cache.db，使重复读取无需额外开销"
+      "description": "将代码托管平台的概览和差异缓存到 `~/.omp/cache/github-cache.db`"
     },
     "github.cache.softTtlSec": {
-      "sourceHash": "70c3caa1ba0d5ee08a7cb269945e79de0c6e3d4679c586eb3f542a70e56035dc",
+      "sourceHash": "c8b8bf058d3970135195ab0a04d6b7ad3d43f99739808778fe0b926775baa71b",
       "label": "GitHub 缓存软 TTL",
-      "description": "在此时间窗口内，直接返回已缓存的 issue/PR 视图记录（秒；默认 5 分钟）"
+      "description": "缓存的代码托管平台概览经过所设秒数后重新校验。每次在线读取差异时都会检查修订版本"
     },
     "github.cache.hardTtlSec": {
-      "sourceHash": "45a05ceef6154243258e4078575f8bb91849a7ea8e67114b8cdcd9b47a67880b",
+      "sourceHash": "17608cfbf3ffc3af720a5609d31cf1c7167896a3532e2819c60fc327d7c214b5",
       "label": "GitHub 缓存硬 TTL",
-      "description": "超过软 TTL 后，将返回缓存记录并在后台刷新；超过硬 TTL 后则丢弃（秒；默认 7 天）"
+      "description": "代码托管平台缓存记录与保留的差异快照的最长保留时间（秒，默认 7 天）"
     },
     "web_search.enabled": {
       "sourceHash": "ba066c16efd466461013095c851604a18d2ec84143dc7065952afb39f64c819c",
       "label": "网页搜索",
       "description": "启用 web_search 工具以获取实时网页结果"
+    },
+    "act.enabled": {
+      "sourceHash": "ccc54c58e5e94881e2ee677143da4357e6b16887d8f54c1bf1e90d7055d17922",
+      "label": "Act（由 Judge 选择点击目标）",
+      "description": "启用浏览器中的 `tab.act` / `tab.expect` 和桌面应用中的 `win.act` / `win.expect`。Judge 角色的模型按意图选择元素或检查屏幕。自动模式在首个可用 Judge 为原生实现时启用",
+      "options": {
+        "auto": { "label": "自动", "description": "首个可用 Judge 为原生实现时启用" },
+        "on": { "label": "开启", "description": "无论 Judge 角色解析到哪个模型，都启用" },
+        "off": { "label": "关闭", "description": "禁用 Act 辅助方法" }
+      }
     },
     "security.enabled": {
       "sourceHash": "6553d71ea29a9008e60ac53124f547167a972e0f60ebddfa5a2e3d6f1d95c7d2",
@@ -5309,9 +5329,9 @@ export const zhCN = {
       "description": "omp 的 WebKit 引擎：其宿主可执行文件，或 ABKit 引擎目录（其中的宿主程序为 ABHost；Windows 上为 ABHost.exe）。未设置时，omp 运行已安装的引擎 `~/.o2/lib/abkit/ABHost`（Windows 上为 ABHost.exe）。支持 `~`。`PI_BROWSER_WEBKIT_PATH` 会覆盖此设置"
     },
     "browser.freezeOnTurnEnd": {
-      "sourceHash": "faf563f57bc4280dfdc60e7d53e60a4ecc7a8194e4c9e23c545c94cf43e9979a",
+      "sourceHash": "e6bd15c63d4108dd244a48a382138b01dc993112567005dfb88f483b85d1736f",
       "label": "轮次结束后冻结浏览器页签",
-      "description": "轮次结束时冻结 OMP 管理的无头 Chromium 页签，避免动画页面在空闲时持续消耗 CPU/GPU（WebKit 页签只在被请求时才绘制）。下次使用时自动解冻；打开时传入 `persist:true` 可让该页签不参与冻结"
+      "description": "轮次结束时冻结 OMP 自有的无头 Chromium 页签，避免动画在空闲时持续消耗 CPU/GPU。WebKit 页签不会冻结，页面会继续播放动画，直到关闭或被 `browser.idleCloseSec` 回收。Chromium 页签下次使用时自动解冻，打开时传入 `persist:true` 可让该页签不参与冻结"
     },
     "browser.idleCloseSec": {
       "sourceHash": "20a877089331e6c8fc135da9a6214ea29ea256e191d577e72e61ba05c28e7ed8",

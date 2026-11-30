@@ -22,6 +22,7 @@ const liveLabels: Record<string, readonly [string, string]> = {
   modelpreset: ["Presets", "预设"], effort: ["Thinking", "思考"], advisor: ["Advisor", "顾问"],
   collab: ["Collab", "协作"], leave: ["Leave collab", "离开协作"], browser: ["Browser", "浏览器"],
   login: ["Login", "登录"], force: ["Force", "强制工具"], fresh: ["Fresh", "流状态重置"],
+  schedule: ["Scheduled", "已安排"],
   clear: ["Clear", "清空上下文"], compact: ["Compact", "上下文压缩"], todo: ["Todos", "待办"],
   jobs: ["Jobs", "后台任务"], tools: ["Tools", "工具"], context: ["Context", "上下文"],
 };
@@ -88,6 +89,7 @@ function translateState(command: string, state: string): string {
   if (command === "login") return state.replace(/^waiting for (.+) callback$/, "等待 $1 回调");
   if (command === "force") return state.replace(/^(\d+) active tools$/, "$1 个启用的工具");
   if (command === "compact") return state.replace(/^context (\d+)% used$/, "上下文已使用 $1%");
+  if (command === "schedule") return state.replace(/^[1-9]\d*$/, "$& 条提示词");
   if (command === "todo") return state.replace(/^(\d+) open \((\d+) in progress, (\d+) done\)$/, "$1 项未完成（$2 项进行中，$3 项已完成）");
   if (command === "jobs") return state.replace(/^(\d+) running, (\d+) recent$/, "$1 项运行中，$2 项最近任务");
   if (command === "tools") return state.replace(/^(\d+) active \/ (\d+) available$/, "$1 个启用 / $2 个可用");
@@ -110,7 +112,9 @@ function translateItem(item: Item): Item {
   const labels = liveLabels[entry.name];
   const livePrefix = (staticDetail?.prefix ?? "") + (labels?.[0] ?? "") + ": ";
   if (staticDetail && labels && description?.startsWith(livePrefix)) {
-    description = staticDetail.prefix + labels[1] + "：" + translateState(entry.name, description.slice(livePrefix.length));
+    const liveState = description.slice(livePrefix.length);
+    if (entry.name === "schedule" && !/^[1-9]\d*$/.test(liveState)) return item;
+    description = staticDetail.prefix + labels[1] + "：" + translateState(entry.name, liveState);
     if (state !== undefined) state = translateState(entry.name, state);
   }
   if (description === item.description && nativeDetail === item.nativeDetail && state === item.state) return item;

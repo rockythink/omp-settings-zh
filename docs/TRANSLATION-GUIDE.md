@@ -4,11 +4,13 @@
 
 当前范围为设置项名称、说明、警告和静态选项。页签、分组与硬编码操作提示保持官方原文，不计入翻译覆盖率。
 
+19.4.0 的固定来源为官方提交 `b28a3d938dfc2dc51a94c4e068e7f5041f77379a`。Settings 新增 3 项并复核 5 项，共 502 项 UI。Commands 增至 91 个定义、100 个标识和 26 个动态回调。`/schedule` 静态说明和官方 `Scheduled: N` 计数显示中文，参数及待发送正文保持原文。Stats 主题与共享表格继续沿用现有译文。
+
 19.3.0 的固定来源为官方提交 `828ffec8b1250c7da95df78d6ce27857ae9a8df7`。Settings 复核 659 个定义、499 项 UI，新增 18 项，删除 6 项，按 21 项变化更新原文哈希与对应译文。`tui.screen` 与 `tui.mouse` 在说明中捕获宿主实际 Shift 键位，`live.voice` 新增 17 个音色名称并保留其原名。Commands 补 `/ultrafast` 并更新 `/fast`、`/computer`、`/reload-plugins`、`/skills`。Stats 将固定的 AI credits 标签译为“AI 积分”，保留同名模型、工具、项目、请求正文和数值数据。
 
 ## 内置斜杠补全译文边界
 
-- 当前 19.3.0 为 90 个定义、99 个名称及别名、9 个别名和 25 个动态回调。`/fast` 和 `/computer` 使用新的静态说明，实时开关状态由官方移至 `/session info`。以下 19.2.0 记录用于追溯仍适用的动态键位与说明来源。
+- 19.3.0 为 90 个定义、99 个名称及别名、9 个别名和 25 个动态回调。`/fast` 和 `/computer` 使用新的静态说明，实时开关状态由官方移至 `/session info`。以下 19.2.0 记录用于追溯仍适用的动态键位与说明来源。
 - 当前来源OMP19.2.0官方BUILTIN_SLASH_COMMAND_DEFS；89条说明、98名称/别名、9别名及27动态回调。19.2.0仅`/branch`（别名`/rewind`）说明变为“在新会话中回退到先前的消息，当前会话保持不变”并改译；官方TUI重写后`effort`/`switch`/`loop`的键位按当前主题符号预设渲染（默认unicode为`⇧⇥`/`⌥P`/`⎋`，ASCII预设仍为`Shift+Tab`/`Option+P`/`Esc`），getter源码不变。补全provider与项结构从`pi-tui/autocomplete.ts`迁入coding-agent`autocomplete/autocomplete.ts`，接口不变。19.1.1、19.1.0与19.0.1无补全说明变化（19.1.1仅`/wt`工作树Hook警告与`/computer`状态行`takeover=`字段，19.1.0为`/tools`列出工具命令、`/jobs`标签、`/compact`中断判定与MCP辅助，均属执行侧）；19.0.0仅`/handoff`说明变为“后台交接压缩（等同`/compact handoff`）”并改译，别名与动态回调源码不变（18.20.3曾删除`/seance`并同步移除译文）；`/commit`会生成提交提示词，验收只看补全说明、不执行。viewSession、switch有效层级、真实键位、descriptionMatch与原生Enter保护保持；源码行为通过不代证compiled TUI验收。
 - 只翻译顶层补全的说明与实时状态、`skill:` 数量；参数提示、命令名、别名、模型／提供商 ID、路径与目标正文保持原样。
 - `switch` / `loop` / `effort` 的动态快捷键按宿主实际显示捕获，中文保留原键位。除键位占位外必须匹配官方原文，第三方覆盖、技能说明和未知文案不改。
