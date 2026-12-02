@@ -4,6 +4,8 @@ import { dirname, isAbsolute, join, resolve } from "node:path";
 import puppeteer, { type Browser, type Page } from "puppeteer-core";
 // The package root installs postmortem signal exits; this driver owns cleanup.
 import { VERSION } from "@oh-my-pi/pi-utils/dirs";
+import { slashCommandTranslations } from "../src/translations/slash-commands";
+import { buildSlashCommandReport, hasSlashCommandDrift } from "./slash-report";
 
 // Explicit official compiled executable; npm/source imports are not the runtime.
 const input = Bun.argv[2];
@@ -356,16 +358,43 @@ require('node:module').syncBuiltinESMExports?.();
   } else {
     await command(official, ["plugin", "link", repo]);
   }
-  const marker = join(root, "settings.json");
+  const marker = join(root, "compiled-metadata.json");
   const probe = join(root, "probe.ts");
-  await writeFile(probe, `import {orderedSettings} from '@oh-my-pi/pi-coding-agent/config/all-settings';import {VERSION,getPluginsNodeModules} from '@oh-my-pi/pi-utils';export default function(pi){pi.on('session_start',(_event,context)=>{setTimeout(async()=>{const s=orderedSettings();const label=s.find(x=>x.id==='autoResume').definition.ui.label;const option=s.find(x=>x.id==='tui.vimModeDisplay').definition.ui.options.find(x=>x.value==='text');await Bun.write(${JSON.stringify(marker)},JSON.stringify({version:VERSION,label,option,model:{provider:context.model?.provider,id:context.model?.id},plugins:getPluginsNodeModules()}));process.exit(label==='自动恢复'&&option.description==='完整模式名称：NORMAL、INSERT、VISUAL、V-LINE、REPLACE'?0:1);},0);});}`);
+  await writeFile(probe, `
+    import { orderedSettings } from '@oh-my-pi/pi-coding-agent/config/all-settings';
+    import { BUILTIN_SLASH_COMMAND_DEFS } from '@oh-my-pi/pi-coding-agent/slash-commands/builtin-registry';
+    import { loadThemeSync } from '@oh-my-pi/pi-tui/theme/loader';
+    import { setCurrentTheme } from '@oh-my-pi/pi-tui/theme/runtime';
+    import { VERSION, getPluginsNodeModules } from '@oh-my-pi/pi-utils';
+
+    export default function(pi) {
+      pi.on('session_start', (_event, context) => {
+        setTimeout(async () => {
+          const settings = orderedSettings();
+          const label = settings.find(x => x.id === 'autoResume').definition.ui.label;
+          const option = settings.find(x => x.id === 'tui.vimModeDisplay').definition.ui.options.find(x => x.value === 'text');
+          setCurrentTheme(loadThemeSync('dark', { symbolPreset: 'ascii' }));
+          const commands = BUILTIN_SLASH_COMMAND_DEFS.map(({ name, aliases, description }) => ({ name, aliases, description }));
+          await Bun.write(${JSON.stringify(marker)}, JSON.stringify({
+            settings: { version: VERSION, label, option, model: { provider: context.model?.provider, id: context.model?.id }, plugins: getPluginsNodeModules() },
+            commands,
+          }));
+          process.exit(label === '自动恢复' && option.description === '完整模式名称：NORMAL、INSERT、VISUAL、V-LINE、REPLACE' ? 0 : 1);
+        }, 0);
+      });
+    }
+  `);
   env.ANTHROPIC_API_KEY = "omp-native-smoke-not-a-credential";
   // OMP 19.2 rejects --no-tools with -e (a --no-tools session loads no extensions); keep one read-only tool.
   await command(official, ["--mode", "rpc", "--provider", "anthropic", "--model", "claude-opus-5-5", "--no-ui", "--tools", "read", "--no-skills", "--no-rules", "--no-session", "--no-title", "-e", probe]);
   delete env.ANTHROPIC_API_KEY;
   installed = await Bun.file(wrapper).exists();
   if (!installed) throw new Error("Default extension load did not install launcher");
-  console.log("Compiled Settings:", await readFile(marker, "utf8"));
+  const compiled = JSON.parse(await readFile(marker, "utf8"));
+  console.log("Compiled Settings:", JSON.stringify(compiled.settings));
+  const commandReport = buildSlashCommandReport(compiled.commands, slashCommandTranslations);
+  if (hasSlashCommandDrift(commandReport)) throw new Error("Compiled command registry drift: " + JSON.stringify(commandReport));
+  console.log(`Compiled Commands: ${commandReport.completeCommands}/${commandReport.totalCommands} definitions, ${commandReport.totalIdentifiers} names/aliases, zero static drift`);
   console.log(await command(wrapper, ["plugin", "doctor"]));
   const raw = JSON.parse(await command(official, ["stats", "--json"]));
   const translated = JSON.parse(await command(wrapper, ["stats", "--json"]));

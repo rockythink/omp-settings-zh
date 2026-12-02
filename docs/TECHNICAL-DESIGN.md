@@ -1,7 +1,7 @@
 # omp-settings-zh 技术设计
 
-- 实现候选为 19.4.0，发布状态以 GitHub tag 和 Release 为准。
-- 目标为官方 OMP 19.4.0，外部 Bun 最低 1.4.4。Tern 可选路径未验证。
+- 实现候选为 19.4.1，发布状态以 GitHub tag 和 Release 为准。
+- 目标为官方 OMP 19.4.1，外部 Bun 最低 1.4.4。Tern 可选路径未验证。
 - 核心约束：不分叉、不重写设置面板、不修改设置语义
 
 ## 1. 运行边界
@@ -96,6 +96,8 @@
 
 19.4.0 为 662 个定义、502 项 UI、10 个动态说明 getter。`composer.providerIcon` 与 `tui.codeFrame` 默认关闭，`act.enabled` 默认 `auto`。更新 `bash.reapBackground`、`browser.freezeOnTurnEnd` 和 `github.cache.*` 三项缓存说明。注册表、设置宿主与定义消费入口保持，原生搜索编辑与提供商限额控件的运行行为由官方负责。
 
+19.4.1 为 666 个定义、504 项 UI、10 个动态说明 getter。新增 `toolInterceptor.enabled`（默认关闭）和 `ssh.multiplexing`（默认打开），`toolInterceptor.rules` 与 `hindsight.mentalModelMaxTokens` 无 UI。复核 `statusLine.separator`、`tui.titleState`、`tui.motion`、`startup.showSplash`，原生面板继续消费同一注册表。载入配置时官方新增 `validateRaw`，由宿主处理规则及配置验证。
+
 ## 5. Extension 生命周期与语言命令
 
 `src/index.ts` 在 `session_start` 的主会话中默认应用中文。宿主模块加载错误在动态调用边界内捕获，转换成兼容性提示，不让入口导入错误阻止会话启动。
@@ -144,6 +146,8 @@
 19.3.0 为 90 个定义、99 个标识、9 个别名和 25 个动态说明。`/fast` 与 `/computer` 的状态由官方移至 `/session info`，顶层补全采用静态说明。`/switch` 仍按原 provider 的有效服务层级排序，官方服务层级扩展到 Devin。公开工厂类型和裸 `/`、折叠 `/skill:` 的同步接口保持。实际传入工厂的 `PromptActionAutocompleteProvider` 增加四个 Composer 可选能力，包装器在存在时保留 `warmMentions`、`trySyncMentionCompletion`、`getMentionSuggestions`、`applyMentionCompletion` 的宿主绑定及原结果。统一提及流的候选、部分结果、取消、范围锁定与 effort 插入沿用原生实现。
 
 19.4.0 为 91 个定义、100 个标识、9 个别名和 26 个动态说明。新增 `/schedule`，由宿主读取待发送提示词数量。有待发送提示词时译出 `Scheduled: N`，队列为空时显示静态说明，正文和参数保持原文。官方共用 `/model` 和 `/switch` 的状态回调，继续从 `viewSession` 读取模型，`/switch` 候选依旧按有效服务层级处理。子命令与提及源调整由原生补全处理，插件继续透传同步、异步、部分结果、取消和可选能力。
+
+19.4.1 保持 91 个定义、100 个标识、9 个别名及 26 个动态回调。统一提及引擎的异步阶段复用同一输入和锁的同步结果，复用期间保留部分回调、取消和原生接受能力。主题键位格式化读取有效的 glyph 覆盖。非空 glyph 由现有占位捕获，空白键位提示沿用官方原文。源码与编译版静态检查均固定官方 ASCII 主题，保留原漂移判定。
 
 ## Stats Web 显示适配
 
@@ -198,6 +202,8 @@
 
 - 19.4.0 为 123 个 Stats 源文件，97 个客户端源文件。主题共用组件沿用 `.btn` 与 `omp-stats-theme`，Requests/Errors 共用请求表和费用列，Tools 共用工具名、结果列及错误显示。现有白名单覆盖表头及按钮属性，`.tools-name`、错误正文等数据区继续排除。译文维持 948 键、156 通用模板与 9 个作用域属性模板。`query.ts`、`query-store.ts`、实时摄取、`stats-cli.ts` 和 `openPath` 保持。
 
+- 19.4.1 的 123 个 Stats 源文件仅 `db.ts` 变化。`initDb()` 在创建目录后重新检查共享句柄，初始化成功才发布句柄，失败时关闭。97 个客户端源文件、内嵌客户端、查询/实时逻辑、Stats CLI 和 `openPath` 保持。白名单、数据区排除、节点复用及原 handler 的 API/SSE 边界沿用原实现。
+
 ## 6. 检查与真实验证
 
 - 类型检查：`bun run typecheck`。
@@ -223,7 +229,7 @@
 
 ## 7. 发布边界
 
-当前候选为 19.3.0，开发依赖与目标官方宿主对齐。待验项目包括真实三面交互、Stats 冷摄取及完整 Web/API/SSE、默认开页、命名 Profile 与生命周期、精确 SHA 冷安装。正式范围为 macOS/Linux 普通终端及系统浏览器。Tern 可选路径未验证，Windows 草稿独立维护，历史资源归属未知的记录保留。
+当前候选为 19.4.1，开发依赖与目标官方宿主对齐。待验项目包括真实三面交互、Stats 冷摄取及完整 Web/API/SSE、默认开页、命名 Profile 与生命周期、精确 SHA 冷安装。正式范围为 macOS/Linux 普通终端及系统浏览器。Tern 可选路径未验证，Windows 草稿独立维护，历史资源归属未知的记录保留。
 
 18.14.0历史轮的具名成功开页后tab.run解析失败但未留target ID，close仅release；后续共享CDP空列表不能补造独立销毁闭环，故与该轮9个已知target建/关分列。18.15.0新轮不能认领或抹除这项历史未知；本轮所有新页先登记实际target及独占Profile，按实际销毁/进程退出证据清理。已验项不能抵消未验项，也不把实现SHA的CI或冷安装代替最终证据文档SHA验收。
 

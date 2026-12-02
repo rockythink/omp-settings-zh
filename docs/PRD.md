@@ -1,8 +1,8 @@
 # omp-settings-zh 产品需求文档
 
-- 状态为 19.4.0 未发布候选。完整验收待完成，Tern 可选路径未验证。
-- 基线为官方 OMP 19.4.0，兼容预检接受 19.x，外部 Bun 最低 1.4.4。
-- 更新于 2026-11-30。
+- 状态为 19.4.1 未发布候选。完整验收待完成，Tern 可选路径未验证。
+- 基线为官方 OMP 19.4.1，兼容预检接受 19.x，外部 Bun 最低 1.4.4。
+- 更新于 2026-12-02。
 
 相对18.19.0：Settings456→471UI，18.20.0新增`encourageEdits`、`find.verifyModel`，18.20.2新增`auth.unpausedProviders`、`todo.midRunNudges`、`commit.enabled`、`bash.allowedEnvVars`，18.20.3新增`mnemopi.recallRelevance`、`mnemopi.embeddingQueryPrefix`、`mnemopi.embeddingInputType`，18.22.0新增`tui.renderEmbeds`、`disassembler.backend`/`maxOpen`/`idleCloseSec`、`ghidra.installDir`/`python`并随官方删除`ida.enabled`/`maxOpen`/`idleCloseSec`，TTS/语音五项改为Phonon音色与0.8–1.3语速、`worktree.onExit`新增`force`，18.22.2新增`providers.webKeyless`、`live.endpoint`、`live.apiKey`并改译`live.voice`、`task.structured`、`browser.relay`/`cmux`/`tern`，其余不重译。Commands89定义/98标识：18.20.2新增`/commit`说明译文，18.20.3官方删除`/seance`并移除译文，18.22.0与18.22.2不变；动态回调不变。Stats客户端Costs/Gain改按本地日历日，3条“Per UTC day”说明随之更新；Spotlight构建改由官方worker执行；18.22.2 Gain页新增Snapcompact压缩来源，说明/空态改译并为来源列两个固定标签加列限定映射。18.20.0、18.20.2、18.20.3、18.22.0候选未发布；本轮仍锁屏，仅源码合同与compiled smoke，不把历史完整验收继承为18.22.2通过。
 
@@ -21,6 +21,8 @@
 19.3.0 将 Settings 覆盖更新到 499 项 UI，增 18、删 6、复核 21 项原文或选项变化。Commands 新增 `/ultrafast`，调整四条说明，保留官方统一提及菜单的交互及参数原文。Stats 概览、模型详情、提供商和请求详情新增 AI 积分显示，插件翻译固定标签和提示，数值与数据字段由官方处理。
 
 19.4.0 将 Settings 覆盖更新到 502 项 UI，新增提供商图标、代码块边框与 Act，复核 5 项说明。Commands 新增 `/schedule` 顶层说明和已安排提示词数量。Stats 主题控件及请求、错误、工具表格的既有文案继续使用现有译文。
+
+19.4.1 将 Settings 覆盖更新到 504 项 UI，新增工具调用拦截和 SSH 连接复用，复核状态栏分隔符、终端标题、动态效果和启动动画。Commands 原文、名称和别名无漂移，继续保留官方主题键位及统一提及菜单行为。Stats 延用同一客户端，官方修复数据库初始化并发与失败清理。
 
 本轮资源门禁：任何可能自动开页的命令之前登记独立 run、页面身份基线、专属浏览器与服务/临时路径；正常与断言失败回收先实测。逐阶段先关闭确有归属的页面，再停止服务并确认端口关闭，最后回收临时目录；身份不明或任何残留均阻止发布。
 

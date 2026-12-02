@@ -2,8 +2,18 @@ import type { LocalePack } from "./types";
 
 export const zhCN = {
   "locale": "zh-CN",
-  "sourceOmpVersion": "19.4.0",
+  "sourceOmpVersion": "19.4.1",
   "settings": {
+    "toolInterceptor.enabled": {
+      "sourceHash": "e34bcc7ce2a33d792cb38198abe14d9ff8a1abbb1b4ae543af919bbfc9c81951",
+      "label": "工具调用拦截",
+      "description": "在请求审批前拦截符合拦截规则的工具调用，规则可按模式匹配，也可由 judge 模型回答判断问题"
+    },
+    "ssh.multiplexing": {
+      "sourceHash": "b7936f3c685d56c1cef69de054dd02a4e8f05013bb9e9e09c74aa0bddd9b407a",
+      "label": "SSH 连接复用",
+      "description": "`ssh://` 读取、写入和探测按主机共用一个 OpenSSH ControlMaster 连接。关闭后不传入 ControlMaster、ControlPath 或 ControlPersist 选项，直接采用 ssh_config 或 SSH 启动脚本的配置，每次调用各自建立连接"
+    },
     "bash.reapBackground": {
       "sourceHash": "e03d2dbcfe16a019c67e1ea2ddce52b16b183d7ce54a3371203598fa04defb8b",
       "label": "回收后台进程",
@@ -81,13 +91,13 @@ export const zhCN = {
       }
     },
     "tui.motion": {
-      "sourceHash": "5e893d289db95e13d8dd55a40ca0dcf134eac637a514df83bff0b28cb7441211",
+      "sourceHash": "114670a9140921483c1428954de758a9da66c0c700e46eff26c35a55278734f2",
       "label": "动态效果",
-      "description": "统一控制加载动画、流光和装饰性闪烁或淡入淡出；不影响流式文本（参见最大帧率），单独设置的加载动画间隔仍优先",
+      "description": "统一控制加载动画、流光、装饰性闪烁与淡入淡出，以及设置和启动动画。不影响流式文本（参见最大帧率），单独设置的加载动画间隔优先",
       "options": {
         "full": { "label": "完整", "description": "各动画遵循自己的设置（默认）" },
-        "reduced": { "label": "减少", "description": "加载动画间隔 250 毫秒，无流光、闪烁或淡入淡出" },
-        "none": { "label": "无", "description": "加载符号与标题静态显示，无流光、闪烁或淡入淡出" }
+        "reduced": { "label": "减少", "description": "加载动画间隔 250 毫秒，关闭流光、闪烁、淡入淡出及设置的开场和结束动画" },
+        "none": { "label": "无", "description": "加载指示器和标题静态显示，关闭流光、闪烁、淡入淡出及设置的开场和结束动画" }
       }
     },
     "display.shellVisualization": {
@@ -505,9 +515,9 @@ export const zhCN = {
       }
     },
     "statusLine.separator": {
-      "sourceHash": "ba8013fdd1b9a0a15326a6a1ca4fd4cd8c07196e20a109a7795174884f9b86a6",
+      "sourceHash": "dde384ae7ab30ba50c04e3ddcca9a421d60120e39942f5a133b5c395b91d3e66",
       "label": "状态栏分隔符",
-      "description": "区段之间分隔符的样式（内置方框与色带布局，或上边框与顶部色带）",
+      "description": "设置区段之间的分隔符样式。简洁布局（底栏、分隔线标签）将 Powerline 样式显示为圆点",
       "options": {
         "powerline": {
           "label": "Powerline",
@@ -1099,9 +1109,9 @@ export const zhCN = {
       "descriptionSource": "Celebrate unscheduled Codex weekly usage resets and newly banked saved resets with a top-third fireworks overlay that remains until {escape}"
     },
     "tui.titleState": {
-      "sourceHash": "6e0c084b462e93a191bc78e133e22a80fbb13ce5f6328fef3fe6cc8bf33b0922",
+      "sourceHash": "ce2119f4ce82582eee83252165592d2e32259da2455792417668b0d9acb544a5",
       "label": "终端标题运行状态",
-      "description": "在终端标题的分隔符中显示智能体运行状态：工作时显示动态旋转指示器（WSL 下为静态的 `:`），轮到你操作时显示 `>`，智能体等待你操作时显示 `!`"
+      "description": "在终端标题的分隔符中显示 Agent 运行状态。工作时显示动态旋转指示器（WSL 和 VS Code 中为静态的 `:`），轮到你操作时显示 `>`，Agent 等待你操作时显示 `!`"
     },
     "tui.hyperlinks": {
       "sourceHash": "17abb4d9a27ec0a03cf1f312514bafaea2a6d968900a58a510c0efa0702bdea8",
@@ -2009,9 +2019,9 @@ export const zhCN = {
       "description": "若 `--models` 或 `enabledModels` 限定了模型范围，启动时列出 Ctrl+P 可轮换的模型。静默启动仍会隐藏此提示"
     },
     "startup.showSplash": {
-      "sourceHash": "b6e7ad7ff9d2c6b6f721fd25f712ffe59728a7f54da5e9e8274da27134c93bec",
+      "sourceHash": "e70326a90439782fe3f934b3b08e30dccd126cccabf4b232351624aeb06047fb",
       "label": "显示启动动画",
-      "description": "正常交互式启动时显示完整的设置动画，但不重新运行设置。静默启动仍会将其隐藏"
+      "description": "正常交互式启动时显示完整的设置动画，无需重新运行设置。静默启动，或动态效果设为“减少”或“无”时，仍会隐藏动画"
     },
     "startup.setupWizard": {
       "sourceHash": "97226b14ea64fdd2ce3c2f937d2162e40e015b39347f675fb4fc34706eea39c8",

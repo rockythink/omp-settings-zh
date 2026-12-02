@@ -1,5 +1,23 @@
 # Project Context
 
+## 19.4.1 定向维护（2026-12-02，未发布）
+
+起点本地与远端 `main` 同为 `51b9806cdbc9a058138791105c2025108455e8ba`，[CI 46447017821](https://github.com/rockythink/omp-settings-zh/actions/runs/46447017821) 的 macOS/Linux 均成功。相对上一正式 [v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0) 已有 17 个候选提交。Windows [PR #1](https://github.com/rockythink/omp-settings-zh/pull/1) 关闭、草稿、未合并。
+
+本机首次读取 OMP 为 19.4.0，显式 `omp update` 前后为 19.4.1，报告已是最新版。原二进制 SHA-256 `c8539978d3e7d82889252b170f1605b2ad1003315690a8c3568d1337958a1413` 匹配官方 Release digest 和 SHA256SUMS。普通登录 zsh 使用原受管启动器，其哈希保持。插件起点为 `github:rockythink/omp-settings-zh` 19.4.0（`51b9806`），doctor 5/0/0。
+
+coding-agent、utils、Stats 和 TUI 均为 19.4.1，固定官方提交 `4d358eb90b1805528527240c7819dfe32edd3263`。冷摄取 #17754 已关闭，#17758 的合并提交为目标标签祖先。已从官方二进制 gzip tar 解出 Stats 客户端，`index.js` 与 npm 制品逐字节一致。修复在目标制品中，首次自然摄取仍单独待验。
+
+Settings 为 666 个定义、504 项 UI、10 个动态 getter，增 2、删 0、复核 4 项。Commands 为 91 个定义、100 个标识、9 个别名、26 个动态回调，静态合同保持。已审查统一提及复用同步候选及主题键位变化；空白键位说明回退英文。Stats 保持 948 个固定键、156 个通用模板、9 个作用域属性模板，官方服务端仅改变 SQLite 初始化句柄管理。
+
+冻结安装通过。`bun run check` 复跑 73 项通过、0 失败，2807 个断言。Settings 504/504、Schema 漂移 0，Commands 91/91、100 个标识、静态漂移 0。源码冒烟为 2193 项显示变更、3 次中英文切换与恢复、0 次网络请求。首次全量运行的 macOS 平台夹具超时，隔离用例与原样全量复跑均通过。
+
+绝对路径官方编译版定向冒烟通过。隔离本地 link 读到共享 Settings 中文标签和静态选项，编译版 Commands 的 91 个定义、100 个标识和静态原文与译文合同一致。实测 Stats 单监听器、Bun 1.4.5 合并 `--smol` 和用户 preload、原 URL、语言切换与刷新、请求/错误/工具表、积分及同名数据、JSON/API 和卸载。测试专用 opener 原样转交 URL，推理请求尝试为 0。
+
+资源 run `omp-native-posix-EdYNnb` 的正常和人为断言失败回收均通过。5 个页面建/关，29 个账本 PID 全部退出，Stats 端口 58535/58546 与 opener 转发端口 58460 均无监听。私有 preload、浏览器 Profile 和运行树已回收。
+
+现场 ioreg 报告 `CGSSessionScreenIsLocked=true`。恢复条件为可观测并安全回收系统默认浏览器的普通桌面，随后固定目标宿主和提交，验证真实 Settings/Commands、Stats 全页与自然冷摄取、API/SSE/权限/费用边界、默认开页、命名 Profile/生命周期和精确 SHA 冷 GitHub 安装。Tern 可选路径未验证，历史资源归属未知记录保留。
+
 ## 19.4.0 定向维护（2026-11-30，未发布）
 
 起点本地 `main` 与远端 `main` 同为 `b465f0adf41eb692dd6a8440b3f0d8a84e93f085`，[CI 46277509751](https://github.com/rockythink/omp-settings-zh/actions/runs/46277509751) 的 macOS/Linux 均成功。最后正式 [v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0) 之后起点已有 16 个候选提交。Windows [PR #1](https://github.com/rockythink/omp-settings-zh/pull/1) 仍关闭、草稿、未合并。

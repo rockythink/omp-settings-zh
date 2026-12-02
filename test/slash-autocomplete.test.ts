@@ -19,8 +19,9 @@ import { cfgExtendedContext } from "@oh-my-pi/pi-coding-agent/session/context-se
 import { cfgBrowserEnabled, cfgBrowserHeadless } from "@oh-my-pi/pi-coding-agent/tools/browser/settings";
 import { cfgCycleOrder, cfgModelPresets, cfgModelRoles } from "@oh-my-pi/pi-coding-agent/config/model-settings";
 import { formatKeyHint } from "@oh-my-pi/pi-coding-agent/ui/keys/hints";
-import { loadThemeSync } from "@oh-my-pi/pi-tui/theme/loader";
+import { loadThemeJsonSync, loadThemeSync } from "@oh-my-pi/pi-tui/theme/loader";
 import { currentTheme, setCurrentTheme } from "@oh-my-pi/pi-tui/theme/runtime";
+import { createTheme } from "@oh-my-pi/pi-tui/theme/theme";
 import { localizeSlashAutocomplete } from "../src/slash-autocomplete";
 import { slashCommandTranslations } from "../src/translations/slash-commands";
 
@@ -717,12 +718,20 @@ test("known shortcuts may vary but changed surrounding prose and third-party des
   expect(provider.trySyncSlashCompletion!("/skill:first")).toEqual(native.trySyncSlashCompletion("/skill:first"));
 });
 
-test("official key getters follow actual symbol presets for switch, loop and effort in both completion paths", async () => {
+test("official shortcut descriptions preserve preset and custom glyphs in both completion paths", async () => {
   const previousTheme = currentTheme();
   const observed = new Set<string>();
   try {
-    for (const preset of ["ascii", "unicode", "nerd"] as const) {
-      setCurrentTheme(loadThemeSync("dark", { symbolPreset: preset }));
+    const themes = (["ascii", "unicode", "nerd"] as const).map(symbolPreset => loadThemeSync("dark", { symbolPreset }));
+    const base = loadThemeJsonSync("dark");
+    for (const glyph of ["↹", ""]) {
+      themes.push(createTheme({
+        ...base,
+        symbols: { ...base.symbols, overrides: { ...base.symbols?.overrides, "key.tab": glyph, "key.esc": glyph } },
+      }, { symbolPreset: "unicode" }));
+    }
+    for (const theme of themes) {
+      setCurrentTheme(theme);
       const keys = { switch: formatKeyHint("alt+p"), loop: formatKeyHint("escape"), effort: formatKeyHint("shift+tab") };
       observed.add(keys.effort);
       const commands = buildTuiBuiltinSlashCommands({} as TuiSlashCommandRuntime)
@@ -736,17 +745,24 @@ test("official key getters follow actual symbol presets for switch, loop and eff
         const original = native.trySyncSlashCompletion(text)!;
         const sync = provider.trySyncSlashCompletion!(text)!;
         const item = sync.items.find(item => item.value === name)!;
-        expect(item.description).toContain(keys[name]);
-        expect(item.description).not.toBe(original.items.find(item => item.value === name)!.description);
+        const originalItem = original.items.find(item => item.value === name)!;
+        if (keys[name]) {
+          expect(item.description).toContain(keys[name]);
+          expect(item.description).not.toBe(originalItem.description);
+        } else {
+          expect(item.description).toBe(originalItem.description);
+        }
         expect(await provider.getSuggestions([text], 0, text.length)).toEqual(sync);
         expect(provider.applyCompletion([text], 0, text.length, item, sync.prefix))
-          .toEqual(native.applyCompletion([text], 0, text.length, original.items.find(item => item.value === name)!, original.prefix));
+          .toEqual(native.applyCompletion([text], 0, text.length, originalItem, original.prefix));
         chinese = false;
         expect(provider.trySyncSlashCompletion!(text)).toEqual(original);
         chinese = true;
       }
     }
-    expect(observed.size).toBe(3);
+    expect(observed).toContain("⇧↹");
+    expect(observed).toContain("");
+    expect(observed.size).toBe(5);
   } finally {
     setCurrentTheme(previousTheme);
   }
