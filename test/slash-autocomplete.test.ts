@@ -12,6 +12,7 @@ import { BUILTIN_SLASH_COMMAND_DEFS, buildTuiBuiltinSlashCommands } from "@oh-my
 import type { TuiSlashCommandRuntime } from "@oh-my-pi/pi-coding-agent/slash-commands/types";
 import { resolveLocalRoot } from "@oh-my-pi/pi-coding-agent/internal-urls/local-protocol";
 import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
+import { createModelBrowserSource } from "@oh-my-pi/pi-coding-agent/modes/model-browser-source";
 import { cfgPlanEnabled } from "@oh-my-pi/pi-coding-agent/plan-mode/settings";
 import { cfgGoalEnabled } from "@oh-my-pi/pi-coding-agent/goals/settings";
 import { cfgSkillful } from "@oh-my-pi/pi-coding-agent/session/settings";
@@ -70,7 +71,7 @@ test("command aliases translate but arguments, unknown commands and third-party 
   expect(root!.items.find(item => item.value === "skill:")!.description).toBe("1 项技能");
 });
 
-test("official switch role order, picker-ranked models and thinking suffixes pass through in both languages", async () => {
+test("official model arguments preserve role order, live model scope and native insertion in both languages", async () => {
   const settings = Settings.isolated();
   const models = ["alpha", "beta", "outside"].map((provider, index) => buildModel({
     provider, id: "model-1", name: ["Open settings menu", "Start a new session", "Outside scope"][index]!,
@@ -86,11 +87,17 @@ test("official switch role order, picker-ranked models and thinking suffixes pas
       // 18.20.1+ official completion retries failed provider discovery on each keystroke.
       retryUnavailableDiscovery: () => undefined,
     },
-    effectiveServiceTier: () => undefined,
   };
-  const command = buildTuiBuiltinSlashCommands({ ctx: { settings, session } } as unknown as TuiSlashCommandRuntime)
-    .find(command => command.name === "switch")!;
-  const native = new CombinedAutocompleteProvider([command]);
+  const commands = buildTuiBuiltinSlashCommands({ ctx: { settings, session } } as unknown as TuiSlashCommandRuntime)
+    .filter(command => command.name === "switch" || command.name === "model")
+    .map(({ getAutocompleteDescription: _live, ...command }) => command);
+  const native = new PromptActionAutocompleteProvider(commands, process.cwd(), [], undefined, undefined, undefined, undefined, {
+    mentionModels: {
+      source: createModelBrowserSource(settings),
+      registry: session.modelRegistry,
+      scopedModels: () => session.scopedModels.map(item => item.model),
+    },
+  });
   let chinese = true;
   const provider = localizeSlashAutocomplete(native, () => chinese);
   const check = async (query: string, values: string[]) => {
@@ -111,14 +118,32 @@ test("official switch role order, picker-ranked models and thinking suffixes pas
   };
   await check("@", ["@smol ", "@default ", "@plan "]);
   await check("@SM:high", ["@smol:high "]);
-  const modelResult = await check("mdl:high", ["beta/model-1:high ", "alpha/model-1:high "]);
-  expect(modelResult.items.map(item => item.description)).toEqual(["Start a new session", "Open settings menu"]);
-  // The official cache must notice live scope changes; localization must not retain old candidates.
+  const checkModel = async (command: string, query: string, selectors: string[]) => {
+    const text = `/${command} ${query}`;
+    const original = native.trySyncMentionCompletion([text], 0, text.length)!;
+    expect(original.items.map(item => item.insertText).sort()).toEqual(selectors.sort());
+    for (const language of [true, false]) {
+      chinese = language;
+      const sync = provider.trySyncMentionCompletion!([text], 0, text.length)!;
+      expect(sync).toEqual(original);
+      expect(sync.mention.scopes).toEqual([]);
+      const partials: string[][] = [];
+      const result = await provider.getMentionSuggestions!([text], 0, text.length, undefined, partial => {
+        partials.push(partial.items.map(item => item.insertText).sort());
+      });
+      expect(partials).toEqual([selectors]);
+      expect(result).toEqual({ ...sync, hasAsyncPending: false });
+      expect(provider.applyMentionCompletion!([text], 0, text.length, sync.items[0]!, sync.prefix, Effort.Low).lines)
+        .toEqual([`/${command} ${sync.items[0]!.modelEffort!.selector}:low `]);
+    }
+    return original;
+  };
+  const modelResult = await checkModel("switch", "model-1:high", ["alpha/model-1:high", "beta/model-1:high"]);
+  expect(modelResult.items.map(item => item.description).join(" ")).toContain("Open settings menu");
   session.scopedModels = [{ model: models[2]! }];
-  await check("mdl:low", ["outside/model-1:low "]);
+  await checkModel("models", "model-1:low", ["outside/model-1:low"]);
   session.scopedModels = [];
-  const available = await provider.getSuggestions(["/switch mdl"], 0, 11);
-  expect(available!.items.map(item => item.value).sort()).toEqual(["alpha/model-1 ", "beta/model-1 ", "outside/model-1 "]);
+  await checkModel("model", "model-1", ["alpha/model-1", "beta/model-1", "outside/model-1"]);
 });
 
 test("official synchronous bare-slash and collapsed skill namespace match async results in both languages", async () => {
@@ -357,15 +382,15 @@ test("official prewalk model handoff arguments and restart hints stay literal in
 test("key glyph changes in official descriptions preserve the key and do not disable live translation", async () => {
   let key = "⌥P";
   const native = new CombinedAutocompleteProvider([
-    { name: "switch", get description() { return `Switch model for this session (same as ${key}); accepts fuzzy ids, provider/id, @role, :level`; }, getAutocompleteDescription: () => "Model: openai/demo" },
+    { name: "switch", get description() { return `Switch model for this session (same as ${key}); accepts fuzzy ids, provider/id, @role, :level, :speed`; }, getAutocompleteDescription: () => "Model: openai/demo" },
   ]);
   const provider = localizeSlashAutocomplete(native, () => true);
   const first = provider.trySyncSlashCompletion!("/switch")!.items[0]!;
   expect(first.description).toBe("模型：openai/demo");
-  expect(first.nativeDetail).toBe("切换当前会话的模型（同 ⌥P）；支持模糊 ID、provider/id、@role、:level");
+  expect(first.nativeDetail).toBe("切换当前会话的模型（同 ⌥P），支持模糊 ID、provider/id、@role、:level 和 :speed");
   key = "Alt+P";
   const second = (await provider.getSuggestions(["/switch"], 0, 7))!.items[0]!;
-  expect(second.nativeDetail).toBe("切换当前会话的模型（同 Alt+P）；支持模糊 ID、provider/id、@role、:level");
+  expect(second.nativeDetail).toBe("切换当前会话的模型（同 Alt+P），支持模糊 ID、provider/id、@role、:level 和 :speed");
 });
 
 test("effort key glyphs preserve the shortcut, effort selector and English restore", async () => {
@@ -389,7 +414,7 @@ test("official live callbacks cover every state family without changing matching
   const settings = Settings.isolated();
   let goal: { goal: { status: string; objective: string } } | undefined;
   let model: { provider: string; id: string } | undefined;
-  let slow = false;
+  let fast = false, ultrafast = false;
   let effort: string | undefined;
   const advisors: { active: boolean; configured: boolean; advisors: string[]; model: { provider: string; id: string } | undefined } = { active: false, configured: false, advisors: [], model };
   let tools: string[] = [], allTools: string[] = [];
@@ -411,7 +436,8 @@ test("official live callbacks cover every state family without changing matching
       settings, get model() { return model; }, isStreaming: false,
       scheduledPrompts: { prompts: [] as { text: string }[] },
       getGoalModeState: () => goal,
-      isSlowModeEnabled: () => slow, configuredThinkingLevel: () => effort, getAdvisorStats: () => advisors,
+      isFastModeEnabled: () => fast, isUltrafastModeEnabled: () => ultrafast,
+      configuredThinkingLevel: () => effort, getAdvisorStats: () => advisors,
       getActiveToolNames: () => tools, getAllToolNames: () => allTools,
       getContextUsage: () => usage, getAsyncJobSnapshot: () => jobs,
     },
@@ -495,7 +521,11 @@ test("official live callbacks cover every state family without changing matching
     model = undefined; await check(name, "none selected", "未选择");
     model = { provider: "openai", id: "literal-id:high" }; await check(name, "openai/literal-id:high", "openai/literal-id:high");
   }
-  await check("slow", "off", "关闭"); slow = true; await check("slow", "on", "开启");
+  await check("fast", "off", "关闭"); await check("ultrafast", "off", "关闭");
+  fast = true;
+  await check("fast", "on", "开启"); await check("ultrafast", "off", "关闭");
+  ultrafast = true;
+  await check("fast", "off", "关闭"); await check("ultrafast", "on", "开启");
   for (const [handle, name] of [[cfgSkillful, "skillful"], [cfgExtendedContext, "extended-context"]] as const) {
     handle.override(settings, false); await check(name, "off", "关闭");
     handle.override(settings, true); await check(name, "on", "开启");
@@ -601,9 +631,9 @@ test("partial results, cancellation, original item identity and optional provide
 
 test("official unified model mentions keep their palette, streamed candidates and selected effort in both languages", async () => {
   const item: MentionItem = {
-    category: "models", tier: MATCH_TIER.Exact, value: "^example/model", insertText: "^example/model",
+    category: "models", tier: MATCH_TIER.Exact, value: "^example/model:fast", insertText: "^example/model:fast",
     label: "example/model", description: "Open settings menu", pickerItem: { id: "example/model", label: "example/model" },
-    modelEffort: { selector: "example/model", displayName: "Open settings menu", supported: [Effort.Low, Effort.High], selected: "auto", provider: "example" },
+    modelEffort: { selector: "example/model", displayName: "Open settings menu", supported: [Effort.Low, Effort.High], selected: "auto", provider: "example", speed: "fast" },
   };
   const result: MentionSourceResult = { category: "models", items: [item], bestTier: MATCH_TIER.Exact, total: 1, available: true };
   let warmed = false;
@@ -627,10 +657,10 @@ test("official unified model mentions keep their palette, streamed candidates an
     const complete = await provider.getMentionSuggestions!([text], 0, text.length, undefined, update => {
       partials.push(update.items[0]!.insertText);
     }, "models");
-    expect(partials).toEqual(["^example/model"]);
+    expect(partials).toEqual(["^example/model:fast"]);
     expect(complete!.items[0]!.modelEffort).toEqual(item.modelEffort);
     expect(provider.applyMentionCompletion!([text], 0, text.length, complete!.items[0]!, complete!.prefix, Effort.High).lines)
-      .toEqual(["Ask ^example/model:high "]);
+      .toEqual(["Ask ^example/model:high:fast "]);
     const controller = new AbortController();
     controller.abort();
     expect(await provider.getMentionSuggestions!([text], 0, text.length, controller.signal)).toBeNull();

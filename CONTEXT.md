@@ -1,5 +1,15 @@
 # Project Context
 
+## 19.4.3 定向维护（2026-12-04，未发布）
+
+起点本地和远端 `main` 为 `c26faac5e4e37b6652c6e8475fce682800fe7ad8`，[CI 46911870548](https://github.com/rockythink/omp-settings-zh/actions/runs/46911870548) 的 macOS/Linux 均成功。相对正式 [v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0) 已有 18 个候选提交。Windows [PR #1](https://github.com/rockythink/omp-settings-zh/pull/1) 关闭、草稿、未合并。
+
+官方后台更新从 19.4.1 升到 19.4.3，显式 `omp update` 重试报告已是最新版。官方二进制 SHA-256 `a2ed6dedfee33a6d35e56218eeca05f23c226658d6f6da0356ee13a56eaae7be` 与官方 Release digest 和 SHA256SUMS 一致。登录 zsh 的受管启动器哈希保持。插件起点为 `github:rockythink/omp-settings-zh` 的 19.4.1，doctor 5/0/0。
+
+coding-agent、utils、Stats 和 TUI 目标均为 19.4.3。Settings 686 定义、518 项 UI、13 个动态 getter，增 15、删 1、复核 2。Commands 93 定义、102 个标识、9 个别名和 27 个动态回调。Stats 客户端构建逐字节保持，当前官方二进制内嵌客户端与 npm 制品相同。冷摄取 #17754 已关闭，#17758 的合并提交为目标标签祖先，首次自然摄取仍待验。
+
+桌面锁定，显示器计数 0。恢复条件为可观测、可安全回收默认系统浏览器页面的普通桌面。固定目标宿主与最终 SHA 后验收真实三面、Stats 冷摄取与 API/SSE/权限/费用边界、默认开页、命名 Profile/生命周期及精确 SHA 冷安装。Tern 可选路径未验证，历史资源归属未知记录保留。
+
 ## 19.4.1 定向维护（2026-12-02，未发布）
 
 起点本地与远端 `main` 同为 `51b9806cdbc9a058138791105c2025108455e8ba`，[CI 46447017821](https://github.com/rockythink/omp-settings-zh/actions/runs/46447017821) 的 macOS/Linux 均成功。相对上一正式 [v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0) 已有 17 个候选提交。Windows [PR #1](https://github.com/rockythink/omp-settings-zh/pull/1) 关闭、草稿、未合并。

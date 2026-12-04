@@ -1,4 +1,4 @@
-/* Display-only translations; source-review baseline OMP 19.4.1 (4d358eb90b1805528527240c7819dfe32edd3263). */
+/* Display-only translations; source-review baseline OMP 19.4.3 (95ebe3e61da61c2d6e1bfaee8e95f604db5312f0). */
 export const slashCommandTranslations = [
   {
     "name": "security",
@@ -63,8 +63,8 @@ export const slashCommandTranslations = [
   },
   {
     "name": "switch",
-    "en": "Switch model for this session (same as Option+P); accepts fuzzy ids, provider/id, @role, :level",
-    "zh": "切换当前会话的模型（同 Option+P）；支持模糊 ID、provider/id、@role、:level"
+    "en": "Switch model for this session (same as Option+P); accepts fuzzy ids, provider/id, @role, :level, :speed",
+    "zh": "切换当前会话的模型（同 Option+P），支持模糊 ID、provider/id、@role、:level 和 :speed"
   },
   {
     "name": "fast",
@@ -110,6 +110,11 @@ export const slashCommandTranslations = [
     "name": "modelpreset",
     "en": "Save and switch model presets (role models + thinking level)",
     "zh": "保存和切换模型预设（角色模型及思考级别）"
+  },
+  {
+    "name": "sampling",
+    "en": "Show or set sampling overrides for this session (provider support varies)",
+    "zh": "查看或设置当前会话的采样参数覆盖值（支持情况因提供商而异）"
   },
   {
     "name": "effort",
@@ -185,6 +190,11 @@ export const slashCommandTranslations = [
     "name": "session",
     "en": "Session management commands",
     "zh": "会话管理命令"
+  },
+  {
+    "name": "secrets",
+    "en": "Manage saved and session secrets (list, add, rm)",
+    "zh": "管理已保存和当前会话中的密钥（list、add、rm）"
   },
   {
     "name": "jobs",

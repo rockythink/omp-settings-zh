@@ -17,6 +17,7 @@ for (const entry of slashCommandTranslations) {
 const liveLabels: Record<string, readonly [string, string]> = {
   plan: ["Plan", "计划"], "plan-review": ["Plan review", "计划审核"], vibe: ["Vibe", "Vibe"],
   goal: ["Goal", "目标"], loop: ["Loop", "循环"], model: ["Model", "模型"], switch: ["Model", "模型"],
+  fast: ["Fast", "快速服务"], ultrafast: ["Ultrafast", "Ultrafast"],
   slow: ["Slow mode", "慢速模式"], skillful: ["Skill listing", "技能列表"],
   "extended-context": ["Extended context", "扩展上下文"],
   modelpreset: ["Presets", "预设"], effort: ["Thinking", "思考"], advisor: ["Advisor", "顾问"],
@@ -114,6 +115,7 @@ function translateItem(item: Item): Item {
   if (staticDetail && labels && description?.startsWith(livePrefix)) {
     const liveState = description.slice(livePrefix.length);
     if (entry.name === "schedule" && !/^[1-9]\d*$/.test(liveState)) return item;
+    if ((entry.name === "fast" || entry.name === "ultrafast") && liveState !== "on" && liveState !== "off") return item;
     description = staticDetail.prefix + labels[1] + "：" + translateState(entry.name, liveState);
     if (state !== undefined) state = translateState(entry.name, state);
   }

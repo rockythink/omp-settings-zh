@@ -2,7 +2,7 @@ import type { LocalePack } from "./types";
 
 export const zhCN = {
   "locale": "zh-CN",
-  "sourceOmpVersion": "19.4.1",
+  "sourceOmpVersion": "19.4.3",
   "settings": {
     "toolInterceptor.enabled": {
       "sourceHash": "e34bcc7ce2a33d792cb38198abe14d9ff8a1abbb1b4ae543af919bbfc9c81951",
@@ -331,6 +331,11 @@ export const zhCN = {
           "description": "与“开启”相同，但先在 Prewalk 规划模型（prewalk.from）上规划：明确将推理集中在前期的任务会在准备阶段之前移到该模型，并从该模型交接；下一个任务回到本任务开始时的模型。若规划模型已是当前模型，则等同于“开启”，只是此时 '@initial' 没有可交还的目标"
         }
       }
+    },
+    "prewalk.escalateTimeoutMs": {
+      "sourceHash": "1183ef074fe89fd073e4aede47a6c6c86a090de331e2e71bf90e60f4045f1c0b",
+      "label": "升级模式 judge 超时",
+      "description": "自动 Prewalk 的升级模式在准备阶段前等待 judge 的毫秒数（默认 1000）。超时后任务留在当前模型。若 judge 经常需要一秒以上才回答，可调高此值"
     },
     "prewalk.autoTarget": {
       "sourceHash": "ca3a2964b1c39fde36c38223f5c8dcbd8b0759bcc0608d25b8f0dcc3653a9c47",
@@ -801,10 +806,10 @@ export const zhCN = {
       "label": "显示内联图像",
       "description": "在终端中内联渲染图像"
     },
-    "images.autoResize": {
-      "sourceHash": "01763a5edf96de615ea3f2867d5548dd074eba52545bc3e8632705281405b490",
-      "label": "自动调整图像大小",
-      "description": "将大型图像缩小至最大 2000x2000，以提高模型兼容性"
+    "images.noAutoResize": {
+      "sourceHash": "0c2c30ae637ffe80b1a0f4e64e048f9a5000ec93fd7930b03718d54f12e566b3",
+      "label": "保留图像原始尺寸",
+      "description": "停用将大图缩小至最多 1568 像素的兼容处理。附件和 @file 引用的图像保留原始尺寸，提供商可能拒收。扩展通过 before_agent_start 传入的图像和自定义消息中的图像始终受尺寸限制。扩展上下文 Hook 添加的图像通常不调整尺寸，模型无法解码的 WebP 在启用此选项时会按原尺寸重新编码。"
     },
     "images.blockImages": {
       "sourceHash": "d2475902d7b71b443595aacdb241243f4a172adac38635c6b4822576ab734534",
@@ -1113,6 +1118,11 @@ export const zhCN = {
       "label": "终端标题运行状态",
       "description": "在终端标题的分隔符中显示 Agent 运行状态。工作时显示动态旋转指示器（WSL 和 VS Code 中为静态的 `:`），轮到你操作时显示 `>`，Agent 等待你操作时显示 `!`"
     },
+    "tui.titlePrefix": {
+      "sourceHash": "a93ab0fba30190334e6408ffcca8a275ca6574dcf3f6c82655ea09f5389587aa",
+      "label": "终端标题前缀",
+      "description": "放在 omp 终端标题前的文本（例如给每个 Profile 配一个表情符号，显示为‘🔵 π > project’）。留空则不加前缀。扩展设置的标题按原样显示"
+    },
     "tui.hyperlinks": {
       "sourceHash": "17abb4d9a27ec0a03cf1f312514bafaea2a6d968900a58a510c0efa0702bdea8",
       "label": "终端超链接",
@@ -1272,9 +1282,14 @@ export const zhCN = {
       "description": "除思考日志外，也对助手正文消息应用循环防护"
     },
     "model.loopGuard.toolCallReminder": {
-      "sourceHash": "90dcef4207e7de943259aba9d6a36c16f38206ab6cd86bd670e9643197aa4063",
+      "sourceHash": "5257b0e22a680fb255abb8bdad24ee2ed3d67da9db5bac213248a8206cfe80da",
       "label": "循环防护工具调用提醒",
-      "description": "当 Gemini 推理流连续输出大量规划标题却未调用工具时，中断该流并注入提醒，要求发起工具调用（需要循环防护）"
+      "description": "当 Gemini 推理流连续输出大量规划标题却未调用工具时，截断当前推理，随后附上要求调用工具的提醒并继续（需要循环防护）"
+    },
+    "thinkingProgressUpdates": {
+      "sourceHash": "3f49238a9f90800fcda22e144a777f6127d6eb7001bbab296501479efc79ed1f",
+      "label": "以进度说明代替思考摘要",
+      "description": "显示模型在工具调用之间写的简短进度说明，代替思考摘要（Claude Fable 5、Mythos 5.1+、Opus 5.5、Sonnet 5.5）"
     },
     "model.toolCallLoopGuard.enabled": {
       "sourceHash": "adccb1ad999cea8d03702593aaf8470575e3eb2dba7bb4b288868ffabc74bff6",
@@ -3121,6 +3136,21 @@ export const zhCN = {
       "label": "LSP",
       "description": "语言服务器集成：lsp 工具、写入/编辑后诊断及写入时格式化（--no-lsp 仅在本次运行中禁用）"
     },
+    "lsp.projectConfig": {
+      "sourceHash": "96ff586a0799c0dc85ae3cbbc78875f71e10a9e56fe40e5c5be1d379f6d31d1a",
+      "label": "项目 LSP 配置",
+      "description": "从项目加载语言服务器定义，包括工作目录下的 lsp.json/.lsp.*、.omp/、.claude/ 等项目配置目录下的 lsp.*，以及项目级插件。关闭后只使用用户级配置。项目设置无权设置此项"
+    },
+    "lsp.localBinaries": {
+      "sourceHash": "1edb601063e0efac04d024248f3e57b4944b8cab8483b9362cde50b287d3bf73",
+      "label": "项目本地 LSP 可执行文件",
+      "description": "优先在项目目录（node_modules/.bin、.venv/bin、venv/bin、vendor/bundle/bin、bin 等）查找语言服务器可执行文件，再查 PATH。关闭后只查 PATH。项目设置无权设置此项"
+    },
+    "lsp.workspaceDiagnostics": {
+      "sourceHash": "f89cf686731a417c6a566433bced96da92027ff3e1782218adfa2800033ccf92",
+      "label": "工作区诊断",
+      "description": "允许 file 为 \"*\" 的 lsp diagnostics 运行项目检查器（cargo check、npx tsc --noEmit、go build、pyright）。这些检查器会执行由项目控制的代码和配置。项目设置无权设置此项"
+    },
     "lsp.lazy": {
       "sourceHash": "5e5740595487c2c62b0154cba12ccd13ef68858bf8069cd509f21fc72a9eb419",
       "label": "延迟启动 LSP",
@@ -3254,6 +3284,21 @@ export const zhCN = {
         "yolo": {
           "label": "Yolo",
           "description": "自动批准读取、写入和执行工具。用户策略仍可要求确认或阻止调用"
+        }
+      }
+    },
+    "tools.approvalKeys": {
+      "sourceHash": "489dd7dc6ba1d8f5da9160f0101e15820b16c3affc0fe07c384bf52f17e26562",
+      "label": "审批按键",
+      "description": "设置响应审批提示的按键。严格模式忽略 Enter，方向键留给编辑器，避免习惯性按 Enter 时意外批准、拒绝或发送未写完的草稿。可点击或按批准键（Ctrl+Enter）批准，按 Esc 拒绝。",
+      "options": {
+        "default": {
+          "label": "默认",
+          "description": "Enter 确认当前高亮选项。有草稿时，Enter 发送草稿并拒绝待审批的调用。"
+        },
+        "strict": {
+          "label": "严格",
+          "description": "仅点击、批准键（Ctrl+Enter）和 Esc 可响应审批。Enter 无效，方向键留给编辑器。"
         }
       }
     },
@@ -3881,6 +3926,11 @@ export const zhCN = {
       "label": "跨实例 Agent 消息",
       "description": "允许本机上的其他 omp 实例读取 Agent 输出，并发送可唤醒 Agent 的消息"
     },
+    "task.peerMessaging": {
+      "sourceHash": "aa8d0ef5151c8947741570e13abb193915ccac4ceb8bb721a9f8b25e3ea6c24c",
+      "label": "子代理消息",
+      "description": "允许子代理向其他子代理及主 Agent 发送消息。关闭后，子代理无法查看其他 Agent 列表，只能通过最终结果汇报"
+    },
     "task.maxRecursionDepth": {
       "sourceHash": "3607a96f079b4fbea9f358888f5eefe43c18faf68b766df3a9035e8174e6e3fe",
       "label": "最大任务递归深度",
@@ -4042,9 +4092,9 @@ export const zhCN = {
       "description": "从 .opencode/commands/ 加载命令"
     },
     "secrets.enabled": {
-      "sourceHash": "c71bb5c88f9fc9754378596da29b77271914baf5379bea903ea00800716bf5e0",
+      "sourceHash": "9158ddbd1966c79de124a1bcd8a2ac26b0af52625a8602dacd4f36ecc71b06a5",
       "label": "隐藏密钥",
-      "description": "对已配置的密钥进行混淆，并在发送给 AI 提供商之前，对形似凭据的 token 进行脱敏"
+      "description": "auto：混淆粘贴的密钥及通过 @s: 引用的密钥。on：还会扫描环境变量、secrets.yml 和内置凭据模式。off：关闭"
     },
     "providers.ollama-cloud.maxConcurrency": {
       "sourceHash": "fe431d922c64280cce75789cf40cb47b4592cc7839abf3088ba7c4203e1d63f3",
@@ -4085,6 +4135,25 @@ export const zhCN = {
         "priority": {
           "label": "Priority",
           "description": "优先服务路径：可靠性更高，按 token 计费的价格更高"
+        }
+      }
+    },
+    "live.sleepPrevention": {
+      "sourceHash": "992d9ccb08c6227a4a966cef9573bc48cfd4f3e0321ee4af87b82c2cd5f13c78",
+      "label": "实时通话防休眠",
+      "description": "实时通话连接期间保持设备唤醒，包括聆听时和轮次之间，仍可手动锁屏",
+      "options": {
+        "off": {
+          "label": "关闭",
+          "description": "仅在 Agent 处理轮次时按 power.sleepPrevention 设置保持唤醒"
+        },
+        "idle": {
+          "label": "防止系统空闲休眠",
+          "description": "保持系统唤醒（macOS `caffeinate -i`）"
+        },
+        "display": {
+          "label": "防止显示器空闲休眠",
+          "description": "同时防止显示器因空闲而休眠（macOS `caffeinate -i -d`）"
         }
       }
     },
@@ -4598,6 +4667,16 @@ export const zhCN = {
       "label": "免密钥网页服务",
       "description": "允许网页搜索与 URL 读取使用无需你凭据的第三方服务：免密钥的 Parallel、Exa、Firecrawl、Keenable 与 Perplexity，Jina 读取器，以及抓取式搜索引擎（Startpage、DuckDuckGo、Ecosia、Google、Mojeek、Hacker News）。关闭后只运行你已配置的服务"
     },
+    "providers.openaiExternalWebAccess": {
+      "sourceHash": "41596ee8aeb4fa67bd6c7f07987535a7a277beb1ad88f5ec37d768894b06967c",
+      "label": "OpenAI 实时网页搜索",
+      "description": "允许 OpenAI API 的网页搜索获取实时页面。关闭后只搜索 OpenAI 的缓存索引，医疗模型只搜索其临床索引。"
+    },
+    "providers.anthropic.cacheKeepalive": {
+      "sourceHash": "e0f977a07d65aa7a5fa3402ffb88dc6f1dbb3d9bc12c9d2c403c8d95d4160e82",
+      "label": "Anthropic 缓存保活",
+      "description": "你操作期间每 30 秒续期一次，保持 Claude 订阅会话的 1 小时提示词缓存可用（账号支持 Anthropic `cache-keepalive-2026-09-03` Beta 时生效）。启用续期后，缓存约在最后一次续期的 5 分钟后过期，默认过期时间则是最后一次请求的 1 小时后。"
+    },
     "codexResets.autoRedeem5h": {
       "sourceHash": "7b0952ce3dbd2f0f95f986ec654034843cb09071fb3ae3b3f8caf0a422a1c221",
       "label": "Codex 自动兑换已保存的重置额度（5h）",
@@ -4945,6 +5024,40 @@ export const zhCN = {
       "sourceHash": "5143902fd8155a85a4ed148162454b47424ba5dea9c1dc56c962e5e1e245d60f",
       "label": "空会话直接退出",
       "description": "在首条消息之前提交仅含 `exit`、`quit` 或 `q` 的输入（不区分大小写），直接退出而不是向模型发送提示词"
+    },
+    "input.confirmExit": {
+      "sourceHash": "f3638f0fa8904672fc62652245c228297bca67c889ba9b83eab821b2a64d570e",
+      "label": "退出确认",
+      "description": "在编辑器为空时按 {quit}，可立即退出、要求短时间内再按一次，或弹出确认提示",
+      "descriptionSource": "What {quit} on an empty editor does before quitting: nothing (quit at once), require a second press within a moment, or ask for confirmation",
+      "byPlatform": {
+        "darwin": {
+          "sourceHash": "2a66b878eacc6f0b948e14fee3bc5ea6776c713a152e20b1c294b45da50ff68e",
+          "label": "退出确认",
+          "description": "在编辑器为空时按 {quit}，可立即退出、要求短时间内再按一次，或弹出确认提示",
+          "descriptionSource": "What {quit} on an empty editor does before quitting: nothing (quit at once), require a second press within a moment, or ask for confirmation"
+        }
+      }
+    },
+    "input.confirmClear": {
+      "sourceHash": "6df514d815df3f5c4435d53c4823f9c7e97397e5ae63cc7afe3623d21417db96",
+      "label": "清空输入确认",
+      "description": "在提示词非空时按 {clear}，可立即清空、要求短时间内再按一次，或弹出确认提示",
+      "descriptionSource": "What {clear} on a non-empty prompt does before clearing it: nothing (clear at once), require a second press within a moment, or ask for confirmation",
+      "byPlatform": {
+        "darwin": {
+          "sourceHash": "183cc6e3b722ebd7a36fe95c5304177e55ec07d582387e635d40d82f8f5e31fa",
+          "label": "清空输入确认",
+          "description": "在提示词非空时按 {clear}，可立即清空、要求短时间内再按一次，或弹出确认提示",
+          "descriptionSource": "What {clear} on a non-empty prompt does before clearing it: nothing (clear at once), require a second press within a moment, or ask for confirmation"
+        }
+      }
+    },
+    "input.confirmInterrupt": {
+      "sourceHash": "81c82226af1c81999cc86069ace66e1f9c29a03001472df994d139ddf781c018",
+      "label": "停止轮次确认",
+      "description": "主 Agent 正在处理轮次时，按 {escape} 会先询问是否停止。停止控件仍会立即停止该轮次",
+      "descriptionSource": "{escape} on a running main-agent turn asks before stopping it; the stop control still stops at once"
     },
     "input.bareSlashCommands": {
       "sourceHash": "22ff29c8955034cd6668a5cd1ec342c44a01b7aa5207916dfa0e9a05e5e187ef",
