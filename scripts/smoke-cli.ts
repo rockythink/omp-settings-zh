@@ -538,7 +538,8 @@ require('node:module').syncBuiltinESMExports?.();
   for (const attempt of attempts) {
     const url = new URL(attempt.url);
     if (/^https?\.(?:request|get)$/.test(attempt.transport)) nativeRequests++;
-    if (attempt.method === "HEAD" && url.href === "https://api.anthropic.com/") {
+    // Anthropic's 19.4.3 first-party preconnect uses a credential-free HEAD on /api/hello.
+    if (attempt.method === "HEAD" && url.href === "https://api.anthropic.com/api/hello") {
       warmups++;
       nativeWarmup ||= attempt.transport === "https.request" && denials.some(item => item.pid === attempt.pid && item.protocol === "https");
     } else if (attempt.method === "GET" && url.hostname === "127.0.0.1" && url.pathname === "/api/stats/models" && owned.services.some(item => item.port === Number(url.port))) {

@@ -96,6 +96,8 @@ private preload不能等正常流程后期ps审计才登记；自动opener bridg
 
 模型请求隔离不能只覆盖global fetch：目标compiled显式模型的原生HTTPS暖连须到达标准Agent异步无Socket拒绝，并跨abort timeout存活；代理fetch分支独立检查。目录GET、Codex客户端版本GET（18.22.2起官方`@openai/codex`最新dist-tag查询，按精确URL识别）、Stats身份GET、无凭据HEAD、被拒POST尝试分别记账。技能描述fixture预置官方格式缓存，不调用后台生成；未知输入在input阶段handled，不靠agent_start throw阻止费用。
 
+19.4.3 起，上游 Anthropic 无凭据预连接改为 `HEAD https://api.anthropic.com/api/hello`。测试只对精确端点归类，继续在连接前拦截，并核验原生 HTTPS 异步拒绝。
+
 ### 4.1 阻塞前置与恢复
 
 - 每轮先核验真实版本/来源、上游缺陷跟踪、浏览器身份/清理能力和必要真实终端环境。记录具体状态、证据及解除条件；区分产品失败、环境未验、驱动失败和历史unknown，不混写为“发布命令失败”。
