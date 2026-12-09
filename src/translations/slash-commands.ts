@@ -1,4 +1,4 @@
-/* Display-only translations; source-review baseline OMP 19.4.3 (95ebe3e61da61c2d6e1bfaee8e95f604db5312f0). */
+/* Display-only translations; source-review baseline OMP 19.4.9 (67e3ac158b31c811b126d7e0e201ce62c60001b7). */
 export const slashCommandTranslations = [
   {
     "name": "security",
@@ -45,8 +45,8 @@ export const slashCommandTranslations = [
   },
   {
     "name": "loop",
-    "en": "Toggle loop mode. While enabled, the next prompt you send re-submits after every yield. Bound it with a count/duration, or gate it with `--until '<cmd>'` / `--while '<cmd>'` — the command's exit status decides whether the next iteration runs. Esc suspends the ongoing loop; /loop again to disable.",
-    "zh": "切换循环模式。启用后，你发送的下一条提示会在每次交还控制权后重新提交。可用次数或时长限定，或用 `--until '<cmd>'` / `--while '<cmd>'` 控制；命令的退出状态决定是否继续下一轮。Esc 暂停当前循环；再次执行 /loop 关闭。"
+    "en": "Toggle loop mode. While enabled, the next prompt you send re-submits after every yield. Bound it with a count/duration, or gate it with `--until '<cmd>'` / `--while '<cmd>'` — the command's exit status decides whether the next iteration runs. Esc suspends the ongoing loop. While a loop runs, typed messages steer it once; /loop <prompt> replaces its prompt and a bare /loop disables it.",
+    "zh": "切换循环模式。启用后，你发送的下一条提示会在每次交还控制权后重新提交。可用次数或时长限定，或用 `--until '<cmd>'` / `--while '<cmd>'` 控制；命令的退出状态决定是否继续下一轮。Esc 暂停当前循环。循环运行期间，输入的消息只引导一次；/loop <prompt> 替换循环提示词，单独执行 /loop 则关闭循环。"
   },
   {
     "name": "queue",
@@ -267,8 +267,8 @@ export const slashCommandTranslations = [
     "aliases": [
       "rewind"
     ],
-    "en": "Rewind to a previous message in a new session, keeping this one unchanged",
-    "zh": "在新会话中回退到先前的消息，当前会话保持不变"
+    "en": "Rewind to a previous message, keeping the old path as a branch",
+    "zh": "回退到先前的消息，将原有路径保留为分支"
   },
   {
     "name": "fork",
@@ -397,6 +397,9 @@ export const slashCommandTranslations = [
   },
   {
     "name": "move",
+    "aliases": [
+      "cd"
+    ],
     "en": "Move the current session to a different directory",
     "zh": "将当前会话移至另一目录"
   },

@@ -2,8 +2,57 @@ import type { LocalePack } from "./types";
 
 export const zhCN = {
   "locale": "zh-CN",
-  "sourceOmpVersion": "19.4.3",
+  "sourceOmpVersion": "19.4.9",
   "settings": {
+    "usage.refreshInterval": {
+      "sourceHash": "012561c0a27d8e35e9a475f5b3f1a8e17c9e4a16feb3181e77163aa9c2460ce6",
+      "label": "用量刷新",
+      "description": "OMP 轮询提供商用量端点的频率，用于状态栏配额和账户排序。关闭后不在后台轮询，用量来自响应头、/usage 和重置操作；身份验证代理按自己的计划轮询",
+      "options": {
+        "30s": { "label": "30 秒" },
+        "1m": { "label": "1 分钟" },
+        "5m": { "label": "5 分钟" },
+        "off": { "label": "关闭", "description": "从不在后台轮询用量端点" }
+      }
+    },
+    "input.continueShortcuts": {
+      "sourceHash": "d462731b8ebb88cc669f34c9391138a224acccf8aaadbc12b1f19e298de52e6d",
+      "label": "继续快捷输入",
+      "description": "提交的内容与其中一项完全一致时，不发送消息，而是让 Agent 继续执行；若有轮次正在运行，则先中断该轮次。未选中的内容作为普通消息发送",
+      "options": {
+        ".": { "label": "." },
+        "c": { "label": "c", "description": "/guided-goal 访谈提问期间，作为普通回复发送" }
+      }
+    },
+    "relocateForeignReasoning": {
+      "sourceHash": "16ae154bc5ee4c6579353536d719a6a45e831c7a47fbfd1c92e89505346c81d9",
+      "label": "向 Claude 保留其他模型的推理",
+      "description": "切换到 Claude 后，将其他模型推理中的代码块和技术笔记保留在相应工具结果中，而不是丢弃这些推理内容"
+    },
+    "task.pendingJobs": {
+      "sourceHash": "3eaf4378eab2069059e3cb04a1b098530e6a9e74214ec00d6a0fac9b3240dd4c",
+      "label": "子代理未完成作业",
+      "description": "子代理完成时，如何处理它启动但仍在运行的后台作业",
+      "options": {
+        "handoff": {
+          "label": "交接",
+          "description": "立即返回结果；仍在运行的 bash 作业移交给父代理，父代理会收到这些作业的结果和列明作业名称的通知。Eval 单元、子代理和隔离运行的作业仍会让该子代理等待其结束"
+        },
+        "block": {
+          "label": "阻止结束",
+          "description": "只要有作业仍在运行，就拒绝每次结束轮次的尝试，并提醒子代理等待或取消自己的作业"
+        }
+      }
+    },
+    "exa.searchMode": {
+      "sourceHash": "d41d53c6ca1d44bb97254fc63e3f565bc511997e08927891e2e918217a8c4bd7",
+      "label": "Exa 搜索模式",
+      "description": "使用 API 密钥时 Exa 的搜索方式",
+      "options": {
+        "lite": { "label": "轻量", "description": "低延迟搜索，以与查询相关的高亮内容作为摘要片段" },
+        "full": { "label": "完整", "description": "使用 Auto 搜索，为每条结果生成摘要并综合生成答案；Exa 按每条摘要计费" }
+      }
+    },
     "toolInterceptor.enabled": {
       "sourceHash": "e34bcc7ce2a33d792cb38198abe14d9ff8a1abbb1b4ae543af919bbfc9c81951",
       "label": "工具调用拦截",
@@ -25,9 +74,9 @@ export const zhCN = {
       "description": "重新启用已被官方暂停的提供商：登录、令牌刷新和已保存的凭据将恢复可用。每项暂停都会说明你需自行承担的账户风险。项目设置不能配置此项"
     },
     "todo.midRunNudges": {
-      "sourceHash": "a8d5ea1e2d36fdb3d8ca88b54f79c64e3a42270d08d417abcb1a046e05af5bca",
+      "sourceHash": "bbd90f48ec0230ea07729f840b7d651308f0478d2302b4488e05a2dfef8e32a2",
       "label": "运行中待办提醒",
-      "description": "长轮次持续进行修改时，提醒其更新待办列表的频率",
+      "description": "需要启用待办提醒。长轮次持续进行修改时，提醒其更新待办列表的频率",
       "options": {
         "off": {
           "label": "关闭",
@@ -52,11 +101,6 @@ export const zhCN = {
       "sourceHash": "3865996a4e6133a88f94208f989a4535634f612a4e0b226cf325aa960da0e71b",
       "label": "Bash 允许的环境变量",
       "description": "匹配 bash.patterns 允许规则时，可作为命令开头 KEY=VALUE 前缀的确切环境变量名（不支持通配符）。任何取值都会被接受，因此只应列出无害的构建／测试变量；改变执行行为的变量（PATH、LD_PRELOAD、BASH_ENV、*_RUNNER、*_WRAPPER）可导致执行任意命令。"
-    },
-    "encourageEdits": {
-      "sourceHash": "97c0218942526b6f2de735d7fbe6f0279d21a29b0e08c9a06c68af6b0bf763cb",
-      "label": "要求使用 edit 编辑",
-      "description": "要求使用 edit 工具编辑文件，禁止使用 sed、perl 或 python 编辑"
     },
     "find.verifyModel": {
       "sourceHash": "7cc464eb1e3f7878b67976c61118624befecd0f9df66c94c6e35af97ddfea874",
@@ -3313,9 +3357,9 @@ export const zhCN = {
       "description": "启用 todo 工具以跟踪任务"
     },
     "todo.reminders": {
-      "sourceHash": "aac12c05d75a9ebf539305270a199d017913bb60281121259085393c89bb381d",
+      "sourceHash": "57ad227e1fea810e6046f49162dff7ce39feaab18fc7a4a32b0dfa5cdd510ba9",
       "label": "待办提醒",
-      "description": "在停止前提醒智能体完成待办事项"
+      "description": "在停止前和运行期间提醒 Agent 关注未完成的待办事项；关闭后也不再发送运行中提醒"
     },
     "todo.remindersMax": {
       "sourceHash": "2e3a4df81be20d09a0fd735caa96312f5591b92526f1d67173e3a028ab00163f",

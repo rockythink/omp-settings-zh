@@ -1,5 +1,22 @@
 # Project Context
 
+## 19.4.9 定向维护（2026-12-09，未发布）
+
+起点本地与远端 `main` 同为 `291d6cdad2c353155a5b7a953bd17fad42e48603`，[CI 47364308497](https://github.com/rockythink/omp-settings-zh/actions/runs/47364308497) 的 macOS/Linux 均成功。相对正式 [v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0) 已有 20 个候选提交。Windows [PR #1](https://github.com/rockythink/omp-settings-zh/pull/1) 仍关闭、草稿、未合并；42 项既有未跟踪内容不动、不提交。
+
+本机官方起点与 `omp update` 后均为 19.4.9，报告已是最新版；受管启动器哈希保持，原二进制 SHA-256 `ed141c10212420d54b5648db8aa6464c6e45784be8e773cace2f6db6299a2682` 同时匹配官方 Release digest 和 SHA256SUMS。插件起点为 GitHub main 来源的 19.4.3，doctor 5/0/0；本机安装需在候选 push 后按原来源升级，不改其他插件。
+
+coding-agent、utils、Stats 与 TUI 最新稳定版均为 19.4.9，固定官方提交 `67e3ac158b31c811b126d7e0e201ce62c60001b7`。Settings 为 692 定义、522 UI、13 动态 getter，增 5、删 1、复核 2，其余 515 个保留项不重译。Commands 为 93 定义、103 标识、10 别名、27 动态回调，增 `/cd`、复核 loop/branch；动态回调及统一补全接口保持。Stats 123 源码及构建不变，当前二进制内嵌客户端已逐字节核对。#17754 已关闭，#17758 已合并且为目标标签祖先，首次自然摄取仍待独立验收。
+
+当前 `screenLocked:false`、两个显示器，旧锁屏条件已解除。默认 HTTP(S) 处理器为 Chrome，但原生查询无窗口，打开应用返回 `window:null`，备用 Relay 无端点或原生宿主；未改浏览器、权限或注册 Relay。默认开页的页面身份及安全回收前提尚未建立，该阶段不启动。恢复后固定最终宿主及提交，完成真实三面、Stats 冷摄取和完整 API/SSE/权限/费用边界、默认 opener、命名 Profile/生命周期和精确 SHA 冷 GitHub 安装，全部通过后才 tag/Release。Tern 可选未验，Windows 草稿及历史 unknown 独立保留。
+
+冻结安装无变化，`bun run check` 通过：73 测试、3007 断言，Settings 522/522、Schema 漂移 0，Commands 93/93、103 标识和原文/别名漂移 0。源码冒烟 2259 项显示变更、3 次语言往返与恢复、0 网络请求。
+
+真实官方绝对路径的定向 compiled smoke 通过：共享 Settings 中文标签及选项、编译版完整命令原文/别名、单监听器、Bun 1.4.5 合并 `--smol` 与用户 preload、原 URL、主题属性、积分及同名模型/工具/错误数据、中英文和刷新、JSON/API、dry-run 与标准卸载。隔离本地 link 的 doctor 为 3/1/0（无 package manifest 警告）；16 目录 GET、1 Codex 版本 GET、2 身份 GET 和 1 无凭据 HEAD 均在 dispatch 前阻断，推理尝试 0。测试专属 opener 只原样转交 URL，不代证默认 opener 或完整三面交互。
+
+独立 run `omp-native-posix-NTKPBk` 先实测正常与人为断言失败回收。页面 5 建/5 关，28 个唯一账本 PID 全部 ESRCH，Stats 端口 60586/60594 与转交端口 60564 均无监听，两个私有 preload、浏览器 Profile 和运行树均 ENOENT，cleanupErrors 0。每个 Stats 阶段复用单个主标签，阶段结束即关闭；未操作用户既有页面和服务，历史 unknown 不据此销账。
+
+
 ## 19.4.3 定向维护（2026-12-04，未发布）
 
 起点本地和远端 `main` 为 `c26faac5e4e37b6652c6e8475fce682800fe7ad8`，[CI 46911870548](https://github.com/rockythink/omp-settings-zh/actions/runs/46911870548) 的 macOS/Linux 均成功。相对正式 [v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0) 已有 18 个候选提交。Windows [PR #1](https://github.com/rockythink/omp-settings-zh/pull/1) 关闭、草稿、未合并。
@@ -748,8 +765,8 @@ Stats真实11个可见路由中英各验，32请求/双项目4会话的原/包�
 ## 已确认的产品边界
 
 - 使用官方二进制与原生 `/settings`，不复制设置面板。
-- 当前Settings为486项UI元数据、647定义、9动态getter；新增项只译显示，其余不重译。保留设置路径、类型、默认值、选项value、group、凭据、getter、保存与恢复。
-- 当前Commands为89定义、98名称/别名的顶层说明、实时状态与技能数量；9别名、27动态回调保持。显示层保持viewSession、有效服务层级及descriptionMatch，不改命令、参数、排序、插入、执行；第三方/未知/路径/模型ID保留原文。
+- 当前 Settings 为 522 项 UI 元数据、692 定义、13 动态 getter；新增项只译显示，其余不重译。保留设置路径、类型、默认值、选项 value、group、条件、凭据、getter、保存与恢复。
+- 当前 Commands 为 93 定义、103 名称/别名的顶层说明、实时状态与技能数量；10 别名、27 动态回调。显示层保持 viewSession、有效服务层级及 descriptionMatch，不改命令、参数、排序、插入、执行；第三方/未知/路径/模型 ID 保留原文。
 - 页签、分组标题与硬编码操作提示保留官方原文。这是本轮适配明确确认的范围，不宣称完整 TUI 汉化。
 - `/settings-language` 提供语言选择器；`zh` 挂载中文，`en` 恢复原文，无需重启，只需重新打开设置面板或命令补全列表。
 - 设置语言只保留在当前进程，下次启动默认中文；设置汉化不写配置、不读当前设置值或凭据、不联网。

@@ -1,7 +1,7 @@
 /**
- * Display-only copy reviewed against @oh-my-pi/omp-stats 19.0.1 (range selector
- * now adds 2d and 3d between 24h and 7d). Unchanged pages retain their
- * existing copy and data boundaries.
+ * Display-only copy reviewed against @oh-my-pi/omp-stats 19.4.9.
+ * Its client sources and compiled client match the 19.4.3 baseline;
+ * unchanged pages retain their existing copy and data boundaries.
  * Apply only to known UI text/attributes, never journal payloads,
  * identifiers, or arbitrary data cells.
  * Protocol names, command names, currencies, and brands remain unchanged.

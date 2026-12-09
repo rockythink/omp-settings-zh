@@ -256,20 +256,40 @@ test("official local file completion preserves session scope, literal labels, en
   }
 });
 
-test("official required subcommand remainder hints stay literal in both languages", async () => {
-  const command = buildTuiBuiltinSlashCommands({} as TuiSlashCommandRuntime).find(command => command.name === "jobs")!;
-  const native = new CombinedAutocompleteProvider([command]);
+test("official subcommands keep debug tools, secret numbers and required remainder hints literal in both languages", async () => {
   let chinese = true;
-  const provider = localizeSlashAutocomplete(native, () => chinese);
-  for (const language of [true, false]) {
-    chinese = language;
-    for (const args of ["", "k", "kill", "kill "]) {
-      const input = "/jobs " + args;
-      const original = await native.getSuggestions([input], 0, input.length);
-      expect(await provider.getSuggestions([input], 0, input.length)).toEqual(original);
-      expect(provider.getInlineHint!([input], 0, input.length)).toBe(native.getInlineHint([input], 0, input.length));
-      if (args === "k") expect(original!.items[0]!.hint).toBe("ill <id>|all");
-      if (args === "kill") expect(original!.items[0]!.hint).toBe(" <id>|all");
+  for (const [name, args] of [
+    ["jobs", ["", "k", "kill", "kill "]],
+    ["debug", ["", "req", "request", "request ", "raw", "raw-sse"]],
+    ["secrets", ["", "r", "rm", "rm ", "rm #1"]],
+  ] as const) {
+    const command = buildTuiBuiltinSlashCommands({} as TuiSlashCommandRuntime).find(command => command.name === name)!;
+    const native = new CombinedAutocompleteProvider([command]);
+    const provider = localizeSlashAutocomplete(native, () => chinese);
+    for (const language of [true, false]) {
+      chinese = language;
+      for (const argument of args) {
+        const input = `/${name} ${argument}`;
+        const original = await native.getSuggestions([input], 0, input.length);
+        const result = await provider.getSuggestions([input], 0, input.length);
+        expect(result).toEqual(original);
+        expect(provider.trySyncSlashCompletion!(input)).toBeNull();
+        expect(provider.getInlineHint!([input], 0, input.length)).toBe(native.getInlineHint([input], 0, input.length));
+        for (let index = 0; index < (original?.items.length ?? 0); index++) {
+          expect(provider.applyCompletion([input], 0, input.length, result!.items[index]!, result!.prefix))
+            .toEqual(native.applyCompletion([input], 0, input.length, original!.items[index]!, original!.prefix));
+        }
+        if (name === "jobs" && argument === "k") expect(result!.items[0]!.hint).toBe("ill <id>|all");
+        if (name === "jobs" && argument === "kill") expect(result!.items[0]!.hint).toBe(" <id>|all");
+        if (name === "debug" && argument === "req") expect(result!.items[0]).toMatchObject({
+          value: "request ", description: "Follow the current request's phase, timing, retries and headers", hint: "uest",
+        });
+        if (name === "secrets" && argument === "r") expect(result!.items[0]).toMatchObject({
+          value: "rm ", description: "Remove a saved secret, or a session-only one by its number", hint: "m <name>|#<n>",
+        });
+        if (name === "secrets" && argument === "rm") expect(result!.items[0]!.hint).toBe(" <name>|#<n>");
+        if (name === "secrets" && argument === "rm ") expect(provider.getInlineHint!([input], 0, input.length)).toBe("<name>|#<n>");
+      }
     }
   }
 });
