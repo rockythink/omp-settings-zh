@@ -4,6 +4,8 @@
 
 当前范围为设置项名称、说明、警告和静态选项。页签、分组与硬编码操作提示保持官方原文，不计入翻译覆盖率。
 
+19.4.11 的固定来源为官方提交 `466650e50829dfbc461ec28540dc2394d9cabe0f`。Settings 有 525 项 UI，增 7、删 4、复核 5；步骤摘要明确保留 tiny 角色、可能跨提供商、步骤文本及工具调用/结果外发范围，且不含用户请求和思考。Spotlight、Smolscan、Shake、Snapcompact、Relay 浏览器名称和原 value 保留。预测超时是固定 getter 说明，不伪造动态键位模板。Commands 仅新增 `/perf` 顶层说明，`/compact` 新参数及 Spotlight 条件提示保持英文。Stats 客户端及译文边界保持。
+
 19.4.9 的固定来源为官方提交 `67e3ac158b31c811b126d7e0e201ce62c60001b7`。Settings 有 522 项 UI，新增用量刷新、继续快捷键、外部思考重定位、子代理待处理任务和 Exa 搜索模式，移除官方撤销的 `encourageEdits`，复核两项待办提醒。保留 Exa、Agent、MCP、`fast`、`auto` 等技术名词和实际参数。Commands 按新原文翻译 `/loop` 的一次性引导及替换行为、`/branch` 的原路径分支语义，新增 `/cd` 仅作为官方别名，不翻译名称。Stats 源码和构建无变化，沿用现有译文及数据边界。
 
 19.4.3 的固定来源为官方提交 `95ebe3e61da61c2d6e1bfaee8e95f604db5312f0`。Settings 有 518 项 UI。输入确认捕获当前主题键位，保留 `auto`、`on`、`off`、`@s:`、`before_agent_start` 与 `:speed` 等官方标识。Commands 新增 `/sampling`、`/secrets` 的顶层说明和两种快速服务的实时状态。Stats 构建与上一基线逐字节一致，沿用当前客户端文案和 DOM 范围。

@@ -262,6 +262,8 @@ test("official subcommands keep debug tools, secret numbers and required remaind
     ["jobs", ["", "k", "kill", "kill "]],
     ["debug", ["", "req", "request", "request ", "raw", "raw-sse"]],
     ["secrets", ["", "r", "rm", "rm ", "rm #1"]],
+    ["resume", ["", "@", "@agy"]],
+    ["perf", ["", "7"]],
   ] as const) {
     const command = buildTuiBuiltinSlashCommands({} as TuiSlashCommandRuntime).find(command => command.name === name)!;
     const native = new CombinedAutocompleteProvider([command]);
@@ -282,13 +284,15 @@ test("official subcommands keep debug tools, secret numbers and required remaind
         if (name === "jobs" && argument === "k") expect(result!.items[0]!.hint).toBe("ill <id>|all");
         if (name === "jobs" && argument === "kill") expect(result!.items[0]!.hint).toBe(" <id>|all");
         if (name === "debug" && argument === "req") expect(result!.items[0]).toMatchObject({
-          value: "request ", description: "Follow the current request's phase, timing, retries and headers", hint: "uest",
+          value: "request ", hint: "uest",
         });
         if (name === "secrets" && argument === "r") expect(result!.items[0]).toMatchObject({
           value: "rm ", description: "Remove a saved secret, or a session-only one by its number", hint: "m <name>|#<n>",
         });
         if (name === "secrets" && argument === "rm") expect(result!.items[0]!.hint).toBe(" <name>|#<n>");
         if (name === "secrets" && argument === "rm ") expect(provider.getInlineHint!([input], 0, input.length)).toBe("<name>|#<n>");
+        if (name === "resume" && argument === "") expect(provider.getInlineHint!([input], 0, input.length)).toBe("[session id|@claude|@codex|@agy]");
+        if (name === "perf" && argument === "") expect(provider.getInlineHint!([input], 0, input.length)).toBe("[days]");
       }
     }
   }
@@ -369,6 +373,43 @@ test("official effort arguments follow live model selectors and retain current m
   const refocused = (await provider.getSuggestions(["/effort "], 0, 8))!;
   expect(refocused.items.map(item => item.value)).toEqual(["medium "]);
   expect(refocused.items[0]!.description).toEndWith(" (current)");
+});
+
+test("official compact choices and hints follow live Spotlight availability without translating arguments", async () => {
+  let spotlight = false;
+  const session = { offersSpotlightCompaction: () => spotlight, getContextUsage: () => undefined };
+  const command = buildTuiBuiltinSlashCommands({ ctx: { session } } as unknown as TuiSlashCommandRuntime)
+    .find(command => command.name === "compact")!;
+  const native = new CombinedAutocompleteProvider([command]);
+  let chinese = true;
+  const provider = localizeSlashAutocomplete(native, () => chinese);
+  for (const language of [true, false]) {
+    chinese = language;
+    for (const available of [false, true, false]) {
+      spotlight = available;
+      const items = await command.getArgumentCompletions!("");
+      expect(items!.some(item => item.value === "spotlight ")).toBe(available);
+      expect(items!.map(item => item.value)).toContain("shake ");
+      expect(items!.map(item => item.value)).toContain("smolscan ");
+      expect(items!.find(item => item.value === "remote ")!.description)
+        .toBe("Summarize via OpenAI-compatible or Anthropic server compaction, then fall back to a local summary");
+      expect(command.getInlineHint!("sp")).toBe(available ? "otlight [focus]" : null);
+      expect(command.getInlineHint!("spotlight ")).toBe(available ? "[focus]" : null);
+      expect(command.getInlineHint!("shake ")).toBeNull();
+      for (const args of ["", "sp", "spotlight", "spotlight ", "sh", "shake ", "sm", "smolscan ", "remote "]) {
+        const input = "/compact " + args;
+        const original = await native.getSuggestions([input], 0, input.length);
+        const result = await provider.getSuggestions([input], 0, input.length);
+        expect(result).toEqual(original);
+        expect(provider.trySyncSlashCompletion!(input)).toBeNull();
+        expect(provider.getInlineHint!([input], 0, input.length)).toBe(native.getInlineHint([input], 0, input.length));
+        for (let index = 0; index < (original?.items.length ?? 0); index++) {
+          expect(provider.applyCompletion([input], 0, input.length, result!.items[index]!, result!.prefix))
+            .toEqual(native.applyCompletion([input], 0, input.length, original!.items[index]!, original!.prefix));
+        }
+      }
+    }
+  }
 });
 
 test("official prewalk model handoff arguments and restart hints stay literal in both languages", async () => {

@@ -1,6 +1,6 @@
 /**
- * Display-only copy reviewed against @oh-my-pi/omp-stats 19.4.9.
- * Its client sources and compiled client match the 19.4.3 baseline;
+ * Display-only copy reviewed against @oh-my-pi/omp-stats 19.4.11.
+ * Its client sources and compiled client match the 19.4.9 baseline;
  * unchanged pages retain their existing copy and data boundaries.
  * Apply only to known UI text/attributes, never journal payloads,
  * identifiers, or arbitrary data cells.

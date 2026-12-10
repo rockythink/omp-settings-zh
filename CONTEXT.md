@@ -1,5 +1,22 @@
 # Project Context
 
+## 19.4.11 定向维护（2026-12-10，未发布）
+
+起点本地与远端 `main` 同为 `c7b877f5308bce4b1e7669803b8a07d7ffd8ddbf`，[CI 48333536020](https://github.com/rockythink/omp-settings-zh/actions/runs/48333536020) 的 macOS/Linux 均成功。相对正式 [v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0) 已有 21 个候选提交。Windows [PR #1](https://github.com/rockythink/omp-settings-zh/pull/1) 仍关闭、草稿、未合并；42 项既有未跟踪内容不动、不提交。
+
+本机首次读取为官方 19.4.9，官方自动更新随后升到 19.4.11；显式 `omp update` 前后均为 19.4.11，报告已是最新版。原二进制 SHA-256 `b2cb2aed409ab30401184704272f90d4d924cc0b0f8f51867a182d90df60c5a5` 匹配官方 Release digest 和 SHA256SUMS，登录 zsh 的受管启动器哈希保持。本机插件起点为 GitHub main 来源的 19.4.9，doctor 5/0/0；候选 push 后按原来源升级，不修改其他插件。
+
+coding-agent、utils、Stats 与 TUI 最新稳定版均为 19.4.11，固定官方提交 `466650e50829dfbc461ec28540dc2394d9cabe0f`。Settings 为 696 定义、525 UI、14 说明 getter，增 7、删 4、复核 5，其余 513 项不重译。Commands 为 94 定义、104 标识、10 别名、27 动态回调，新增 `/perf`；`/compact` Spotlight 条件候选、参数与插入保留官方行为。Stats 123 源码仅 4 处服务端或注释变化，97 客户端源码及构建保持；当前二进制 base64 gzip tar 内嵌客户端逐字节匹配。#17754 已关闭，#17758 已合并且为目标标签祖先（behind 0），当前制品首次自然摄取仍待独立验收。
+
+当前 `computer.capabilities()` 为 `screenLocked:true`、`displayAsleep:true`、`displayCount:0`，安全默认开页前提不满足，该阶段不启动。本轮仅必要适配、安装漂移修复及受管定向回归；前提解除后固定最终宿主及提交，完整重验真实三面、Stats 冷摄取及 API/SSE/权限/费用边界、默认 opener、命名 Profile/生命周期和精确 SHA 冷 GitHub 安装，全部通过后才 tag/Release。Tern 可选未验，Windows 草稿及历史 unknown 独立保留。
+
+本轮真实官方绝对路径的定向 compiled smoke 通过：共享 Settings 中文元数据和选项、编译版 94/94 命令及 104 标识静态原文、Stats 单监听器、Bun 1.4.5 合并 `--smol` 与用户 preload、主题属性、积分及同名模型/工具/错误数据、中英文和刷新、原 API/JSON、dry-run 与标准卸载。16 目录 GET、1 Codex 版本 GET、2 身份 GET 和 1 无凭据 HEAD 均在 dispatch 前阻断，推理尝试为 0。隔离本地 link 的 doctor 为 3/1/0（无 package manifest 警告）。测试专用 opener 原样转交 URL，不代证系统默认 opener 或完整三面交互。
+
+run `omp-native-posix-n26TXl` 先实测正常和人为断言失败回收。页面 5 建/5 关，28 个唯一账本 PID 全部 ESRCH，Stats 端口 54093/54102 与转交端口 54073 均无监听，两个私有 preload、浏览器 Profile 和运行树均 ENOENT，cleanupErrors 0。每个 Stats 阶段复用单个主标签，阶段结束即关闭；未操作用户既有页面、服务或历史 unknown。
+
+初轮 `bun run check` 73 通过、1 失败：既有测试固定了上游已改写的 `/debug request` 参数说明。归类测试驱动的旧原文断言，不是插件回归；删除该重复断言，保留整结果与原生 provider 等价检查，不将新参数说明重新固定到译文合同。最终检查结果以本轮执行记录为准。
+
+
 ## 19.4.9 定向维护（2026-12-09，未发布）
 
 起点本地与远端 `main` 同为 `291d6cdad2c353155a5b7a953bd17fad42e48603`，[CI 47364308497](https://github.com/rockythink/omp-settings-zh/actions/runs/47364308497) 的 macOS/Linux 均成功。相对正式 [v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0) 已有 20 个候选提交。Windows [PR #1](https://github.com/rockythink/omp-settings-zh/pull/1) 仍关闭、草稿、未合并；42 项既有未跟踪内容不动、不提交。

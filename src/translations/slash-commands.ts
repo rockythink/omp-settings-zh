@@ -1,4 +1,4 @@
-/* Display-only translations; source-review baseline OMP 19.4.9 (67e3ac158b31c811b126d7e0e201ce62c60001b7). */
+/* Display-only translations; source-review baseline OMP 19.4.11 (466650e50829dfbc461ec28540dc2394d9cabe0f). */
 export const slashCommandTranslations = [
   {
     "name": "security",
@@ -210,6 +210,11 @@ export const slashCommandTranslations = [
     "name": "stats",
     "en": "Launch the local stats dashboard",
     "zh": "启动本地统计面板"
+  },
+  {
+    "name": "perf",
+    "en": "Show the CPU sampling report: top CPU eaters and worst stalls",
+    "zh": "显示 CPU 采样报告：主要 CPU 消耗来源和最严重的卡顿"
   },
   {
     "name": "changelog",

@@ -1,7 +1,7 @@
 # omp-settings-zh 技术设计
 
-- 实现候选为 19.4.9，发布状态以 GitHub tag 和 Release 为准。
-- 目标为官方 OMP 19.4.9，外部 Bun 最低 1.4.4。Tern 可选路径未验证。
+- 实现候选为 19.4.11，发布状态以 GitHub tag 和 Release 为准。
+- 目标为官方 OMP 19.4.11，外部 Bun 最低 1.4.4。Tern 可选路径未验证。
 - 核心约束：不分叉、不重写设置面板、不修改设置语义
 
 ## 1. 运行边界
@@ -102,6 +102,8 @@
 
 19.4.9 为 692 个定义、522 项 UI、13 个动态说明 getter。43 个领域入口的非纯类型相对注册图为 107 文件、175 边；新增 5 项 UI，删除 `encourageEdits`，复核两项待办提醒，其余 515 个保留项不重译。注册表、设置宿主和派生定义入口保持；官方枚举菜单新增按 label/value/detail 模糊筛选、匹配项预览和 Esc 取消，保存仍使用原 value。四个既有平台变体继续隔离。`auth.unpausedProviders` 的选项由官方暂停原因按启动日期生成，未来新增风险选项须重新审查，不预译或豁免哈希。
 
+19.4.11 为 696 个定义、525 项 UI、14 个说明 getter。新增 7 项 UI，删除 `async.enabled`、`bash.autoBackground.enabled`、`eval.autoBackground.enabled`、`bash.reapBackground`；复核压缩顺序及 Shake 说明、空闲压缩、打印模式唤醒、批量任务与空闲 TTL 五项。预测超时 getter 返回固定说明，无键位占位。注册表与派生定义不变，原设置宿主新增 `tokenUsageShown` 条件；面板搜索改用 `Bun.stripANSI`。保存、条件、步骤摘要请求、CPU 采样、压缩与后台任务生命周期均由官方处理。
+
 ## 5. Extension 生命周期与语言命令
 
 `src/index.ts` 在 `session_start` 的主会话中默认应用中文。宿主模块加载错误在动态调用边界内捕获，转换成兼容性提示，不让入口导入错误阻止会话启动。
@@ -156,6 +158,8 @@
 19.4.3 为 93 个定义、102 个标识、9 个别名、27 个动态回调。新增 `/sampling`、`/secrets`，`/switch` 的说明新增 `:speed`。官方新增 `/fast`、`/ultrafast` 开关状态，`/slow` 回到静态说明。`/model`、`/models` 和 `/switch` 的模型参数进入统一提及菜单，`@role` 继续由原生参数补全。参数菜单沿用官方候选顺序、effort 和速度，裸 `/switch` 打开的原生选择器从会话读取有效服务层级。插件透传同步、异步、部分结果及接受操作。`@s:` 的缓存失效由宿主直接调用原 provider，包装器不读取密钥信息。
 
 19.4.9 保持 93 个定义，新增 `/move` 的 `/cd` 别名，共 103 个标识、10 个别名。`/loop` 新增一次性引导和替换提示词说明，`/branch` 改为原路径保留为分支，随原文更新译文。27 个动态回调、注册物化、同步裸 `/`、折叠技能、异步部分结果、取消和统一提及接口保持。官方模型排名改为 frecency，插件继续交给原 provider，不复制排序；debug 工具和 secrets 数字参数提示保留英文。
+
+19.4.11 新增 `/perf`，共 94 个定义、104 个标识、10 个别名，27 个动态回调保持。`/compact` 新增 spotlight/shake/smolscan 参数，其候选与提示按官方 Spotlight 可用性动态变化；`/resume` 新增 `@agy` 提示。同步裸 `/`、折叠技能、异步部分结果、取消及可选提及接口保持，插件不翻译参数或复制筛选。统一提及的跨项目 peer 搜索交回原 provider。
 
 ## Stats Web 显示适配
 
@@ -216,6 +220,8 @@
 
 - 19.4.9 的 123 个 Stats 源文件及客户端构建与 19.4.3 逐字节一致。当前官方 darwin-arm64 二进制内嵌客户端匹配 npm 构建，SHA-256 为 `0c81ef512128665a5aff939e08e791cc0532c560ec040eaad24c260a249e4525`。Stats CLI 和系统打开函数保持，译文、DOM 白名单、数据排除和节点复用逻辑不变。utils 目录缓存改按 XDG 类别分组，`getPluginsNodeModules()` 仍从活动 Profile 的插件 data 目录解析。
 
+- 19.4.11 的 123 个 Stats 源文件有 4 处服务端或注释变化：会话遍历跳过符号链接、`local/` 与 `node_modules`，Gain 使用宽松 JSONL 解析。97 个客户端源文件、4 个客户端构建文件、Stats CLI 和系统 opener 不变。当前官方二进制的 base64 gzip tar 内嵌客户端 `index.js` 仍为 `0c81ef512128665a5aff939e08e791cc0532c560ec040eaad24c260a249e4525`。保留首次摄取结束时追赶 live 版本的修复，实际冷摄取仍须独立验收。
+
 ## 6. 检查与真实验证
 
 - 类型检查：`bun run typecheck`。
@@ -241,7 +247,7 @@
 
 ## 7. 发布边界
 
-当前候选为 19.4.9，开发依赖与目标官方宿主对齐。桌面已解锁，但默认 Chrome 原生窗口查询失败、打开应用返回 `window:null`，Relay 也不可用；默认开页身份与安全回收前提尚未建立，该阶段不启动。真实三面交互、Stats 冷摄取及完整 Web/API/SSE、默认开页、命名 Profile 与生命周期、精确 SHA 冷安装仍须固定最终宿主及提交后验收。正式范围为 macOS/Linux 普通终端及系统浏览器，Tern 可选未验、Windows 草稿及历史 unknown 独立保留。
+当前候选为 19.4.11，开发依赖与目标官方宿主对齐。当前桌面锁定，`screenLocked:true`、`displayCount:0`，默认开页身份和安全回收前提不满足，该阶段不启动。真实三面交互、Stats 冷摄取及完整 Web/API/SSE、默认开页、命名 Profile 与生命周期、精确 SHA 冷安装仍须在前提解除后固定最终宿主及提交验收。正式范围为 macOS/Linux 普通终端及系统浏览器，Tern 可选未验、Windows 草稿及历史 unknown 独立保留。
 
 18.14.0历史轮的具名成功开页后tab.run解析失败但未留target ID，close仅release；后续共享CDP空列表不能补造独立销毁闭环，故与该轮9个已知target建/关分列。18.15.0新轮不能认领或抹除这项历史未知；本轮所有新页先登记实际target及独占Profile，按实际销毁/进程退出证据清理。已验项不能抵消未验项，也不把实现SHA的CI或冷安装代替最终证据文档SHA验收。
 

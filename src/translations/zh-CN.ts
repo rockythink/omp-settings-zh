@@ -2,8 +2,75 @@ import type { LocalePack } from "./types";
 
 export const zhCN = {
   "locale": "zh-CN",
-  "sourceOmpVersion": "19.4.9",
+  "sourceOmpVersion": "19.4.11",
   "settings": {
+    "display.stepSummaries": {
+      "sourceHash": "d2aa9c2183e9b66ca010849f6ceef957b480a4b73a6c27b55e118561247ecbf9",
+      "label": "步骤摘要",
+      "description": "在每个调用工具的步骤用量行上方，用简明英文概括该步骤；折叠进读取组的读取步骤没有独立行，也不生成摘要。每条摘要都会向 tiny 角色的模型发送一次小请求；除非启用 models.offline，否则该模型可能来自其他提供商。请求包含该步骤的文本、工具调用及结果，但不包含你的请求或模型的思考"
+    },
+    "composer.predictionTimeoutMs": {
+      "sourceHash": "b7aea98e22712cef6bff1c32d647e5c370ccb38aec8012d951485851f331b5c4",
+      "label": "预测超时",
+      "description": "等待预测的最长时间；超过时限仍未返回的预测不再显示。若较慢提供商的预测经常超时，可延长此时限",
+      "options": {
+        "5000": { "label": "5 秒" },
+        "15000": { "label": "15 秒" },
+        "30000": { "label": "30 秒" },
+        "60000": { "label": "1 分钟" }
+      }
+    },
+    "compaction.idleMethodOrder": {
+      "sourceHash": "345ef6bd866acb62399bfee6f899a1f362537275c4d074ef1d1fbbb1b4f9a3f2",
+      "label": "空闲压缩方法顺序",
+      "description": "空闲压缩首选的回退顺序；不依赖热前缀的方法（spotlight、shake、smolscan、snapcompact）推迟到冷恢复时执行，依赖热前缀的方法（remote、handoff、soft）按空闲计时器执行",
+      "options": {
+        "remote": { "label": "服务器压缩", "description": "当前路由支持时，使用提供商原生的服务器压缩（OpenAI Responses compact、Anthropic compaction beta，包括 Bedrock 上的支持）" },
+        "snapcompact": { "label": "Snapcompact", "description": "将历史记录存档为高密度位图图像，供当前视觉模型读回；无需 LLM 调用" },
+        "handoff": { "label": "Handoff", "description": "生成 Handoff 文档，并以其作为压缩摘要继续" },
+        "spotlight": { "label": "Spotlight", "description": "用 Spotlight 按后续查询对对话上下文排序，并逐步裁剪至预算范围内" },
+        "shake": { "label": "Shake", "description": "无需 LLM 调用，逐步就地压缩并省略可恢复的大体量内容" },
+        "smolscan": { "label": "Smolscan", "description": "让 @smol 模型扫描轮次索引，原样标记关键轮次，并生成有据可查的摘要" },
+        "soft": { "label": "软压缩", "description": "不使用服务器压缩，通过压缩模型就地生成摘要" }
+      }
+    },
+    "compaction.spotlightTargetTokens": {
+      "sourceHash": "592cd77db5b393647f3984a716ff546e7199fcb484b8966bfb31d4db5175cd1b",
+      "label": "Spotlight 目标 token",
+      "description": "Spotlight 上下文压缩与逐步裁剪的目标 token 预算",
+      "options": {
+        "32000": { "label": "32K token" },
+        "48000": { "label": "48K token" },
+        "64000": { "label": "64K token" },
+        "96000": { "label": "96K token" },
+        "128000": { "label": "128K token" }
+      }
+    },
+    "task.maxIdleAgents": {
+      "sourceHash": "88f1fa4a0291b6e5305c35ca81b5ecd94dde264c6c977c027eaacdff12c45a9d",
+      "label": "最大空闲代理数",
+      "description": "同时保留在内存中的已完成子代理数量。超过此数量时，空闲最久的代理会立即停放到磁盘，即使尚未达到空闲 TTL；收到消息或恢复时会自动唤醒。设为 0 时不限制数量"
+    },
+    "browser.relayBrowser": {
+      "sourceHash": "128bfe553ed3da59945905b681316620257daa953d5a085f3efea213222b875f",
+      "label": "Browser Relay 浏览器",
+      "description": "`omp browser-relay install` 注册扩展及 `omp browser-relay chill` 重启的浏览器。自动模式优先使用已安装的 Google Chrome，否则使用找到的第一个受支持浏览器；指定浏览器未安装时会报告，不会改用其他浏览器",
+      "options": {
+        "auto": { "label": "自动", "description": "优先使用已安装的 Google Chrome，否则使用找到的第一个浏览器" },
+        "chrome": { "label": "Google Chrome" },
+        "chrome-beta": { "label": "Google Chrome Beta" },
+        "chrome-dev": { "label": "Google Chrome Dev" },
+        "chrome-canary": { "label": "Google Chrome Canary" },
+        "chromium": { "label": "Chromium" },
+        "brave": { "label": "Brave" },
+        "helium": { "label": "Helium" }
+      }
+    },
+    "dev.perfSampling": {
+      "sourceHash": "ee00cf2d5f3ef8a6205349218ac2f8e1df3662abd64adaf5677080784ce9dda7",
+      "label": "后台 CPU 采样",
+      "description": "Agent 运行期间，按随机间隔对每个线程进行 5–20 秒的 CPU 性能采样；守护进程将 CPU 热点与事件循环停顿汇总到 Agent 目录下的 perf/perf.db"
+    },
     "usage.refreshInterval": {
       "sourceHash": "012561c0a27d8e35e9a475f5b3f1a8e17c9e4a16feb3181e77163aa9c2460ce6",
       "label": "用量刷新",
@@ -62,11 +129,6 @@ export const zhCN = {
       "sourceHash": "b7936f3c685d56c1cef69de054dd02a4e8f05013bb9e9e09c74aa0bddd9b407a",
       "label": "SSH 连接复用",
       "description": "`ssh://` 读取、写入和探测按主机共用一个 OpenSSH ControlMaster 连接。关闭后不传入 ControlMaster、ControlPath 或 ControlPersist 选项，直接采用 ssh_config 或 SSH 启动脚本的配置，每次调用各自建立连接"
-    },
-    "bash.reapBackground": {
-      "sourceHash": "e03d2dbcfe16a019c67e1ea2ddce52b16b183d7ce54a3371203598fa04defb8b",
-      "label": "回收后台进程",
-      "description": "Agent 停止时提醒其 bash 调用留下的运行中进程（`cmd &`、`nohup`），会话结束时终止未登记为服务的 `&` 后台进程。非交互运行（print、RPC、ACP）时关闭"
     },
     "auth.unpausedProviders": {
       "sourceHash": "d8ad9c9ad9fda9974082b72c098c1c11af756b849f12b6db08f26d0815874605",
@@ -2316,7 +2378,7 @@ export const zhCN = {
       "description": "在轮次中安全的工具循环边界处、发起下一次提供商请求前检查阈值；子代理始终检查，因为其整个任务都在一个轮次内完成"
     },
     "compaction.methodOrder": {
-      "sourceHash": "93e3fe578c8e2f1d440f6bd89c22a6207e568ab02373da20c6be5363f2724e46",
+      "sourceHash": "ac389e8c2f3d75fbbc5271672eac16cde63d7bcffe952a94dd00bb3297a6a58a",
       "label": "压缩方法顺序",
       "description": "自动维护上下文时首选的回退顺序；方法不可用或失败时会转到下一个选项",
       "options": {
@@ -2332,13 +2394,21 @@ export const zhCN = {
           "label": "Handoff",
           "description": "生成 Handoff 文档，并以其作为压缩摘要继续"
         },
+        "spotlight": {
+          "label": "Spotlight",
+          "description": "用 Spotlight 按后续查询对对话上下文排序，并逐步裁剪至预算范围内"
+        },
+        "smolscan": {
+          "label": "Smolscan",
+          "description": "让 @smol 模型扫描轮次索引，原样标记关键轮次，并生成有据可查的摘要"
+        },
         "soft": {
           "label": "软压缩",
           "description": "不使用服务器压缩，通过压缩模型就地生成摘要"
         },
         "shake": {
           "label": "Shake",
-          "description": "无需 LLM 调用，就地丢弃可恢复的大体量内容"
+          "description": "无需 LLM 调用，逐步就地压缩并省略可恢复的大体量内容"
         }
       }
     },
@@ -2467,9 +2537,9 @@ export const zhCN = {
       "description": "当上下文接近压缩阈值时预先在后台生成摘要，并在越过阈值时拼接已就绪的结果"
     },
     "compaction.idleEnabled": {
-      "sourceHash": "250e119153672e022655a698337cce3500cf512da59771623319d4bd51217278",
+      "sourceHash": "8639f670977281dbbf6c46848abf96ab3bf2ea7716a955f075079ad5fb31148b",
       "label": "空闲时压缩",
-      "description": "空闲且 token 数超过阈值时压缩上下文"
+      "description": "空闲超过阈值时压缩上下文（依赖热前缀的方法按空闲计时器执行；不依赖热前缀的方法在冷恢复时执行）"
     },
     "compaction.idleThresholdTokens": {
       "sourceHash": "488090994647fb17425d5c4a14f8dc357d43e422761f75f9b2266fb16ff3c72d",
@@ -3243,11 +3313,6 @@ export const zhCN = {
       "label": "Bash",
       "description": "启用 Bash 工具以执行 Shell 命令"
     },
-    "bash.autoBackground.enabled": {
-      "sourceHash": "c2b67b462c2209f7b053ba2f287aeeebacd8ba9f072ada978b0aee8e3febcb4e",
-      "label": "Bash 自动转入后台",
-      "description": "自动将长时间运行的 Bash 命令转入后台，并在稍后返回结果"
-    },
     "bash.patterns": {
       "sourceHash": "b3c7393b092c5e16454ad55d3bd507a40628576ff4dcaa88ef5e959d0da6ed6b",
       "label": "Bash 审批模式",
@@ -3287,11 +3352,6 @@ export const zhCN = {
       "sourceHash": "a17fdd6073eae8d7798a4bb1acae60498fc8ceba1cc2f6ca72696c9c5973b060",
       "label": "JavaScript Eval 后端",
       "description": "允许 Eval 工具将 JavaScript 单元发送到进程内运行时"
-    },
-    "eval.autoBackground.enabled": {
-      "sourceHash": "d0713760429801c3e288d9352e75b925d8d1242388ca38c19a6670d00f3dc032",
-      "label": "Eval 自动转入后台",
-      "description": "自动将长时间运行的 Eval 单元转入后台，并在稍后返回结果"
     },
     "python.kernelMode": {
       "sourceHash": "69392022c21bd03be4e91ab9e57071b19d0406a0a44e0f7087a1d984f722270b",
@@ -3674,15 +3734,10 @@ export const zhCN = {
         }
       }
     },
-    "async.enabled": {
-      "sourceHash": "0e13bc50485d1cd091849fbf92c0693937819ac5de4217dd8b87174a0d27debe",
-      "label": "异步执行",
-      "description": "启用异步 Bash 命令和后台任务执行"
-    },
     "async.printWake": {
-      "sourceHash": "037ae6d818fd753565da67161557ff02b39d86a62bd90425291a05a0ae4eded6",
+      "sourceHash": "05a2e7484159165c608f8da93e12788b222452346c9b22be66536a513a82f15f",
       "label": "任务结果唤醒打印模式",
-      "description": "在打印模式（`-p`、`--mode json`）下，处理完最后一条提示词后继续等待本次运行的后台任务，在同一会话中为每个任务结果启动新轮次，直至没有待处理的任务或结果。关闭时，处理完提示词即退出并取消运行中的任务，耗时的 bash/eval 调用也不会自动转到后台"
+      "description": "在打印模式（`-p`、`--mode json`）下，处理完最后一条提示词后继续等待受管任务结果，并唤醒会话处理结果。通过 & 留在后台运行的 Shell 子进程不会阻止最终回答。关闭时，处理完提示词即退出，耗时的 bash/eval 调用保持在前台"
     },
     "wait.idleTimeout": {
       "sourceHash": "11ff18e68918be6b3e31db4609af1d3eb7ebaa703eab0b0c0448cea0694452f7",
@@ -3886,9 +3941,9 @@ export const zhCN = {
       }
     },
     "task.batch": {
-      "sourceHash": "17bcb5f41d9b1a207ef70fb90e66837f42e4d09f881b8b4aaec9d1fc9a82c791",
+      "sourceHash": "693443730497c7da73ae55b0397dd3e4cf4533aefa6dd0c1c324da28b2e90564",
       "label": "批量任务调用",
-      "description": "将 task 工具切换为批处理结构：一次调用携带 { context, tasks[] }——每个条目对应一个子代理，可为每个条目指定可选的 agent（默认为会话的 spawn-policy agent）和隔离设置，并且必须提供共享上下文以添加到每项任务之前。启用 async.enabled=true 时，每次 spawn 都会作为独立的后台代理运行，并采用正常的空闲/停放生命周期；否则调用会阻塞，直至获得合并结果。禁用后恢复扁平的单次 spawn schema"
+      "description": "将 task 工具切换为批处理结构：一次调用携带 { context, tasks[] }——每个条目对应一个子代理，可为每个条目指定可选的 agent（默认为会话的 spawn-policy agent）和隔离设置，并且必须提供共享上下文以添加到每项任务之前。非阻塞代理返回任务 ID，阻塞代理直接返回结果。禁用后恢复扁平的单次 spawn schema"
     },
     "task.steps": {
       "sourceHash": "891403c96af8b009531bdbfbf41a00d815fd8502ce69cecce17f28251a6511d4",
@@ -4021,9 +4076,9 @@ export const zhCN = {
       }
     },
     "task.agentIdleTtlMs": {
-      "sourceHash": "7efe60eca2665ba425a6142bd1e079e58bc8ec54a757aef5fd375820de5adae5",
+      "sourceHash": "6690050cd035cf538ea9a847e7fb670ed81061bd5c93c2429c35558249a30ac4",
       "label": "代理空闲 TTL",
-      "description": "空闲子代理在停放到磁盘前保持驻留内存的时长（ms）。向已停放的代理发送消息或恢复代理时，会自动唤醒代理。设为 0 时，空闲代理会保持驻留内存直至退出"
+      "description": "空闲子代理在停放到磁盘前保持驻留内存的时长（ms）。向已停放的代理发送消息或恢复代理时，会自动唤醒代理。设为 0 时关闭计时器，但最大空闲代理数仍然生效"
     },
     "task.softRequestBudget": {
       "sourceHash": "d3a5073c64d2c3f0b0c1ae7eb20eaf88f7d0d63cedd0e06b75b4cb17a3d9dbdd",
