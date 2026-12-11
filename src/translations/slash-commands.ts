@@ -1,4 +1,4 @@
-/* Display-only translations; source-review baseline OMP 19.4.11 (466650e50829dfbc461ec28540dc2394d9cabe0f). */
+/* Display-only translations; source-review baseline OMP 19.5.0 (a5f826f1852f60006122faf97da8a784dee50396). */
 export const slashCommandTranslations = [
   {
     "name": "security",
@@ -342,8 +342,8 @@ export const slashCommandTranslations = [
   },
   {
     "name": "handoff",
-    "en": "Compact in the background with a handoff summary (alias for /compact handoff)",
-    "zh": "在后台以交接摘要压缩上下文（等同于 /compact handoff）"
+    "en": "Compact with a handoff summary, or export a model-free continuation brief with --local",
+    "zh": "以交接摘要压缩上下文，或用 --local 导出无需模型的续接简报"
   },
   {
     "name": "resume",

@@ -1,5 +1,16 @@
 # Project Context
 
+## 19.5.0 定向维护（2026-12-11，未发布）
+
+起点本地与远端 `main` 同为 `a1e72759e1a78331885159beef4e525f4458cd27`，相对正式 [v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0) 已有 22 个候选提交。[CI 48577574297](https://github.com/rockythink/omp-settings-zh/actions/runs/48577574297) 的 Linux 成功，macOS 没有取得 hosted runner、无执行步骤而取消；这是 CI 环境失败，不是插件回归。Windows [PR #1](https://github.com/rockythink/omp-settings-zh/pull/1) 仍关闭、草稿、未合并，42 项既有未跟踪内容不动、不提交。
+
+本机首次读取为官方 19.4.11，显式 `omp update` 前已为 19.5.0，命令报告已是最新版，前后均 19.5.0。官方 Mach-O SHA-256 `e2db3221f66bdd5651dde165d12a9a3d966e20bf90e3dd090ed66c1ae4684023` 匹配 Release digest 和 SHA256SUMS，受管启动器哈希保持。插件起点为 `github:rockythink/omp-settings-zh` 的 19.4.11（`a1e7275`），doctor 5/0/0；候选 push 后按原来源升级，不修改其他插件。
+
+coding-agent、utils、Stats 与 TUI 最新稳定版均为 19.5.0，固定官方提交 `a5f826f1852f60006122faf97da8a784dee50396`。Settings 为 697 定义、526 UI、14 说明 getter，增 2、删 1、复核 1，其余 523 项不重译；原生设置窗口及共享 UI 合同保持。Commands 为 94 定义、104 标识、10 别名、27 动态回调；复核 `/handoff --local`，透传新增 `trySyncMidPromptSlashCompletion` 和 23 个官方行内动作，保留原条目、回调、参数与周围草稿。Stats 为 124 份源码，新增编辑历史解析并更新 Spotlight 归因；97 份客户端及 4 个构建文件保持，当前官方二进制内嵌客户端逐字节匹配。#17754 已关闭，#17758 已合并且为目标标签祖先（behind 0），当前制品首次自然摄取仍待独立验收。
+
+本轮 `computer.capabilities()` 为 `screenLocked:true`、`displayAsleep:true`、`displayCount:0`，默认开页身份与安全回收前提不满足，该阶段不启动。仅必要适配、安装漂移修复及受管定向回归；前提解除后固定最终宿主及提交，完整重验真实三面（含草稿内 Enter/Tab 接受及执行）、Stats 冷摄取及 API/SSE/权限/费用边界、默认 opener、命名 Profile/生命周期和精确 SHA 冷 GitHub 安装，全部通过后才 tag/Release。Tern 可选未验，Windows 草稿与历史 unknown 独立保留。最终检查、资源闭环与精确提交 CI 以本轮执行结果为准，不由此段预先认定通过。
+
+
 ## 19.4.11 定向维护（2026-12-10，未发布）
 
 起点本地与远端 `main` 同为 `c7b877f5308bce4b1e7669803b8a07d7ffd8ddbf`，[CI 48333536020](https://github.com/rockythink/omp-settings-zh/actions/runs/48333536020) 的 macOS/Linux 均成功。相对正式 [v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0) 已有 21 个候选提交。Windows [PR #1](https://github.com/rockythink/omp-settings-zh/pull/1) 仍关闭、草稿、未合并；42 项既有未跟踪内容不动、不提交。
@@ -782,8 +793,8 @@ Stats真实11个可见路由中英各验，32请求/双项目4会话的原/包�
 ## 已确认的产品边界
 
 - 使用官方二进制与原生 `/settings`，不复制设置面板。
-- 当前 Settings 为 522 项 UI 元数据、692 定义、13 动态 getter；新增项只译显示，其余不重译。保留设置路径、类型、默认值、选项 value、group、条件、凭据、getter、保存与恢复。
-- 当前 Commands 为 93 定义、103 名称/别名的顶层说明、实时状态与技能数量；10 别名、27 动态回调。显示层保持 viewSession、有效服务层级及 descriptionMatch，不改命令、参数、排序、插入、执行；第三方/未知/路径/模型 ID 保留原文。
+- 当前 Settings 为 526 项 UI 元数据、697 定义、14 动态 getter；新增项只译显示，其余不重译。保留设置路径、类型、默认值、选项 value、group、条件、凭据、getter、保存与恢复。
+- 当前 Commands 为 94 定义、104 名称/别名的顶层说明、实时状态与技能数量；10 别名、27 动态回调。显示层保持 viewSession、有效服务层级及 descriptionMatch，透传草稿内同步动作；不改命令、参数、排序、插入、执行，第三方/未知/路径/模型 ID 保留原文。
 - 页签、分组标题与硬编码操作提示保留官方原文。这是本轮适配明确确认的范围，不宣称完整 TUI 汉化。
 - `/settings-language` 提供语言选择器；`zh` 挂载中文，`en` 恢复原文，无需重启，只需重新打开设置面板或命令补全列表。
 - 设置语言只保留在当前进程，下次启动默认中文；设置汉化不写配置、不读当前设置值或凭据、不联网。

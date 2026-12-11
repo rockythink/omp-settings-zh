@@ -1,8 +1,8 @@
 # omp-settings-zh 产品需求文档
 
-- 状态为 19.4.11 未发布候选。完整验收待完成，Tern 可选路径未验证。
-- 基线为官方 OMP 19.4.11，兼容预检接受 19.x，外部 Bun 最低 1.4.4。
-- 更新于 2026-12-10。
+- 状态为 19.5.0 未发布候选。完整验收待完成，Tern 可选路径未验证。
+- 基线为官方 OMP 19.5.0，兼容预检接受 19.x，外部 Bun 最低 1.4.4。
+- 更新于 2026-12-11。
 
 相对18.19.0：Settings456→471UI，18.20.0新增`encourageEdits`、`find.verifyModel`，18.20.2新增`auth.unpausedProviders`、`todo.midRunNudges`、`commit.enabled`、`bash.allowedEnvVars`，18.20.3新增`mnemopi.recallRelevance`、`mnemopi.embeddingQueryPrefix`、`mnemopi.embeddingInputType`，18.22.0新增`tui.renderEmbeds`、`disassembler.backend`/`maxOpen`/`idleCloseSec`、`ghidra.installDir`/`python`并随官方删除`ida.enabled`/`maxOpen`/`idleCloseSec`，TTS/语音五项改为Phonon音色与0.8–1.3语速、`worktree.onExit`新增`force`，18.22.2新增`providers.webKeyless`、`live.endpoint`、`live.apiKey`并改译`live.voice`、`task.structured`、`browser.relay`/`cmux`/`tern`，其余不重译。Commands89定义/98标识：18.20.2新增`/commit`说明译文，18.20.3官方删除`/seance`并移除译文，18.22.0与18.22.2不变；动态回调不变。Stats客户端Costs/Gain改按本地日历日，3条“Per UTC day”说明随之更新；Spotlight构建改由官方worker执行；18.22.2 Gain页新增Snapcompact压缩来源，说明/空态改译并为来源列两个固定标签加列限定映射。18.20.0、18.20.2、18.20.3、18.22.0候选未发布；本轮仍锁屏，仅源码合同与compiled smoke，不把历史完整验收继承为18.22.2通过。
 
@@ -29,6 +29,8 @@
 19.4.9 将 Settings 更新到 522 项 UI，新增 5 项、删除 1 项、复核 2 项待办提醒。官方枚举菜单新增模糊筛选，插件只提供显示元数据，不复制筛选、预览或保存。Commands 新增 `/cd` 别名，更新 `/loop`、`/branch` 说明，93 个定义、103 个标识、10 个别名和 27 个动态回调。Stats 源码及客户端构建不变。
 
 19.4.11 将 Settings 更新到 525 项 UI，新增 7 项、删除 4 项、复核 5 项原文或选项。新增步骤摘要、预测超时、空闲压缩方法、Spotlight 预算、最大空闲代理数、Relay 浏览器和后台 CPU 采样；不启用这些功能。Commands 新增 `/perf`，共 94 个定义、104 个标识和 10 个别名，27 个动态回调保持。Stats 客户端无变化，官方服务端调整会话遍历与 JSONL 解析；完整三面、当前制品首次自然摄取及默认系统开页仍待验。
+
+19.5.0 将 Settings 更新到 526 项 UI，新增保存拒绝请求、搜索提供商选择，删除外部思考重定位，复核 sloppy 编辑说明，其余 523 项保留 UI 不重译。Commands 保持 94 个定义、104 个标识、10 个别名和 27 个动态回调，复核 `/handoff --local`，透传官方草稿内同步补全及动作；周围草稿、参数、原插入及执行保持。Stats 客户端不变，服务端新增编辑历史解析并更新 Spotlight 归因。完整三面、当前制品首次自然摄取及默认系统开页仍待验。
 
 本轮资源门禁：任何可能自动开页的命令之前登记独立 run、页面身份基线、专属浏览器与服务/临时路径；正常与断言失败回收先实测。逐阶段先关闭确有归属的页面，再停止服务并确认端口关闭，最后回收临时目录；身份不明或任何残留均阻止发布。
 

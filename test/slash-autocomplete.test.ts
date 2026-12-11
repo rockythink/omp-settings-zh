@@ -177,6 +177,67 @@ test("official synchronous bare-slash and collapsed skill namespace match async 
   }
 });
 
+test("official mid-draft slash actions preserve draft text, literal choices and explicit execution in both languages", async () => {
+  const calls: [string, string | undefined][] = [];
+  const viewSession = {
+    model: { provider: "literal-provider", id: "literal-id" },
+    configuredThinkingLevel: () => "high",
+    getAvailableEffortSelectors: () => ["off", "high"],
+  };
+  const commands = buildTuiBuiltinSlashCommands(
+    { ctx: { viewSession } } as unknown as TuiSlashCommandRuntime,
+    (name, argument) => { calls.push([name, argument]); },
+  ).filter(command => ["settings", "model", "effort"].includes(command.name));
+  const native = new CombinedAutocompleteProvider([
+    ...commands,
+    { name: "skill:literal", description: "Open settings menu" },
+  ]);
+  let chinese = true;
+  const provider = localizeSlashAutocomplete(native, () => chinese);
+  for (const language of [true, false]) {
+    chinese = language;
+    for (const [token, name] of [["sett", "settings"], ["models", "model"]] as const) {
+      const before = "Keep /" + token;
+      const lines = ["Literal first line", before + " literal suffix"];
+      const original = native.trySyncMidPromptSlashCompletion(lines, 1, before.length)!;
+      const result = provider.trySyncMidPromptSlashCompletion!(lines, 1, before.length)!;
+      const item = result.items.find(item => item.value === name)!;
+      const originalItem = original.items.find(item => item.value === name)!;
+      expect(result.items.map(item => item.value)).toEqual(original.items.map(item => item.value));
+      expect(item.inlineAction?.accept).toBe("enter");
+      expect(item.inlineAction?.run).toBe(originalItem.inlineAction?.run);
+      expect(item.description === originalItem.description).toBe(!language);
+      expect(await provider.getSuggestions(lines, 1, before.length)).toEqual(result);
+      expect(provider.applyCompletion(lines, 1, before.length, item, result.prefix))
+        .toEqual({ lines: ["Literal first line", `Keep /${name} literal suffix`], cursorLine: 1, cursorCol: 6 + name.length });
+      expect(calls).toEqual([]);
+    }
+    const input = "Keep /effort h";
+    const result = provider.trySyncMidPromptSlashCompletion!([input], 0, input.length)!;
+    expect(result.prefix).toBe("/effort h");
+    expect(result.items.map(item => ({ value: item.value, description: item.description, accept: item.inlineAction?.accept })))
+      .toEqual(native.trySyncMidPromptSlashCompletion([input], 0, input.length)!.items
+        .map(item => ({ value: item.value, description: item.description, accept: item.inlineAction?.accept })));
+    expect(result.items.map(item => item.value)).toEqual(["high"]);
+    expect(result.items[0]!.description).toEndWith(" (current)");
+    expect(result.items[0]!.inlineAction?.accept).toBe("pick");
+    const asyncResult = (await provider.getSuggestions([input], 0, input.length))!;
+    expect(asyncResult.items.map(item => item.value)).toEqual(["high"]);
+    expect(calls).toEqual([]);
+    result.items[0]!.inlineAction!.run();
+    expect(calls.splice(0)).toEqual([["effort", "high"]]);
+    for (const text of ["Keep /effort max", "Keep /effort high extra", "/model provider/id /sett"]) {
+      expect(provider.trySyncMidPromptSlashCompletion!([text], 0, text.length)).toBeNull();
+    }
+    const skill = "Keep /skill:literal";
+    const skillResult = provider.trySyncMidPromptSlashCompletion!([skill], 0, skill.length)!;
+    expect(skillResult.items[0]!.description).toBe("Open settings menu");
+    expect(skillResult.items[0]!.inlineAction).toBeUndefined();
+    expect(provider.applyCompletion([skill], 0, skill.length, skillResult.items[0]!, skillResult.prefix).lines)
+      .toEqual(["Keep /skill:literal "]);
+  }
+});
+
 test("official fork optional subcommands keep bare submission, English hints and insertion unchanged", async () => {
   const command = buildTuiBuiltinSlashCommands({} as TuiSlashCommandRuntime).find(command => command.name === "fork")!;
 
@@ -668,6 +729,7 @@ test("partial results, cancellation, original item identity and optional provide
       return applied;
     },
     trySyncSlashCompletion(text) { expect(this).toBe(current); expect(text).toBe("/plan"); return result; },
+    trySyncMidPromptSlashCompletion(receivedLines, row, col) { expect(this).toBe(current); expect(receivedLines).toBe(lines); expect([row, col]).toEqual([0, 5]); return result; },
     getInlineHint(receivedLines, row, col) { expect(this).toBe(current); expect(receivedLines).toBe(lines); expect([row, col]).toEqual([0, 5]); return "literal hint"; },
     trySyncInlineReplace(text) { expect(this).toBe(current); expect(text).toBe("literal"); return { replaceLen: 7, insert: "replacement" }; },
     async getForceFileSuggestions(receivedLines, row, col, signal) { expect(this).toBe(current); expect(receivedLines).toBe(lines); expect([row, col]).toEqual([0, 5]); expect(signal).toBe(controller.signal); return fileResult; },
@@ -677,6 +739,9 @@ test("partial results, cancellation, original item identity and optional provide
   const pending = provider.getSuggestions(lines, 0, 5, controller.signal, partial => { receivedPartial = partial; });
   expect(receivedPartial!.items[0]!.state).toBe("关闭");
   expect(provider.applyCompletion(lines, 0, 5, receivedPartial!.items[0]!, "/plan")).toBe(applied);
+  const midPrompt = provider.trySyncMidPromptSlashCompletion!(lines, 0, 5)!;
+  expect(midPrompt.items[0]!.state).toBe("关闭");
+  expect(provider.applyCompletion(lines, 0, 5, midPrompt.items[0]!, "/plan")).toBe(applied);
   chinese = false;
   expect(provider.trySyncSlashCompletion!("/plan")).toBe(result);
   expect(provider.applyCompletion(lines, 0, 5, receivedPartial!.items[0]!, "/plan")).toBe(applied);
@@ -687,7 +752,7 @@ test("partial results, cancellation, original item identity and optional provide
   controller.abort(); expect(await pending).toBeNull();
   expect(await provider.getSuggestions(lines, 0, 5, controller.signal)).toBeNull();
   const bare = localizeSlashAutocomplete({ getSuggestions: current.getSuggestions, applyCompletion: current.applyCompletion }, () => true);
-  for (const capability of ["trySyncSlashCompletion", "getInlineHint", "trySyncInlineReplace", "getForceFileSuggestions", "shouldTriggerFileCompletion"] as const) expect(capability in bare).toBe(false);
+  for (const capability of ["trySyncSlashCompletion", "trySyncMidPromptSlashCompletion", "getInlineHint", "trySyncInlineReplace", "getForceFileSuggestions", "shouldTriggerFileCompletion"] as const) expect(capability in bare).toBe(false);
 });
 
 test("official unified model mentions keep their palette, streamed candidates and selected effort in both languages", async () => {

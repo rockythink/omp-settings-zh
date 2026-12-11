@@ -146,6 +146,7 @@ export function localizeSlashAutocomplete(current: Provider, isChinese: () => bo
     )),
     applyCompletion: (lines, row, col, item, prefix) => current.applyCompletion(lines, row, col, originals.get(item) ?? item, prefix),
     ...(current.trySyncSlashCompletion && { trySyncSlashCompletion: text => localize(current.trySyncSlashCompletion!(text)) }),
+    ...(current.trySyncMidPromptSlashCompletion && { trySyncMidPromptSlashCompletion: (lines, row, col) => localize(current.trySyncMidPromptSlashCompletion!(lines, row, col)) }),
     ...(current.trySyncModelMentionCompletion && { trySyncModelMentionCompletion: current.trySyncModelMentionCompletion.bind(current) }),
     ...(current.warmMentions && { warmMentions: current.warmMentions.bind(current) }),
     ...(current.trySyncMentionCompletion && { trySyncMentionCompletion: current.trySyncMentionCompletion.bind(current) }),

@@ -2,8 +2,18 @@ import type { LocalePack } from "./types";
 
 export const zhCN = {
   "locale": "zh-CN",
-  "sourceOmpVersion": "19.4.11",
+  "sourceOmpVersion": "19.5.0",
   "settings": {
+    "providers.anthropic.dumpRefusals": {
+      "sourceHash": "9e0810db6a6027a7ef91e52bb859357a4482f0a4ea4ccc587c399674c04bad82",
+      "label": "保存被拒绝的请求",
+      "description": "当 Claude 拒绝请求时，将该请求及拒绝前已流式返回的回复保存到 ~/.omp/logs/http-400-requests/（保留 7 天，总计不超过 64 MB）；错误信息会指明文件"
+    },
+    "providers.webSearchProviderChoice": {
+      "sourceHash": "11113542acf3601e5f1dba171e4e98b6d522fa221b55935aec6cc01cd0b6d4ab",
+      "label": "由模型选择搜索引擎",
+      "description": "允许模型为每次请求从你的网页搜索链中选择一个引擎。选定的引擎不会回退到链中的其他引擎。"
+    },
     "display.stepSummaries": {
       "sourceHash": "d2aa9c2183e9b66ca010849f6ceef957b480a4b73a6c27b55e118561247ecbf9",
       "label": "步骤摘要",
@@ -90,11 +100,6 @@ export const zhCN = {
         ".": { "label": "." },
         "c": { "label": "c", "description": "/guided-goal 访谈提问期间，作为普通回复发送" }
       }
-    },
-    "relocateForeignReasoning": {
-      "sourceHash": "16ae154bc5ee4c6579353536d719a6a45e831c7a47fbfd1c92e89505346c81d9",
-      "label": "向 Claude 保留其他模型的推理",
-      "description": "切换到 Claude 后，将其他模型推理中的代码块和技术笔记保留在相应工具结果中，而不是丢弃这些推理内容"
     },
     "task.pendingJobs": {
       "sourceHash": "3eaf4378eab2069059e3cb04a1b098530e6a9e74214ec00d6a0fac9b3240dd4c",
@@ -3111,9 +3116,9 @@ export const zhCN = {
       "description": "要完全忽略的规则名称（适用于随附的默认规则和你自己的规则）"
     },
     "edit.mode": {
-      "sourceHash": "7866393741b2bdf8f8684d7b669e6f0092c3d21317286a8e15af2cbb26104579",
+      "sourceHash": "b6c4dc9482ed46a83ec53d5862cf5acc6bab82dbabcbe49b050de50d7a913374",
       "label": "编辑模式",
-      "description": "选择编辑工具变体（replace、patch、hashline 或 apply_patch）；magic 接收对修改的描述，再由快速模型写出实际改动；none 移除编辑工具，但保持 bash 启用"
+      "description": "选择编辑工具变体（sloppy、replace、patch、hashline 或 apply_patch）；magic 接收对修改的描述，再由快速模型写出实际改动；none 移除编辑工具，但保持 bash 启用"
     },
     "edit.magic.model": {
       "sourceHash": "6de8b927a695bd640de4b78031e5c452f501ac923daba6b438c2b6e4e8a357be",
