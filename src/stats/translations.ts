@@ -1,7 +1,7 @@
 /**
- * Display-only copy reviewed against @oh-my-pi/omp-stats 19.5.0.
- * Its client sources and compiled client match the 19.4.11 baseline;
- * unchanged pages retain their existing copy and data boundaries.
+ * Display-only copy reviewed against @oh-my-pi/omp-stats 19.5.1.
+ * Only stat-spark layout CSS changed from 19.5.0; client JS and copy match.
+ * Unchanged pages retain their existing copy and data boundaries.
  * Apply only to known UI text/attributes, never journal payloads,
  * identifiers, or arbitrary data cells.
  * Protocol names, command names, currencies, and brands remain unchanged.

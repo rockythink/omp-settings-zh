@@ -1,5 +1,19 @@
 # Project Context
 
+## 19.5.1 定向维护（2026-12-12，未发布）
+
+起点本地与远端 `main` 同为 `e6cb16833c6a168bb7f5000a1fec5ca93e85a66d`，相对正式 [v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0) 已有 23 个候选提交。[CI 48811311998](https://github.com/rockythink/omp-settings-zh/actions/runs/48811311998) 的 macOS/Linux 均成功。Windows [PR #1](https://github.com/rockythink/omp-settings-zh/pull/1) 仍关闭、草稿、未合并；42 项既有未跟踪内容不动、不提交。
+
+本机首次读取为官方 19.5.0，显式 `omp update` 前已自动升为 19.5.1，更新命令前后均为 19.5.1 并报告已是最新版。官方 Mach-O SHA-256 `1aed978fbff8fe8e735f0be59574be14ed9731037dfce09c16c9470ca974401f` 匹配 Release digest 和 SHA256SUMS，登录 zsh 的受管启动器哈希保持。插件起点为 `github:rockythink/omp-settings-zh` 的 19.5.0，doctor 5/0/0；候选 push 后按原来源升级，不修改其他插件。
+
+coding-agent、utils、Stats 与 TUI 最新稳定版均为 19.5.1，固定官方提交 `1260b67459232c47a4bfacc979d95c929f6e3525`。Settings 为 698 定义、526 UI、14 个说明 getter；无 UI 新增或删除，仅复核并发上限与浏览器两项说明，其余 524 项不重译。认证规则的并发上限只能降低不能提高；原编辑器的硬编码提示和验证由官方处理。新增无 UI 的 Mnemopi 余弦阈值不补造面板，四个平台变体及共享选项隔离保持。
+
+Commands 为 94 定义、104 标识、10 别名、27 动态回调；100 份相关源码、15 份主题文件和 8 个服务层级函数逐字节保持。静态原文和同步/异步、partial、取消、11 项可选能力及草稿内接受路径不变。Stats 的 124 份源码仅微图 CSS 变化；97 份客户端源码中其余 96 份及客户端 JS 保持，官方二进制内嵌 4 个客户端文件与对应 npm 制品逐字节匹配。文案、DOM、服务端和打开策略不变。#17754 已关闭，#17758 已合并且为目标标签祖先（behind 0），当前制品首次自然摄取仍待独立验收。
+
+本轮 `computer.capabilities()` 为 `screenLocked:true`、`displayAsleep:true`、`displayCount:0`，默认开页身份与安全回收前提仍不满足，该阶段不启动。仅必要适配、安装漂移修复及受管定向回归；前提解除后固定最终宿主和提交，完整重验真实三面、Stats 冷摄取及 API/SSE/权限/费用边界、默认 opener、命名 Profile/生命周期、最终 CI 和精确 SHA 冷 GitHub 安装，通过后才 tag/Release。Tern 可选未验，Windows 草稿及历史 unknown 独立保留。最终检查、资源闭环与精确提交 CI 以本轮执行结果为准，不由此段预先认定通过。
+
+首次 `bun install` 在解析阶段超过驱动 120 秒时限，显式 npm registry 与缓存优先重试成功；冻结安装无变化。首次 `bun run check` 被驱动 60 秒时限终止，使用充足时限原样运行后 75 项通过、3493 断言、Settings 526/526、Schema 0、Commands 94/94/104 标识及漂移 0；源码冒烟 2293 项显示变更、3 次切换恢复、网络 0。首次 compiled smoke 的正常/人为失败回收通过，5 页建/关、28 个唯一 PID 均 ESRCH、两个 Stats 端口和转交端口无监听、私有 preload/Profile/run 树 ENOENT。截图审查发现英文窄屏抓到官方侧栏 CSS 过渡中间帧，归类驱动取证问题；改为等待侧栏移出视口后截图，不修改产品 CSS 或伪造 DOM。最终复验结果以修正后执行证据为准。
+
 ## 19.5.0 定向维护（2026-12-11，未发布）
 
 起点本地与远端 `main` 同为 `a1e72759e1a78331885159beef4e525f4458cd27`，相对正式 [v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0) 已有 22 个候选提交。[CI 48577574297](https://github.com/rockythink/omp-settings-zh/actions/runs/48577574297) 的 Linux 成功，macOS 没有取得 hosted runner、无执行步骤而取消；这是 CI 环境失败，不是插件回归。Windows [PR #1](https://github.com/rockythink/omp-settings-zh/pull/1) 仍关闭、草稿、未合并，42 项既有未跟踪内容不动、不提交。

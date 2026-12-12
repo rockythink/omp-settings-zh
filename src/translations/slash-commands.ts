@@ -1,4 +1,4 @@
-/* Display-only translations; source-review baseline OMP 19.5.0 (a5f826f1852f60006122faf97da8a784dee50396). */
+/* Display-only translations; source-review baseline OMP 19.5.1 (1260b67459232c47a4bfacc979d95c929f6e3525). */
 export const slashCommandTranslations = [
   {
     "name": "security",

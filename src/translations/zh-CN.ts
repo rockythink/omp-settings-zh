@@ -2,7 +2,7 @@ import type { LocalePack } from "./types";
 
 export const zhCN = {
   "locale": "zh-CN",
-  "sourceOmpVersion": "19.5.0",
+  "sourceOmpVersion": "19.5.1",
   "settings": {
     "providers.anthropic.dumpRefusals": {
       "sourceHash": "9e0810db6a6027a7ef91e52bb859357a4482f0a4ea4ccc587c399674c04bad82",
@@ -537,9 +537,9 @@ export const zhCN = {
       "description": "在仓库之外运行时扫描直接子目录。若只发现一个检出目录，将其用于状态栏、Git/PR 查询及提示词上下文"
     },
     "providers.maxInFlightRequests": {
-      "sourceHash": "47cc3667d60052e8a40bef6747773c42dda7a1a855279b31cc8c96800e16b6f2",
+      "sourceHash": "780467c62bf674508a0cdf364c9f7442ec3be99ae2cd92408b56be8c2dd57490",
       "label": "最大并发请求数",
-      "description": "每个提供商 ID（例如 \"openai\" 或 \"anthropic\"）允许的最大并发 LLM 请求数，由使用此配置根目录的本地 OMP 进程共享；未列出的提供商不受限制"
+      "description": "每个提供商 ID（例如 \"openai\" 或 \"anthropic\"）允许的最大并发 LLM 请求数，由使用此配置根目录的本地 OMP 进程共享；未列出的提供商遵循其认证规则中的上限（若有），否则不受限制；此处配置只能降低该上限，不能提高"
     },
     "modelRoleStorage": {
       "sourceHash": "559e85e5e98b03b3e4cea23294f68541afc94696dc64bf6325e9eed7b147b38b",
@@ -3670,9 +3670,9 @@ export const zhCN = {
       "description": "允许 Agent 在任务进行中通过写入 out:// 回复，像响应一样显示，但不结束其轮次。未设置时：交互式 TUI 中开启，print、RPC 和 ACP 中关闭"
     },
     "browser.enabled": {
-      "sourceHash": "42099c4cdbb16d6dd7829cd4d1293a255681c7e9f13c2463f9e9ddc3f24ba53e",
+      "sourceHash": "abb7957f8737c8f2010d4b7bae6937585bffaa579a14a9e2acff6dfde50ef46e",
       "label": "浏览器",
-      "description": "启用浏览器 `eval` 预置接口，以脚本方式进行浏览器自动化"
+      "description": "启用浏览器 `eval` 预置接口及 URL 读取的无头浏览器回退"
     },
     "browser.cdpUrl": {
       "sourceHash": "75cf424c4f0f7abc69f4be83bbdff334e239eb51f608c441f69d65a10ef8b597",
