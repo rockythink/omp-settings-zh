@@ -14,6 +14,10 @@ Commands 为 94 定义、104 标识、10 别名、27 动态回调；100 份相�
 
 首次 `bun install` 在解析阶段超过驱动 120 秒时限，显式 npm registry 与缓存优先重试成功；冻结安装无变化。首次 `bun run check` 被驱动 60 秒时限终止，使用充足时限原样运行后 75 项通过、3493 断言、Settings 526/526、Schema 0、Commands 94/94/104 标识及漂移 0；源码冒烟 2293 项显示变更、3 次切换恢复、网络 0。首次 compiled smoke 的正常/人为失败回收通过，5 页建/关、28 个唯一 PID 均 ESRCH、两个 Stats 端口和转交端口无监听、私有 preload/Profile/run 树 ENOENT。截图审查发现英文窄屏抓到官方侧栏 CSS 过渡中间帧，归类驱动取证问题；改为等待侧栏移出视口后截图，不修改产品 CSS 或伪造 DOM。最终复验结果以修正后执行证据为准。
 
+候选 `8ca7aacf02c9c5f144c95ca8812fab8f9624445a` 已推送并按原 GitHub 来源升级本机到 19.5.1，doctor 5/0/0。CI 48990850851 的 Linux 成功，macOS 在新增宽窄屏切换的中文截图之后等待超时，同一 SHA 重跑失败作业再次复现；两次 macOS 账本均 5 页建/关、cleanupErrors 0、rootRemoved true。未证明插件回归；驱动此前在一轮中反复跨响应式断点，并紧接扩宽点击语言按钮。调整为先完成宽屏交互，再在同一主标签只缩窄一次，窄屏中英文实测后直接回收，不扩宽后立即点击，不移除任何原行为断言。最终提交 CI 仍须重新核验，旧失败记录保留。
+
+调整后的本机驱动在窄屏再次复现点击无效：实际截图显示之前打开的请求抽屉仍覆盖语言控件，官方 Drawer 是挂载到 body 的 portal，路由切换不会关闭它。改为在请求详情断言后通过原生 Escape 关闭并等待 `.drawer` 消失，再继续导航和窄屏；不脚本隐藏或删除元素。并发运行本地完整检查与 compiled smoke 时，两项既有子进程测试超过 5 秒默认时限；不修改测试超时或产品逻辑，最终检查与 compiled smoke 改为串行验证。
+
 ## 19.5.0 定向维护（2026-12-11，未发布）
 
 起点本地与远端 `main` 同为 `a1e72759e1a78331885159beef4e525f4458cd27`，相对正式 [v18.19.0](https://github.com/rockythink/omp-settings-zh/releases/tag/v18.19.0) 已有 22 个候选提交。[CI 48577574297](https://github.com/rockythink/omp-settings-zh/actions/runs/48577574297) 的 Linux 成功，macOS 没有取得 hosted runner、无执行步骤而取消；这是 CI 环境失败，不是插件回归。Windows [PR #1](https://github.com/rockythink/omp-settings-zh/pull/1) 仍关闭、草稿、未合并，42 项既有未跟踪内容不动、不提交。

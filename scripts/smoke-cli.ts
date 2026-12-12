@@ -471,22 +471,14 @@ require('node:module').syncBuiltinESMExports?.();
       await creditLabel("AI 积分");
       await page.setViewport({ width: 1280, height: 900 });
       await page.screenshot({ path: resourceLedger + ".stats-zh.png", fullPage: true });
-      await page.setViewport({ width: 390, height: 900 });
-      await page.waitForFunction(() => (document.querySelector(".sidebar")?.getBoundingClientRect().right ?? 1) <= 0);
-      await page.screenshot({ path: resourceLedger + ".stats-zh-narrow.png", fullPage: true });
-      await page.setViewport({ width: 1280, height: 900 });
-      console.log("Compiled Stats Chinese screenshots:", resourceLedger + ".stats-zh.png", resourceLedger + ".stats-zh-narrow.png");
+      console.log("Compiled Stats Chinese screenshot:", resourceLedger + ".stats-zh.png");
       await page.click("#omp-stats-language button:nth-child(2)");
       await page.waitForFunction(() => document.documentElement.lang === "en");
       await page.reload({ waitUntil: "domcontentloaded" });
       await page.waitForFunction(() => document.documentElement.lang === "en" && !!document.querySelector("#omp-stats-language"));
       await creditLabel("AI credits");
       await page.screenshot({ path: resourceLedger + ".stats-en.png", fullPage: true });
-      await page.setViewport({ width: 390, height: 900 });
-      await page.waitForFunction(() => (document.querySelector(".sidebar")?.getBoundingClientRect().right ?? 1) <= 0);
-      await page.screenshot({ path: resourceLedger + ".stats-en-narrow.png", fullPage: true });
-      await page.setViewport({ width: 1280, height: 900 });
-      console.log("Compiled Stats English screenshots:", resourceLedger + ".stats-en.png", resourceLedger + ".stats-en-narrow.png");
+      console.log("Compiled Stats English screenshot:", resourceLedger + ".stats-en.png");
       await page.click("#omp-stats-language button:nth-child(1)");
       await page.waitForFunction(() => document.documentElement.lang === "zh-CN");
       await creditLabel("AI 积分");
@@ -512,6 +504,10 @@ require('node:module').syncBuiltinESMExports?.();
         await page.waitForFunction(scope => Array.from(document.querySelectorAll(scope + " .kv-item"))
           .some(item => item.querySelector(".kv-key")?.textContent === "AI 积分" && item.querySelector(".kv-value")?.textContent === "1.25"), {}, detail)
           .catch(error => { throw new Error("Missing localized AI credits in " + route + " details", { cause: error }); });
+        if (route === "requests") {
+          await page.keyboard.press("Escape");
+          await page.waitForSelector(".drawer", { hidden: true });
+        }
       }
       for (const route of ["requests", "errors"]) {
         await page.goto(expectedUrl + "/#/" + route, { waitUntil: "domcontentloaded" });
@@ -532,6 +528,18 @@ require('node:module').syncBuiltinESMExports?.();
       if (!originalApi.ok || !originalApi.headers.get("content-type")?.includes("json")) throw new Error("Official API unavailable");
       const recent = await originalApi.json() as { model: string; usage: { aiu?: { nano: number } } }[];
       if (recent.find(row => row.model === "AI credits")?.usage.aiu?.nano !== 1_250_000_000) throw new Error("Official AI credit amount or model ID changed in the API");
+      // Finish wide-screen interactions before crossing responsive breakpoints.
+      // Keep the narrow viewport through teardown; no immediate post-expansion hit testing.
+      await page.goto(expectedUrl + "/#/", { waitUntil: "domcontentloaded" });
+      await creditLabel("AI 积分");
+      await page.setViewport({ width: 390, height: 900 });
+      await page.waitForFunction(() => (document.querySelector(".sidebar")?.getBoundingClientRect().right ?? 1) <= 0);
+      await page.screenshot({ path: resourceLedger + ".stats-zh-narrow.png", fullPage: true });
+      await page.click("#omp-stats-language button:nth-child(2)");
+      await page.waitForFunction(() => document.documentElement.lang === "en");
+      await creditLabel("AI credits");
+      await page.screenshot({ path: resourceLedger + ".stats-en-narrow.png", fullPage: true });
+      console.log("Compiled Stats narrow bilingual screenshots:", resourceLedger + ".stats-zh-narrow.png", resourceLedger + ".stats-en-narrow.png");
       console.log("Compiled Stats: automatic opener URL, Chinese/English, refresh, same-origin API and original host/port", expectedUrl);
     } catch (error) { if (!intentional || !(error instanceof Error) || error.message !== "intentional cleanup assertion") throw error; }
     finally { await closeStage(); await Promise.all([stdout, stderr]); }
